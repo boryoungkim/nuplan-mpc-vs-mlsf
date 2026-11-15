@@ -153,5 +153,14 @@
  "not_executed": [
   "friction / actuation-delay runs on real scenes (MPC needs A1; plant default pending D1)"
  ],
- "updated": "2026-11-15"
+ "updated": "2026-11-15",
+ "protocol_2026-11-15": {
+  "repo": "nuplan_poc is a git repo from 2026-11-15 (first commit 8fa50e1)",
+  "diag_plan": "protocol/diag/P1P2A9_PLAN.md + diag_p1p2a9_v1.json, tag diag/p1p2a9/v1 (e0e7e52), committed before running",
+  "diag_runs": "scripts/run_diag_p1p2a9.sh -> out/diag_p1p2a9_v1/ (41 runs ok, 13:43-14:07), usage protocol/usage/diag-p1p2a9-v1.jsonl",
+  "diag_results": "protocol/diag/RESULTS_P1P2A9.md, protocol/diag/results/analysis_v1.json",
+  "eligibility_count": "scripts/count_eligible.py -> protocol/diag/results/eligible_v0_nuplan-v1.1_mini.json (metadata only, no planner)",
+  "formal_registration": "protocol/prereg_v1.json status DRAFT (not frozen); PREREG.md, GATE_PROPOSALS.md, DATA_SPLIT.md",
+  "check": "protocol/check.py (tests/test_protocol_check.py)"
+ }
 }

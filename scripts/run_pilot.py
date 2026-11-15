@@ -322,7 +322,11 @@ def main():
     gaps = [float(x) for x in args.gaps.split(",")] if args.gaps else GAP_LEVELS
     delays = [int(x) for x in args.delays.split(",")] if args.delays else DELAY_LEVELS
     mus = [None if x == "off" else float(x) for x in args.mus.split(",")] if args.mus else [None]
-    for gap0, delay, mu in [(g, d, m) for g in gaps for d in delays for m in mus]:
+    cells = [(g, d, m) for g in gaps for d in delays for m in mus]
+    if args.protocol_stage and len(cells) > 1:
+        # PC-Diffuser results depend on earlier runs in the same process (protocol/diag/RESULTS_P1P2A9.md 1.3)
+        raise SystemExit("registered runs need one scenario x condition per process (D10): give one gap/delay/mu")
+    for gap0, delay, mu in cells:
         pre = None
         if args.protocol_stage:
             from protocol.check import ProtocolError, preflight

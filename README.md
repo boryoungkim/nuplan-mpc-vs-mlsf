@@ -12,11 +12,16 @@ scripts/              MPCC OCP smoke, PC-Diffuser forward smoke, pred2plan 설�
 third_party/          upstream clone (수정 없음)
 out/                  결과 JSON, venv 목록
 RUN_MANIFEST.json     버전·명령·결과 위치
+protocol/             사전 등록(prereg_v1.json DRAFT, PREREG.md, GATE_PROPOSALS.md, DATA_SPLIT.md), 실행 전 검사 check.py,
+                      측정계 진단 diag/(계획·결과), 사용 이력 usage/
 ```
+
+정식 실행은 `--protocol-stage <단계> --registration protocol/<등록>.json`을 붙여야 하고, 검사(`protocol/check.py`)를 통과해야 돈다.
+등록이 DRAFT인 동안 정식 단계는 모두 거부된다. 미정 값 목록: `.venv/bin/python -m protocol.check --registration protocol/prereg_v1.json --stage qualification --validate`
 
 ```
 .venv/bin/python -m pytest -q -p no:warnings tests/
 cd build && ../.venv/bin/python ../scripts/run_pilot.py --world synthetic --planner simple --out ../out/pilot_dryrun_simple
 ```
 
-nuPlan 데이터가 없어서 `run_pilot.py --world nuplan`과 두 baseline의 native 실행은 아직 돌리지 않았다.
+실행 기록과 결과는 `../docs/nuplan_baseline_controlled_poc.md`와 `RUN_MANIFEST.json`을 본다.
