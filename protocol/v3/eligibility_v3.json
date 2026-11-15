@@ -1,0 +1,26 @@
+{
+ "rule_id": "nuplan-mpc-vs-mlsf-eligibility-v3",
+ "written": "2026-11-16, before any planner run on a val log",
+ "data": {"version": "nuplan-v1.1", "split": "val"},
+ "extraction": "nuplan-devkit nuplan_challenge_scenario_mapping (0.1 s steps, durations from the yaml)",
+ "exclude": ["dev-exposed logs (used_scenarios.json)", "PC-Diffuser training logs (exclude_training_list)"],
+ "exclude_training_list": "third_party/PC-Diffuser/diffusion-planner-cbf/nuplan_train.json",
+ "windows": "per log, scenarios in time order; a window that passes condition 1 consumes 20 s (next candidate starts >= 20 s later)",
+ "conditions_at_t0": [
+  "1 selection_rule_v0 conditions (scripts/select_scenarios.py check(): ego on a LANE with a same-direction adjacent lane, ego speed >= 8 m/s, adjacent lane free within 30 m, both centre lines chain >= 150 m, geometry check)",
+  "2 ego lane free ahead: no vehicle centre with |d| < lane_half_width_m from the ego-lane centre line and 0 < s - s_front < lane_free_ahead_m",
+  "3 placement: for every registered event x level (scripts/formal_run_v3.py EVENT_LEVELS), the scripted vehicles overlap no object at t = 0 (1 m margin)"
+ ],
+ "lane_free_ahead_m": 100.0,
+ "lane_half_width_m": 2.0,
+ "take": "the first window per log that passes 1-3",
+ "assignment": {
+  "salt": "nuplan-mpc-vs-mlsf-v3",
+  "order": "sha256(salt + log_name), ascending",
+  "discovery_logs": 20,
+  "discovery_by_map": "largest-remainder allocation proportional to eligible logs per map; first logs in hash order within each map",
+  "final_reserve": "every other eligible log; no planner run on it before the final stage"
+ },
+ "not_used": ["any planner output", "nuPlan metric results", "difficulty or risk scores"],
+ "builder": "scripts/build_manifests_v3.py"
+}

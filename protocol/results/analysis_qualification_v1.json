@@ -1,0 +1,61 @@
+{
+ "registration": "protocol/prereg_v1.json",
+ "qualification": {
+  "p2p_mpcc": {
+   "n_logs": 20,
+   "native": {
+    "completed": 20,
+    "runs": 20,
+    "shim_errors": [],
+    "fail_logs": 5,
+    "drivable_viol_logs": 0,
+    "mean_progress": 0.9320732769967865
+   },
+   "common": {
+    "fail_logs": 3,
+    "drivable_viol_logs": 0,
+    "mean_progress": 0.9684079061947888
+   },
+   "G3.1_native_reproduction": true,
+   "G3.2a_vs_native": true,
+   "G3.2b_absolute": false,
+   "qualified": false,
+   "statuses": {
+    "native": [
+     "ok"
+    ],
+    "common": [
+     "ok"
+    ]
+   }
+  },
+  "pcd": {
+   "n_logs": 20,
+   "native": {
+    "completed": 20,
+    "runs": 20,
+    "shim_errors": [],
+    "fail_logs": 0,
+    "drivable_viol_logs": 0,
+    "mean_progress": 0.9570463254101504
+   },
+   "common": {
+    "fail_logs": 0,
+    "drivable_viol_logs": 0,
+    "mean_progress": 0.9570463254101504
+   },
+   "G3.1_native_reproduction": true,
+   "G3.2a_vs_native": true,
+   "G3.2b_absolute": true,
+   "qualified": true,
+   "statuses": {
+    "native": [
+     "ok"
+    ],
+    "common": [
+     "ok"
+    ]
+   }
+  }
+ }
+}

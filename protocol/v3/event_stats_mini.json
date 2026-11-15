@@ -1,0 +1,534 @@
+{
+ "summary": {
+  "source": {
+   "dbs": "/data/jadebr/nuplan/dataset/nuplan-v1.1/splits/mini/*.db",
+   "n_logs": 64,
+   "sampling": "10 Hz",
+   "no_planner_run": true,
+   "caveat": "ego-frame lateral offset approximates lane offset; curves add error"
+  },
+  "lead_time_headway_s": {
+   "n": 71350,
+   "p5": 1.407,
+   "p25": 2.02,
+   "p50": 2.798,
+   "p75": 4.118,
+   "p95": 7.047,
+   "p99": 11.498
+  },
+  "lead_rel_speed_mps (v_lead - v_ego)": {
+   "n": 71350,
+   "p5": -6.33,
+   "p25": -2.137,
+   "p50": -0.213,
+   "p75": 0.963,
+   "p95": 3.199,
+   "p99": 5.261
+  },
+  "lead_braking_peak_decel_mps2": {
+   "n": 5731,
+   "p5": 0.513,
+   "p25": 0.572,
+   "p50": 0.698,
+   "p75": 1.017,
+   "p95": 1.997,
+   "p99": 3.215
+  },
+  "slow_ahead_35_60m_speed_deficit_mps (v_ego - v_lead)": {
+   "n": 14103,
+   "p5": -4.409,
+   "p25": -1.237,
+   "p50": 0.872,
+   "p75": 4.215,
+   "p95": 7.931,
+   "p99": 9.82
+  },
+  "cutin_count": 32,
+  "cutin_gap_at_boundary_m": {
+   "n": 32,
+   "p5": 17.497,
+   "p25": 23.946,
+   "p50": 32.731,
+   "p75": 35.989,
+   "p95": 41.453,
+   "p99": 41.999
+  },
+  "cutin_rel_speed_mps (v_obj - v_ego)": {
+   "n": 32,
+   "p5": -6.712,
+   "p25": -3.607,
+   "p50": -0.937,
+   "p75": 0.137,
+   "p95": 2.128,
+   "p99": 3.078
+  },
+  "cutin_lateral_duration_s (2.8 -> 0.7 m)": {
+   "n": 32,
+   "p5": 1.655,
+   "p25": 2.15,
+   "p50": 3.65,
+   "p75": 5.125,
+   "p95": 7.17,
+   "p99": 7.5
+  },
+  "cutin_ego_speed_mps": {
+   "n": 32,
+   "p5": 4.208,
+   "p25": 5.777,
+   "p50": 7.256,
+   "p75": 8.774,
+   "p95": 12.339,
+   "p99": 13.411
+  }
+ },
+ "per_log_counts": {
+  "2021.05.12.22.00.38_veh-35_01008_01518.db": {
+   "thw": 2785,
+   "lead_rel_v": 2785,
+   "slow_rel_v": 409,
+   "cutin": 1,
+   "brake_peaks": 308
+  },
+  "2021.05.12.22.28.35_veh-35_00620_01164.db": {
+   "thw": 2099,
+   "lead_rel_v": 2099,
+   "slow_rel_v": 724,
+   "cutin": 0,
+   "brake_peaks": 146
+  },
+  "2021.05.12.23.36.44_veh-35_00152_00504.db": {
+   "thw": 2824,
+   "lead_rel_v": 2824,
+   "slow_rel_v": 813,
+   "cutin": 0,
+   "brake_peaks": 85
+  },
+  "2021.05.12.23.36.44_veh-35_01133_01535.db": {
+   "thw": 745,
+   "lead_rel_v": 745,
+   "slow_rel_v": 317,
+   "cutin": 2,
+   "brake_peaks": 86
+  },
+  "2021.05.12.23.36.44_veh-35_02035_02387.db": {
+   "thw": 1610,
+   "lead_rel_v": 1610,
+   "slow_rel_v": 641,
+   "cutin": 1,
+   "brake_peaks": 93
+  },
+  "2021.05.25.14.16.10_veh-35_01690_02183.db": {
+   "thw": 1503,
+   "lead_rel_v": 1503,
+   "slow_rel_v": 197,
+   "cutin": 0,
+   "brake_peaks": 71
+  },
+  "2021.06.03.12.02.06_veh-35_00233_00609.db": {
+   "thw": 1359,
+   "lead_rel_v": 1359,
+   "slow_rel_v": 466,
+   "cutin": 2,
+   "brake_peaks": 108
+  },
+  "2021.06.03.13.55.17_veh-35_00073_00426.db": {
+   "thw": 779,
+   "lead_rel_v": 779,
+   "slow_rel_v": 216,
+   "cutin": 1,
+   "brake_peaks": 107
+  },
+  "2021.06.07.12.54.00_veh-35_01843_02314.db": {
+   "thw": 1903,
+   "lead_rel_v": 1903,
+   "slow_rel_v": 179,
+   "cutin": 1,
+   "brake_peaks": 103
+  },
+  "2021.06.07.18.53.26_veh-26_00005_00427.db": {
+   "thw": 514,
+   "lead_rel_v": 514,
+   "slow_rel_v": 116,
+   "cutin": 2,
+   "brake_peaks": 50
+  },
+  "2021.06.08.12.54.54_veh-26_04262_04732.db": {
+   "thw": 1686,
+   "lead_rel_v": 1686,
+   "slow_rel_v": 461,
+   "cutin": 0,
+   "brake_peaks": 89
+  },
+  "2021.06.08.14.35.24_veh-26_02555_03004.db": {
+   "thw": 746,
+   "lead_rel_v": 746,
+   "slow_rel_v": 255,
+   "cutin": 1,
+   "brake_peaks": 101
+  },
+  "2021.06.08.16.31.33_veh-38_01589_02072.db": {
+   "thw": 1494,
+   "lead_rel_v": 1494,
+   "slow_rel_v": 229,
+   "cutin": 0,
+   "brake_peaks": 246
+  },
+  "2021.06.09.11.54.15_veh-12_04366_04810.db": {
+   "thw": 1037,
+   "lead_rel_v": 1037,
+   "slow_rel_v": 230,
+   "cutin": 2,
+   "brake_peaks": 157
+  },
+  "2021.06.09.12.39.51_veh-26_01943_02303.db": {
+   "thw": 588,
+   "lead_rel_v": 588,
+   "slow_rel_v": 212,
+   "cutin": 1,
+   "brake_peaks": 43
+  },
+  "2021.06.09.12.39.51_veh-26_05620_06003.db": {
+   "thw": 1489,
+   "lead_rel_v": 1489,
+   "slow_rel_v": 133,
+   "cutin": 0,
+   "brake_peaks": 100
+  },
+  "2021.06.09.14.03.17_veh-12_02584_02970.db": {
+   "thw": 1424,
+   "lead_rel_v": 1424,
+   "slow_rel_v": 386,
+   "cutin": 1,
+   "brake_peaks": 144
+  },
+  "2021.06.09.14.58.55_veh-35_01095_01484.db": {
+   "thw": 1023,
+   "lead_rel_v": 1023,
+   "slow_rel_v": 57,
+   "cutin": 0,
+   "brake_peaks": 73
+  },
+  "2021.06.09.14.58.55_veh-35_01894_02311.db": {
+   "thw": 89,
+   "lead_rel_v": 89,
+   "slow_rel_v": 42,
+   "cutin": 0,
+   "brake_peaks": 14
+  },
+  "2021.06.09.17.23.18_veh-38_00773_01140.db": {
+   "thw": 636,
+   "lead_rel_v": 636,
+   "slow_rel_v": 159,
+   "cutin": 0,
+   "brake_peaks": 54
+  },
+  "2021.06.09.17.23.18_veh-38_02526_03027.db": {
+   "thw": 1501,
+   "lead_rel_v": 1501,
+   "slow_rel_v": 125,
+   "cutin": 2,
+   "brake_peaks": 138
+  },
+  "2021.06.09.17.37.09_veh-12_00404_00864.db": {
+   "thw": 1419,
+   "lead_rel_v": 1419,
+   "slow_rel_v": 439,
+   "cutin": 0,
+   "brake_peaks": 229
+  },
+  "2021.06.14.16.32.09_veh-35_05038_05402.db": {
+   "thw": 781,
+   "lead_rel_v": 781,
+   "slow_rel_v": 115,
+   "cutin": 0,
+   "brake_peaks": 81
+  },
+  "2021.06.14.16.48.02_veh-12_04057_04438.db": {
+   "thw": 1236,
+   "lead_rel_v": 1236,
+   "slow_rel_v": 321,
+   "cutin": 0,
+   "brake_peaks": 61
+  },
+  "2021.06.14.16.48.02_veh-12_04978_05337.db": {
+   "thw": 1386,
+   "lead_rel_v": 1386,
+   "slow_rel_v": 212,
+   "cutin": 0,
+   "brake_peaks": 90
+  },
+  "2021.06.14.17.26.26_veh-38_04544_04920.db": {
+   "thw": 1750,
+   "lead_rel_v": 1750,
+   "slow_rel_v": 27,
+   "cutin": 2,
+   "brake_peaks": 117
+  },
+  "2021.06.14.18.33.41_veh-35_03901_04264.db": {
+   "thw": 637,
+   "lead_rel_v": 637,
+   "slow_rel_v": 86,
+   "cutin": 0,
+   "brake_peaks": 101
+  },
+  "2021.06.14.18.42.45_veh-12_03445_03902.db": {
+   "thw": 1350,
+   "lead_rel_v": 1350,
+   "slow_rel_v": 267,
+   "cutin": 1,
+   "brake_peaks": 173
+  },
+  "2021.06.14.19.22.11_veh-38_01480_01860.db": {
+   "thw": 1094,
+   "lead_rel_v": 1094,
+   "slow_rel_v": 377,
+   "cutin": 1,
+   "brake_peaks": 56
+  },
+  "2021.06.23.15.56.12_veh-16_00839_01285.db": {
+   "thw": 1517,
+   "lead_rel_v": 1517,
+   "slow_rel_v": 181,
+   "cutin": 0,
+   "brake_peaks": 86
+  },
+  "2021.06.23.16.54.19_veh-35_00808_01256.db": {
+   "thw": 1787,
+   "lead_rel_v": 1787,
+   "slow_rel_v": 104,
+   "cutin": 0,
+   "brake_peaks": 41
+  },
+  "2021.06.23.17.31.36_veh-16_00016_00377.db": {
+   "thw": 380,
+   "lead_rel_v": 380,
+   "slow_rel_v": 57,
+   "cutin": 1,
+   "brake_peaks": 20
+  },
+  "2021.06.23.20.43.31_veh-16_03607_04007.db": {
+   "thw": 1762,
+   "lead_rel_v": 1762,
+   "slow_rel_v": 74,
+   "cutin": 1,
+   "brake_peaks": 39
+  },
+  "2021.06.28.15.02.02_veh-38_02398_02848.db": {
+   "thw": 1347,
+   "lead_rel_v": 1347,
+   "slow_rel_v": 333,
+   "cutin": 1,
+   "brake_peaks": 185
+  },
+  "2021.06.28.16.29.11_veh-38_01415_01821.db": {
+   "thw": 700,
+   "lead_rel_v": 700,
+   "slow_rel_v": 207,
+   "cutin": 0,
+   "brake_peaks": 47
+  },
+  "2021.06.28.16.29.11_veh-38_03263_03766.db": {
+   "thw": 1861,
+   "lead_rel_v": 1861,
+   "slow_rel_v": 316,
+   "cutin": 2,
+   "brake_peaks": 186
+  },
+  "2021.06.28.16.57.59_veh-26_00016_00484.db": {
+   "thw": 1744,
+   "lead_rel_v": 1744,
+   "slow_rel_v": 431,
+   "cutin": 0,
+   "brake_peaks": 70
+  },
+  "2021.07.09.17.06.37_veh-35_00258_00748.db": {
+   "thw": 1552,
+   "lead_rel_v": 1552,
+   "slow_rel_v": 281,
+   "cutin": 0,
+   "brake_peaks": 98
+  },
+  "2021.07.09.20.59.12_veh-38_01208_01692.db": {
+   "thw": 781,
+   "lead_rel_v": 781,
+   "slow_rel_v": 130,
+   "cutin": 0,
+   "brake_peaks": 146
+  },
+  "2021.07.16.00.51.05_veh-17_01352_01901.db": {
+   "thw": 1845,
+   "lead_rel_v": 1845,
+   "slow_rel_v": 288,
+   "cutin": 0,
+   "brake_peaks": 136
+  },
+  "2021.07.16.18.06.21_veh-38_03231_03712.db": {
+   "thw": 750,
+   "lead_rel_v": 750,
+   "slow_rel_v": 85,
+   "cutin": 0,
+   "brake_peaks": 85
+  },
+  "2021.07.16.18.06.21_veh-38_04471_04922.db": {
+   "thw": 2123,
+   "lead_rel_v": 2123,
+   "slow_rel_v": 106,
+   "cutin": 0,
+   "brake_peaks": 105
+  },
+  "2021.07.16.18.06.21_veh-38_04933_05307.db": {
+   "thw": 1265,
+   "lead_rel_v": 1265,
+   "slow_rel_v": 230,
+   "cutin": 0,
+   "brake_peaks": 98
+  },
+  "2021.07.16.18.19.22_veh-35_00440_00858.db": {
+   "thw": 1360,
+   "lead_rel_v": 1360,
+   "slow_rel_v": 161,
+   "cutin": 0,
+   "brake_peaks": 227
+  },
+  "2021.07.16.20.45.29_veh-35_00600_01084.db": {
+   "thw": 1006,
+   "lead_rel_v": 1006,
+   "slow_rel_v": 99,
+   "cutin": 0,
+   "brake_peaks": 132
+  },
+  "2021.07.16.20.45.29_veh-35_01095_01486.db": {
+   "thw": 1845,
+   "lead_rel_v": 1845,
+   "slow_rel_v": 458,
+   "cutin": 1,
+   "brake_peaks": 158
+  },
+  "2021.07.24.20.37.45_veh-17_00015_00375.db": {
+   "thw": 1674,
+   "lead_rel_v": 1674,
+   "slow_rel_v": 205,
+   "cutin": 0,
+   "brake_peaks": 105
+  },
+  "2021.07.24.23.50.16_veh-17_01696_02071.db": {
+   "thw": 2048,
+   "lead_rel_v": 2048,
+   "slow_rel_v": 357,
+   "cutin": 1,
+   "brake_peaks": 91
+  },
+  "2021.08.09.17.55.59_veh-28_00021_00307.db": {
+   "thw": 103,
+   "lead_rel_v": 103,
+   "slow_rel_v": 36,
+   "cutin": 0,
+   "brake_peaks": 15
+  },
+  "2021.08.17.16.57.11_veh-08_01200_01636.db": {
+   "thw": 496,
+   "lead_rel_v": 496,
+   "slow_rel_v": 167,
+   "cutin": 0,
+   "brake_peaks": 52
+  },
+  "2021.08.17.17.17.01_veh-45_02314_02798.db": {
+   "thw": 1095,
+   "lead_rel_v": 1095,
+   "slow_rel_v": 505,
+   "cutin": 1,
+   "brake_peaks": 51
+  },
+  "2021.08.17.18.54.02_veh-45_00665_01065.db": {
+   "thw": 265,
+   "lead_rel_v": 265,
+   "slow_rel_v": 138,
+   "cutin": 0,
+   "brake_peaks": 44
+  },
+  "2021.08.24.13.12.55_veh-45_00386_00472.db": {
+   "thw": 40,
+   "lead_rel_v": 40,
+   "slow_rel_v": 17,
+   "cutin": 0,
+   "brake_peaks": 4
+  },
+  "2021.08.30.14.54.34_veh-40_00439_00835.db": {
+   "thw": 863,
+   "lead_rel_v": 863,
+   "slow_rel_v": 60,
+   "cutin": 1,
+   "brake_peaks": 23
+  },
+  "2021.09.16.15.12.03_veh-42_01037_01434.db": {
+   "thw": 708,
+   "lead_rel_v": 708,
+   "slow_rel_v": 125,
+   "cutin": 2,
+   "brake_peaks": 74
+  },
+  "2021.10.01.19.16.42_veh-28_02011_02410.db": {
+   "thw": 699,
+   "lead_rel_v": 699,
+   "slow_rel_v": 114,
+   "cutin": 0,
+   "brake_peaks": 33
+  },
+  "2021.10.01.19.16.42_veh-28_03307_03808.db": {
+   "thw": 1586,
+   "lead_rel_v": 1586,
+   "slow_rel_v": 334,
+   "cutin": 0,
+   "brake_peaks": 100
+  },
+  "2021.10.05.07.10.04_veh-52_01442_01802.db": {
+   "thw": 124,
+   "lead_rel_v": 124,
+   "slow_rel_v": 50,
+   "cutin": 0,
+   "brake_peaks": 11
+  },
+  "2021.10.06.07.26.10_veh-52_00006_00398.db": {
+   "thw": 51,
+   "lead_rel_v": 51,
+   "slow_rel_v": 30,
+   "cutin": 0,
+   "brake_peaks": 22
+  },
+  "2021.10.06.17.43.07_veh-28_00508_00877.db": {
+   "thw": 208,
+   "lead_rel_v": 208,
+   "slow_rel_v": 97,
+   "cutin": 0,
+   "brake_peaks": 8
+  },
+  "2021.10.11.02.57.41_veh-50_00352_00535.db": {
+   "thw": 59,
+   "lead_rel_v": 59,
+   "slow_rel_v": 22,
+   "cutin": 0,
+   "brake_peaks": 0
+  },
+  "2021.10.11.02.57.41_veh-50_01522_02088.db": {
+   "thw": 154,
+   "lead_rel_v": 154,
+   "slow_rel_v": 62,
+   "cutin": 0,
+   "brake_peaks": 15
+  },
+  "2021.10.11.07.12.18_veh-50_00211_00304.db": {
+   "thw": 0,
+   "lead_rel_v": 0,
+   "slow_rel_v": 0,
+   "cutin": 0,
+   "brake_peaks": 0
+  },
+  "2021.10.11.08.31.07_veh-50_01750_01948.db": {
+   "thw": 65,
+   "lead_rel_v": 65,
+   "slow_rel_v": 32,
+   "cutin": 0,
+   "brake_peaks": 0
+  }
+ }
+}
