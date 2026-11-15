@@ -1,9 +1,16 @@
 {
  "rule_id": "nuplan-mpc-vs-mlsf-eligibility-v3",
  "written": "2026-11-16, before any planner run on a val log",
- "data": {"version": "nuplan-v1.1", "split": "val"},
+ "data": {
+  "version": "nuplan-v1.1",
+  "split": "val"
+ },
  "extraction": "nuplan-devkit nuplan_challenge_scenario_mapping (0.1 s steps, durations from the yaml)",
- "exclude": ["dev-exposed logs (used_scenarios.json)", "PC-Diffuser training logs (exclude_training_list)"],
+ "exclude": [
+  "dev-exposed logs (used_scenarios.json)",
+  "PC-Diffuser training logs (exclude_training_list)",
+  "logs that are also in the v1.1 mini split (10 val logs; v1 ran planners on some of them)"
+ ],
  "exclude_training_list": "third_party/PC-Diffuser/diffusion-planner-cbf/nuplan_train.json",
  "windows": "per log, scenarios in time order; a window that passes condition 1 consumes 20 s (next candidate starts >= 20 s later)",
  "conditions_at_t0": [
@@ -21,6 +28,11 @@
   "discovery_by_map": "largest-remainder allocation proportional to eligible logs per map; first logs in hash order within each map",
   "final_reserve": "every other eligible log; no planner run on it before the final stage"
  },
- "not_used": ["any planner output", "nuPlan metric results", "difficulty or risk scores"],
- "builder": "scripts/build_manifests_v3.py"
+ "not_used": [
+  "any planner output",
+  "nuPlan metric results",
+  "difficulty or risk scores"
+ ],
+ "builder": "scripts/build_manifests_v3.py",
+ "exclude_mini_dir": "/data/jadebr/nuplan/dataset/nuplan-v1.1/splits/mini"
 }

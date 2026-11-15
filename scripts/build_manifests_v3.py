@@ -1,6 +1,6 @@
 """v3 stage manifests from val logs (protocol/v3/eligibility_v3.json). No planner is run.
 
-Per log (dev-exposed logs and PC-Diffuser training logs excluded), scenarios of the official challenge extraction in
+Per log (dev-exposed logs, PC-Diffuser training logs and logs that are also in the mini split excluded), scenarios of the official challenge extraction in
 time order, windows at least 20 s apart; the first window that satisfies all of
   1 selection_rule_v0 conditions at t = 0 (scripts/select_scenarios.py check(): ego on a LANE with a same-direction
     adjacent lane, ego speed >= 8 m/s, adjacent lane free within 30 m, both centre lines chain >= 150 m, geometry check)
@@ -103,9 +103,11 @@ def main():
     assert (ver, split) == (rule["data"]["version"], rule["data"]["split"]), (ver, split)
     dev = set(json.loads((ROOT / "used_scenarios.json").read_text())["logs"])
     train = set(json.loads((ROOT / rule["exclude_training_list"]).read_text()))
+    mini = {p.stem for p in Path(rule["exclude_mini_dir"]).glob("*.db")}
     dbs = sorted(db_dir.glob("*.db"))[: a.limit]
-    excluded = {"dev": [d.stem for d in dbs if d.stem in dev], "train": [d.stem for d in dbs if d.stem in train]}
-    todo = [str(d) for d in dbs if d.stem not in dev and d.stem not in train]
+    excluded = {"dev": [d.stem for d in dbs if d.stem in dev], "train": [d.stem for d in dbs if d.stem in train],
+                "mini": [d.stem for d in dbs if d.stem in mini]}
+    todo = [str(d) for d in dbs if d.stem not in dev and d.stem not in train and d.stem not in mini]
     with Pool(a.procs) as p:
         res = p.map(one_log, [(d, rule) for d in todo], chunksize=1)
     elig = [r for r in res if r["result"] == "eligible"]
