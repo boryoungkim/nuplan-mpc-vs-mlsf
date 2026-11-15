@@ -12,7 +12,8 @@ reason found; the runner must then not run. What is checked (registration = prot
   7 stage dataset manifest has the registered sha256; the token is in it
   8 formal stages: no dev-exposed log in the token or in any manifest; manifests overlap only where `reuse` allows
     diagnostic stages: the token's log must be dev-exposed (or "synthetic")
-  9 requested planner / condition values / seed / rep are inside the stage's registered range
+  9 requested planner / condition values / seed / rep are inside the stage's registered range; if the stage lists
+   exact `cells`, the condition must equal one of them
  10 attempts (usage log): a new (stage, planner, token, condition, seed, rep) key runs once; a repeat of the same key
     runs only after runner errors (up to max_reruns_on_runner_error) or with an approved rerun record.
     Paired runs (other planner) and registered repetitions (other rep) are different keys and are allowed.
@@ -151,6 +152,19 @@ def validate_stage(reg: Dict[str, Any], stage: str) -> List[str]:
             if not isinstance(vals, list) or not vals or any(isinstance(v, str) and v.upper().startswith("TBD")
                                                              for v in vals):
                 reasons.append(f"required value missing: stages.{stage}.grid.{k}")
+    # optional exact cell list (e.g. one-factor-at-a-time designs): each cell uses every grid key, values inside grid
+    cells = st.get("cells")
+    if cells is not None:
+        if not isinstance(cells, list) or not cells:
+            reasons.append(f"required value missing: stages.{stage}.cells")
+        elif isinstance(grid, dict) and grid:
+            for i, c in enumerate(cells):
+                if not isinstance(c, dict) or sorted(c) != sorted(grid):
+                    reasons.append(f"stages.{stage}.cells[{i}] keys differ from grid keys")
+                    continue
+                for k, v in c.items():
+                    if v not in grid[k]:
+                        reasons.append(f"stages.{stage}.cells[{i}].{k}={v!r} outside grid")
     return reasons
 
 
@@ -292,6 +306,8 @@ def preflight(root: Path, registration: Path, stage: str, request: Dict[str, Any
     for k in grid:
         if k not in cond:
             reasons.append(f"condition key {k} missing from request")
+    if isinstance(st.get("cells"), list) and cond not in st["cells"]:
+        reasons.append(f"condition {condition_key(cond)} is not one of the registered cells of {stage}")
     if request.get("seed") not in (st.get("seeds") or []):
         reasons.append(f"seed {request.get('seed')} not registered for {stage}")
     reps = st.get("reps")

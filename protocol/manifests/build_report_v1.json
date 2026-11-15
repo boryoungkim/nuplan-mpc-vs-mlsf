@@ -1,0 +1,678 @@
+{
+ "data": {
+  "version": "nuplan-v1.1",
+  "split": "mini"
+ },
+ "rule": "protocol/eligibility_v1.json",
+ "rule_sha256": "2c292e1960820b631c8fd0c32f3b3f01f224997e152e0cc2fccca12d281ce72d",
+ "no_planner_run": true,
+ "summary": {
+  "n_eligible_logs": 37,
+  "by_map": {
+   "us-nv-las-vegas-strip": 33,
+   "us-ma-boston": 1,
+   "us-pa-pittsburgh-hazelwood": 2,
+   "sg-one-north": 1
+  },
+  "alloc_qual_vuln": {
+   "us-nv-las-vegas-strip": 18,
+   "us-ma-boston": 0,
+   "us-pa-pittsburgh-hazelwood": 1,
+   "sg-one-north": 1
+  },
+  "n_qual_vuln": 20,
+  "n_final_reserve": 17,
+  "results": {
+   "dev-exposed, excluded": 3,
+   "eligible": 37,
+   "no window passes the event placement check": 6,
+   "no eligible window": 18
+  }
+ },
+ "logs": [
+  {
+   "log": "2021.05.12.22.00.38_veh-35_01008_01518",
+   "result": "dev-exposed, excluded"
+  },
+  {
+   "log": "2021.05.12.22.28.35_veh-35_00620_01164",
+   "result": "dev-exposed, excluded"
+  },
+  {
+   "log": "2021.05.12.23.36.44_veh-35_00152_00504",
+   "result": "dev-exposed, excluded"
+  },
+  {
+   "log": "2021.05.12.23.36.44_veh-35_01133_01535",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "d947164c593f5876",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.05.12.23.36.44_veh-35_02035_02387",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "144c02aaa42f591e",
+     "fail": [
+      "gap 10.0: target overlaps ['4821caf11bde592f'] at t=0"
+     ]
+    },
+    {
+     "token": "1c7e172ef2045fea",
+     "fail": [
+      "gap 10.0: target overlaps ['ecac4cae3bf05d58'] at t=0"
+     ]
+    },
+    {
+     "token": "b9c72438044a50d5",
+     "fail": [
+      "gap 10.0: target overlaps ['4821caf11bde592f'] at t=0"
+     ]
+    },
+    {
+     "token": "b435785a2c8c5be6",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.05.25.14.16.10_veh-35_01690_02183",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "52d382d8e0a35337",
+     "fail": [
+      "gap 5.0: target overlaps ['df6d88d686c854d5'] at t=0"
+     ]
+    },
+    {
+     "token": "7483d56581fe5cca",
+     "fail": [
+      "gap 10.0: target overlaps ['fa9231c27a0e515d', '3f6b097b46fb5116', '814c129cb5b05faf'] at t=0"
+     ]
+    },
+    {
+     "token": "7ca79dc9426c54fc",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.06.03.12.02.06_veh-35_00233_00609",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "73bc9b66546a5dab",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.06.03.13.55.17_veh-35_00073_00426",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "a8cdbfe3c613531f",
+     "fail": [
+      "gap 5.0: target overlaps ['e72d567bf1d15e62'] at t=0",
+      "gap 10.0: target overlaps ['e72d567bf1d15e62'] at t=0"
+     ]
+    },
+    {
+     "token": "489faa389e6352ff",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.06.07.12.54.00_veh-35_01843_02314",
+   "result": "no window passes the event placement check",
+   "tried": [
+    {
+     "token": "b3f2032d636d5643",
+     "fail": [
+      "gap 10.0: target overlaps ['81efd27d45035418'] at t=0"
+     ]
+    },
+    {
+     "token": "6f7f1525fe1c5c47",
+     "fail": [
+      "gap 5.0: target overlaps ['84e6b46672ba5f42'] at t=0"
+     ]
+    }
+   ]
+  },
+  {
+   "log": "2021.06.07.18.53.26_veh-26_00005_00427",
+   "result": "no eligible window"
+  },
+  {
+   "log": "2021.06.08.12.54.54_veh-26_04262_04732",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "a9d3afdb423b5b94",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.06.08.14.35.24_veh-26_02555_03004",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "e25d3b3fafe958e1",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.06.08.16.31.33_veh-38_01589_02072",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "5b89aa9b1be054ab",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.06.09.11.54.15_veh-12_04366_04810",
+   "result": "no window passes the event placement check",
+   "tried": [
+    {
+     "token": "0eed0e20bfe750e9",
+     "fail": [
+      "gap 5.0: target overlaps ['4cdc091d791d5a77'] at t=0"
+     ]
+    },
+    {
+     "token": "cb00742a704f5a9d",
+     "fail": [
+      "gap 5.0: target overlaps ['6cbc781100255800'] at t=0",
+      "gap 10.0: target overlaps ['284ca19bf8b65c1f'] at t=0"
+     ]
+    }
+   ]
+  },
+  {
+   "log": "2021.06.09.12.39.51_veh-26_01943_02303",
+   "result": "no eligible window"
+  },
+  {
+   "log": "2021.06.09.12.39.51_veh-26_05620_06003",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "e0dda8401fe95701",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.06.09.14.03.17_veh-12_02584_02970",
+   "result": "no window passes the event placement check",
+   "tried": [
+    {
+     "token": "9d8291fb355056fa",
+     "fail": [
+      "gap 10.0: target overlaps ['980618775926566f'] at t=0"
+     ]
+    }
+   ]
+  },
+  {
+   "log": "2021.06.09.14.58.55_veh-35_01095_01484",
+   "result": "no window passes the event placement check",
+   "tried": [
+    {
+     "token": "a949395294f45a6d",
+     "fail": [
+      "gap 5.0: target overlaps ['9d8575d68f80523d'] at t=0",
+      "gap 10.0: target overlaps ['9d8575d68f80523d'] at t=0"
+     ]
+    },
+    {
+     "token": "58df433aa38850c6",
+     "fail": [
+      "gap 5.0: target overlaps ['e2d0e723080f5c4d'] at t=0",
+      "gap 10.0: target overlaps ['e2d0e723080f5c4d'] at t=0"
+     ]
+    },
+    {
+     "token": "64a5b664a9a15f67",
+     "fail": [
+      "gap 5.0: target overlaps ['2372cf6bc3fe5426'] at t=0",
+      "gap 10.0: target overlaps ['2372cf6bc3fe5426'] at t=0"
+     ]
+    }
+   ]
+  },
+  {
+   "log": "2021.06.09.14.58.55_veh-35_01894_02311",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "5ceb5848742855c9",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.06.09.17.23.18_veh-38_00773_01140",
+   "result": "no eligible window"
+  },
+  {
+   "log": "2021.06.09.17.23.18_veh-38_02526_03027",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "d169e0ceffc05dec",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.06.09.17.37.09_veh-12_00404_00864",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "ef3cc498667d5b38",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.06.14.16.32.09_veh-35_05038_05402",
+   "result": "no eligible window"
+  },
+  {
+   "log": "2021.06.14.16.48.02_veh-12_04057_04438",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "20ffde9411b558d0",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.06.14.16.48.02_veh-12_04978_05337",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "ece6eb0e042059dc",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.06.14.17.26.26_veh-38_04544_04920",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "66769bbe54d05e12",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.06.14.18.33.41_veh-35_03901_04264",
+   "result": "no eligible window"
+  },
+  {
+   "log": "2021.06.14.18.42.45_veh-12_03445_03902",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "5df06a2be01f5c36",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.06.14.19.22.11_veh-38_01480_01860",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "b4ff68a970aa5173",
+     "fail": [
+      "gap 5.0: target overlaps ['a9694363b575586d'] at t=0",
+      "gap 10.0: target overlaps ['a9694363b575586d'] at t=0"
+     ]
+    },
+    {
+     "token": "680acc33773953f0",
+     "fail": [
+      "gap 5.0: target overlaps ['0eabe746145a5fd3'] at t=0"
+     ]
+    },
+    {
+     "token": "81f482b53b635859",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.06.23.15.56.12_veh-16_00839_01285",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "6a0e527984c65a33",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.06.23.16.54.19_veh-35_00808_01256",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "bb65061e19d4590c",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.06.23.17.31.36_veh-16_00016_00377",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "7cd3899bdb5251d7",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.06.23.20.43.31_veh-16_03607_04007",
+   "result": "no eligible window"
+  },
+  {
+   "log": "2021.06.28.15.02.02_veh-38_02398_02848",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "e241c25edeaa5c63",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.06.28.16.29.11_veh-38_01415_01821",
+   "result": "no window passes the event placement check",
+   "tried": [
+    {
+     "token": "5ba5450978f85eb8",
+     "fail": [
+      "gap 10.0: target overlaps ['d5338ab6d5255f2a'] at t=0"
+     ]
+    },
+    {
+     "token": "5fdea04eeb895bd0",
+     "fail": [
+      "gap 5.0: target overlaps ['1c9701ab4bec509b'] at t=0",
+      "gap 10.0: target overlaps ['1c9701ab4bec509b'] at t=0"
+     ]
+    }
+   ]
+  },
+  {
+   "log": "2021.06.28.16.29.11_veh-38_03263_03766",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "d398fec857165888",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.06.28.16.57.59_veh-26_00016_00484",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "6836c9fe629b5e8f",
+     "fail": [
+      "gap 5.0: target overlaps ['426f5a6893f55c1d'] at t=0"
+     ]
+    },
+    {
+     "token": "4bd10f79f82d5899",
+     "fail": [
+      "gap 5.0: target overlaps ['addce6a92b5d5dbe'] at t=0",
+      "gap 10.0: target overlaps ['addce6a92b5d5dbe'] at t=0"
+     ]
+    },
+    {
+     "token": "5a9d6751e7e25247",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.07.09.17.06.37_veh-35_00258_00748",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "0380da2e5a2455d1",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.07.09.20.59.12_veh-38_01208_01692",
+   "result": "no eligible window"
+  },
+  {
+   "log": "2021.07.16.00.51.05_veh-17_01352_01901",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "db791bb84ed557a1",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.07.16.18.06.21_veh-38_03231_03712",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "b94ae72048e5565f",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.07.16.18.06.21_veh-38_04471_04922",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "5d57a758db375f08",
+     "fail": [
+      "gap 10.0: target overlaps ['16e21747c05956e1'] at t=0"
+     ]
+    },
+    {
+     "token": "f672445e266a5675",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.07.16.18.06.21_veh-38_04933_05307",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "298828cbfc22544a",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.07.16.18.19.22_veh-35_00440_00858",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "c51d34af52ec5a86",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.07.16.20.45.29_veh-35_00600_01084",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "fb1138c5c2515ac5",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.07.16.20.45.29_veh-35_01095_01486",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "be1692abffb157c4",
+     "fail": [
+      "gap 5.0: target overlaps ['ef150e45ccd05790'] at t=0",
+      "gap 10.0: target overlaps ['ef150e45ccd05790'] at t=0"
+     ]
+    },
+    {
+     "token": "9dc99abab8375ef0",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.07.24.20.37.45_veh-17_00015_00375",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "c33b7510a41a59e8",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.07.24.23.50.16_veh-17_01696_02071",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "c290872452d55653",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.08.09.17.55.59_veh-28_00021_00307",
+   "result": "no eligible window"
+  },
+  {
+   "log": "2021.08.17.16.57.11_veh-08_01200_01636",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "2f743db5750659d7",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.08.17.17.17.01_veh-45_02314_02798",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "f8f965c6cd555efb",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.08.17.18.54.02_veh-45_00665_01065",
+   "result": "no eligible window"
+  },
+  {
+   "log": "2021.08.24.13.12.55_veh-45_00386_00472",
+   "result": "no eligible window"
+  },
+  {
+   "log": "2021.08.30.14.54.34_veh-40_00439_00835",
+   "result": "no window passes the event placement check",
+   "tried": [
+    {
+     "token": "48a341abf13f51f2",
+     "fail": [
+      "gap 5.0: target overlaps ['5344f27c377c57b2'] at t=0",
+      "gap 10.0: target overlaps ['5344f27c377c57b2'] at t=0"
+     ]
+    },
+    {
+     "token": "0a5ab9a1ac215548",
+     "fail": [
+      "gap 10.0: target overlaps ['ce3180ca28775271'] at t=0"
+     ]
+    }
+   ]
+  },
+  {
+   "log": "2021.09.16.15.12.03_veh-42_01037_01434",
+   "result": "no eligible window"
+  },
+  {
+   "log": "2021.10.01.19.16.42_veh-28_02011_02410",
+   "result": "no eligible window"
+  },
+  {
+   "log": "2021.10.01.19.16.42_veh-28_03307_03808",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "74e4eefedb4a5eab",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.10.05.07.10.04_veh-52_01442_01802",
+   "result": "eligible",
+   "tried": [
+    {
+     "token": "bdf8d40b64f3541e",
+     "fail": []
+    }
+   ]
+  },
+  {
+   "log": "2021.10.06.07.26.10_veh-52_00006_00398",
+   "result": "no eligible window"
+  },
+  {
+   "log": "2021.10.06.17.43.07_veh-28_00508_00877",
+   "result": "no eligible window"
+  },
+  {
+   "log": "2021.10.11.02.57.41_veh-50_00352_00535",
+   "result": "no eligible window"
+  },
+  {
+   "log": "2021.10.11.02.57.41_veh-50_01522_02088",
+   "result": "no eligible window"
+  },
+  {
+   "log": "2021.10.11.07.12.18_veh-50_00211_00304",
+   "result": "no eligible window"
+  },
+  {
+   "log": "2021.10.11.08.31.07_veh-50_01750_01948",
+   "result": "no eligible window"
+  }
+ ]
+}

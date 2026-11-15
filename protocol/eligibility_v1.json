@@ -1,0 +1,26 @@
+{
+ "rule_id": "nuplan-mpc-vs-mlsf-eligibility-v1",
+ "written": "2026-11-16, before any planner run on a non-dev log",
+ "data": {"version": "nuplan-v1.1", "split": "mini"},
+ "extraction": "nuplan-devkit nuplan_challenge_scenario_mapping (0.1 s steps, durations from the yaml)",
+ "conditions_at_t0": "selection_rule_v0.json conditions_at_t0 (ego on LANE with a same-direction adjacent lane, ego speed >= 8 m/s, no vehicle in the adjacent lane within 30 m, both centre lines chain >= 150 m ahead, geometry check), implemented by scripts/select_scenarios.py check()",
+ "selection_rule_v0_sha256": "dd7fae6cb0146f0e53d4f0b9d8deb789b58667b1d5ac698627bd963a284d1576",
+ "windows": "per log, windows in time order, non-overlapping 20 s (start >= previous accepted start + 20 s), at most 10; computed planner-free by scripts/count_eligible.py",
+ "eligibility_list": "protocol/diag/results/eligible_v0_nuplan-v1.1_mini.json",
+ "eligibility_list_sha256": "9528dac3433d7f42a2a7b0d5511ea827fd9ea326711740244a5d1a0dabc73157",
+ "placement_check": {
+  "trigger_gaps_m": [5.0, 10.0],
+  "pass": "for every trigger gap: the S2 target can be placed by scripts/formal_run.py build_event (lane chain builds) and its box (1 m margin) overlaps no tracked object at t = 0; target speed > 0",
+  "on_fail": "try the log's next window; a log with no passing window is not eligible"
+ },
+ "dev_exposed": "used_scenarios.json logs are never eligible",
+ "assignment": {
+  "salt": "nuplan-mpc-vs-mlsf-v1",
+  "order": "sha256(salt + log_name), ascending",
+  "qual_vuln_logs": 20,
+  "qual_vuln_by_map": "largest-remainder allocation proportional to eligible logs per map; first logs in hash order within each map",
+  "final_reserve": "every other eligible log; no planner runs on it before the final stage"
+ },
+ "not_used": ["any planner output", "nuPlan metric results", "difficulty or risk scores"],
+ "builder": "scripts/build_manifests.py"
+}

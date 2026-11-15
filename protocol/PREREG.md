@@ -2,6 +2,10 @@
 
 기계 판독 설정은 `protocol/prereg_v1.json`(`protocol_id` nuplan-mpc-vs-mlsf)이다. 이 문서의 각 항목은 그 파일의 키에 대응한다. 미정 값은 JSON에서 `null`이다. 권고는 `_..._recommended` 키와 `protocol/GATE_PROPOSALS.md`에 있다.
 
+## 2026-11-16 상태
+
+qualification과 vuln_search 단계를 v1으로 동결했다(tag `prereg/nuplan-mpc-vs-mlsf/v1`). 채운 값은 JSON에 있고, 근거와 11-15 권고와 다른 점은 `protocol/FREEZE_NOTES_v1.md`에 있다. 아래 표의 "미정"은 11-15 DRAFT 시점 기록이다. candidate_select와 final 단계 값은 VULN 판정 뒤 v1.1에서 채운다.
+
 ## 상태
 
 | 상태 | 뜻 | 확인 방법 |

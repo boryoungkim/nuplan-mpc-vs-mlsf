@@ -1,0 +1,9 @@
+{
+ "registration": "protocol/prereg_v1.json",
+ "registration_sha256": "53e31942ca89231618d6f0fc98165d3588fbdd915492b2939f7dec1ec78415d8",
+ "approved_by": "user (chat, 2026-11-16)",
+ "date": "2026-11-16",
+ "basis": "빨리 mpc 개선에 들어가야해. Baseline 확립 후 gate freeze, 그 후 두 개의 비교를 통한 mpc 취약 시나리오 single out 까지 진행해줘.",
+ "scope": "qualification and vuln_search stages of v1. The 2026-11-15 recommendations (GATE_PROPOSALS G1-G11, RESULTS D1-D10, A1, A5, A9) are adopted unchanged; values new on 2026-11-16 (S2 event, VULN cells, delay levels, abnormal-stop rule, D9 not adopted, manifests) were set by Claude from Design Doc ranges before any non-dev run and are listed in protocol/FREEZE_NOTES_v1.md. Not reviewed value-by-value by the team. candidate_select / final values follow in v1.1 before improvement.",
+ "notes": "protocol/FREEZE_NOTES_v1.md"
+}

@@ -249,11 +249,53 @@ def test_diag_stage_requires_dev_log(tmp_path):
         preflight(root, root / "protocol/prereg_t_v1.json", "p1", req(token="A:tok_A", cond={"mu": 0.9}))
 
 
-def test_real_draft_registration_is_rejected_cleanly():
-    """The committed DRAFT (values null) must be refused with reasons, not crash."""
-    reg = ROOT / "protocol/prereg_v1.json"
+def test_draft_registration_is_rejected_cleanly(tmp_path):
+    """The 11-15 DRAFT (values null, commit 235d473) must be refused with reasons, not crash."""
+    draft = subprocess.run(["git", "-C", str(ROOT), "show", "235d473:protocol/prereg_v1.json"], capture_output=True,
+                           check=True).stdout.decode()
+    root = make_repo(tmp_path)
+    write(root, "protocol/prereg_draft.json", draft)
+    git(root, "add", "-A")
+    git(root, "commit", "-q", "-m", "draft")
     for stage in ("qualification", "vuln_search", "candidate_select", "final"):
         with pytest.raises(ProtocolError) as e:
-            preflight(ROOT, reg, stage, req(token="X:Y", cond={}))
+            preflight(root, root / "protocol/prereg_draft.json", stage, req(token="X:Y", cond={}))
         assert any("need FROZEN" in r for r in e.value.reasons)
         assert any("required value missing" in r for r in e.value.reasons)
+
+
+def test_real_v1_registration_complete_for_frozen_stages_only():
+    from protocol.check import validate_stage
+    reg = json.loads((ROOT / "protocol/prereg_v1.json").read_text())
+    assert validate_stage(reg, "qualification") == []
+    assert validate_stage(reg, "vuln_search") == []
+    assert validate_stage(reg, "candidate_select") and validate_stage(reg, "final")   # filled in the next version
+    assert len(reg["stages"]["vuln_search"]["cells"]) == 10
+
+
+# ---- exact cells (one-factor-at-a-time grids) -------------------------------------------------------------------
+CELLS = [{"event": "S2_cutin", "gap0_m": 8.0, "mu": 0.9}, {"event": "S2_cutin", "gap0_m": 16.0, "mu": None}]
+
+
+def _with_cells(reg):
+    reg["stages"]["qualification"]["cells"] = CELLS
+
+
+def test_registered_cell_passes(tmp_path):
+    root = make_repo(tmp_path, reg_edit=_with_cells)
+    assert run(root, cond=CELLS[1])["stage"] == "qualification"
+
+
+def test_unregistered_combination_blocked(tmp_path):
+    # every value is inside the grid, but the combination is not a registered cell
+    root = make_repo(tmp_path, reg_edit=_with_cells)
+    with pytest.raises(ProtocolError, match="not one of the registered cells"):
+        run(root, cond={"event": "S2_cutin", "gap0_m": 16.0, "mu": 0.9})
+
+
+def test_cell_outside_grid_is_invalid(tmp_path):
+    def edit(reg):
+        reg["stages"]["qualification"]["cells"] = [{"event": "S2_cutin", "gap0_m": 99.0, "mu": 0.9}]
+    root = make_repo(tmp_path, reg_edit=edit)
+    with pytest.raises(ProtocolError, match="outside grid"):
+        run(root)
