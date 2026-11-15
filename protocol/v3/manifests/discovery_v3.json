@@ -1,0 +1,232 @@
+{
+ "data": {
+  "version": "nuplan-v1.1",
+  "split": "val"
+ },
+ "rule": "protocol/v3/eligibility_v3.json",
+ "rule_sha256": "c38c0c223a19eda39d4eacaa802d13bb4a6a2fbebc8e629f50b59b2e5442f8b3",
+ "no_planner_run": true,
+ "set": "QUAL + DISCOVERY (+CAND)",
+ "entries": [
+  {
+   "log": "2021.06.07.12.01.13_veh-47_00730_00915",
+   "token": "5b12e07ef3d052b1",
+   "start_us": 1623082534099622,
+   "end_us": 1623082548999622,
+   "map": "us-nv-las-vegas-strip",
+   "scenario_type": "traversing_intersection",
+   "side": "left",
+   "ego_v0_mps": 13.13,
+   "order_key": "042955b64d4c91d19c2045a800570ad7bbabeb071664e6e4e6d8f0a01b9f581f"
+  },
+  {
+   "log": "2021.06.07.12.42.11_veh-38_03639_04063",
+   "token": "351777b90a0c5bdf",
+   "start_us": 1623088022650545,
+   "end_us": 1623088037550545,
+   "map": "us-nv-las-vegas-strip",
+   "scenario_type": "stationary",
+   "side": "left",
+   "ego_v0_mps": 10.6,
+   "order_key": "06feabdef7a9fc3693da95038926c2eb34b0c1f7d3a18d03393cf2d287447591"
+  },
+  {
+   "log": "2021.10.05.07.31.14_veh-53_00922_01526",
+   "token": "e3d55c55a7255346",
+   "start_us": 1633420273950017,
+   "end_us": 1633420293950017,
+   "map": "sg-one-north",
+   "scenario_type": "unknown",
+   "side": "left",
+   "ego_v0_mps": 8.01,
+   "order_key": "070730000109e814584a4b192e570ec48d6e530f40fed113c1895228c8c2610d"
+  },
+  {
+   "log": "2021.06.08.17.29.54_veh-16_00251_00460",
+   "token": "55941d0acb215440",
+   "start_us": 1623188161600017,
+   "end_us": 1623188181600017,
+   "map": "us-nv-las-vegas-strip",
+   "scenario_type": "unknown",
+   "side": "left",
+   "ego_v0_mps": 14.41,
+   "order_key": "091fe4d419e8bfb38469ff70877ddf1e222ff8f471c6d4010eacee801d7096d6"
+  },
+  {
+   "log": "2021.09.23.06.45.26_veh-50_00037_00232",
+   "token": "4ea78599d71c545f",
+   "start_us": 1632379666399383,
+   "end_us": 1632379686299383,
+   "map": "sg-one-north",
+   "scenario_type": "unknown",
+   "side": "right",
+   "ego_v0_mps": 10.3,
+   "order_key": "094ca9db9c160e3d80faf8b7119c34e6ad9f02c9cbf47a0f89e27b55e7efafea"
+  },
+  {
+   "log": "2021.09.23.01.44.00_veh-49_00853_01182",
+   "token": "ae8b0a199c115fc6",
+   "start_us": 1632362450899687,
+   "end_us": 1632362470899687,
+   "map": "sg-one-north",
+   "scenario_type": "unknown",
+   "side": "right",
+   "ego_v0_mps": 9.06,
+   "order_key": "094e9f39ef9c25f538df767300385bfe3be9c31be19df17dce27d171a95f3003"
+  },
+  {
+   "log": "2021.09.23.02.58.49_veh-53_00913_01591",
+   "token": "f2bec96aa8d55f50",
+   "start_us": 1632367320149339,
+   "end_us": 1632367340049339,
+   "map": "sg-one-north",
+   "scenario_type": "unknown",
+   "side": "left",
+   "ego_v0_mps": 8.8,
+   "order_key": "0a52c8cd76ae7c2ed7e053e0d3f98895b9dfeccf9dc0314112016db88511497a"
+  },
+  {
+   "log": "2021.06.08.16.31.33_veh-38_00748_01069",
+   "token": "f7288d186ff05739",
+   "start_us": 1623185270900073,
+   "end_us": 1623185285800073,
+   "map": "us-nv-las-vegas-strip",
+   "scenario_type": "traversing_intersection",
+   "side": "left",
+   "ego_v0_mps": 12.89,
+   "order_key": "0a702ffdbd2a5ccb7b2805be7ffd2ef129ad509500709f606380c98fdd8aa6fa"
+  },
+  {
+   "log": "2021.10.05.08.11.15_veh-50_01222_01462",
+   "token": "7fa061d9b9435edf",
+   "start_us": 1633422889450307,
+   "end_us": 1633422909450307,
+   "map": "sg-one-north",
+   "scenario_type": "unknown",
+   "side": "right",
+   "ego_v0_mps": 8.03,
+   "order_key": "0b02c2aeefc3f7ffd6e49fbf2e5bca4dee155182a030c812d5aad33e9cb46e00"
+  },
+  {
+   "log": "2021.06.08.13.23.30_veh-16_03366_03536",
+   "token": "49761d6e40ef515c",
+   "start_us": 1623176535249481,
+   "end_us": 1623176555149481,
+   "map": "us-nv-las-vegas-strip",
+   "scenario_type": "unknown",
+   "side": "left",
+   "ego_v0_mps": 9.82,
+   "order_key": "0b59a190c3a19574afb5d91e71fd7c6a8b23836bccbd9d842b3862beb937525e"
+  },
+  {
+   "log": "2021.08.09.17.55.59_veh-28_00320_00544",
+   "token": "fc60c54ad4c450c1",
+   "start_us": 1628532249100021,
+   "end_us": 1628532269100021,
+   "map": "us-ma-boston",
+   "scenario_type": "unknown",
+   "side": "right",
+   "ego_v0_mps": 8.57,
+   "order_key": "0cb1fde8597bfc03df26f3d1178fef725bb45450d0e0ce3990f1acea4c5eaf23"
+  },
+  {
+   "log": "2021.06.07.17.46.49_veh-35_03682_03892",
+   "token": "719a4e649f4b56cc",
+   "start_us": 1623106256851265,
+   "end_us": 1623106276851265,
+   "map": "us-nv-las-vegas-strip",
+   "scenario_type": "unknown",
+   "side": "left",
+   "ego_v0_mps": 11.4,
+   "order_key": "0cba312ad3a3be19808cae27cb1701d8972e993aeb9f04bfc0883bd0177e5080"
+  },
+  {
+   "log": "2021.08.24.17.01.06_veh-45_00228_00689",
+   "token": "d6e7d78276ea55f7",
+   "start_us": 1629825005800454,
+   "end_us": 1629825025800454,
+   "map": "us-pa-pittsburgh-hazelwood",
+   "scenario_type": "unknown",
+   "side": "right",
+   "ego_v0_mps": 11.16,
+   "order_key": "0d4b88136b8fcc7f8870497696ec88e1b8294b3d6384e5fbf0f5e01a9c484576"
+  },
+  {
+   "log": "2021.06.08.13.23.30_veh-16_03547_03686",
+   "token": "f8879ea96d135274",
+   "start_us": 1623176687349334,
+   "end_us": 1623176707249334,
+   "map": "us-nv-las-vegas-strip",
+   "scenario_type": "unknown",
+   "side": "left",
+   "ego_v0_mps": 13.19,
+   "order_key": "0fb95c416bbec6496e9d026561bbcb8b424852765950f9829f6966e48d380b03"
+  },
+  {
+   "log": "2021.06.07.12.01.13_veh-47_02060_02498",
+   "token": "94f3897e2014544d",
+   "start_us": 1623083929350110,
+   "end_us": 1623083949350110,
+   "map": "us-nv-las-vegas-strip",
+   "scenario_type": "unknown",
+   "side": "left",
+   "ego_v0_mps": 13.34,
+   "order_key": "11f0315f04b9f1aec6f42d89aadabdb97a14d8fa562fe6d41e31930dee6fe8a5"
+  },
+  {
+   "log": "2021.06.07.18.29.03_veh-16_00049_00824",
+   "token": "cb38e9af3ca85b5f",
+   "start_us": 1623105608099936,
+   "end_us": 1623105628099936,
+   "map": "us-nv-las-vegas-strip",
+   "scenario_type": "unknown",
+   "side": "left",
+   "ego_v0_mps": 8.08,
+   "order_key": "12b6537763c8fe210986767b731d3b9a8bea86f63f5c9af22c545748fdee1813"
+  },
+  {
+   "log": "2021.06.08.17.36.50_veh-26_02261_02604",
+   "token": "d6c945077ca157f1",
+   "start_us": 1623190649612084,
+   "end_us": 1623190669612084,
+   "map": "us-nv-las-vegas-strip",
+   "scenario_type": "unknown",
+   "side": "left",
+   "ego_v0_mps": 8.02,
+   "order_key": "14b6473a1451c64487fe69684442c0c2eaccd8ef0f00d96ec5ee62d55b1b50dc"
+  },
+  {
+   "log": "2021.06.08.14.35.24_veh-26_01356_01914",
+   "token": "038391b3d27e5106",
+   "start_us": 1623178900573229,
+   "end_us": 1623178920573229,
+   "map": "us-nv-las-vegas-strip",
+   "scenario_type": "unknown",
+   "side": "left",
+   "ego_v0_mps": 8.17,
+   "order_key": "16d22f3fd7b1fab9989b8e29c896f634f79394e2b6ae8e90b34d5566fbb9ae9e"
+  },
+  {
+   "log": "2021.06.07.19.29.59_veh-38_01315_01489",
+   "token": "62a2224f49315472",
+   "start_us": 1623110017400375,
+   "end_us": 1623110037300375,
+   "map": "us-nv-las-vegas-strip",
+   "scenario_type": "unknown",
+   "side": "left",
+   "ego_v0_mps": 10.54,
+   "order_key": "17734328e595e7e3a66f23e07044887b9cbf31a513fa1a3415a4e466c5762d4e"
+  },
+  {
+   "log": "2021.07.24.18.06.35_veh-35_00016_03642",
+   "token": "851f1bb7d45b5b0a",
+   "start_us": 1627150790400962,
+   "end_us": 1627150805300962,
+   "map": "us-nv-las-vegas-strip",
+   "scenario_type": "near_long_vehicle",
+   "side": "left",
+   "ego_v0_mps": 10.09,
+   "order_key": "18676583b11b2dd7786fb4345b0606be2a698e1f913549fa5694aa0776f90ec7"
+  }
+ ]
+}
