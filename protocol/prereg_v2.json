@@ -1,0 +1,596 @@
+{
+ "schema": "nuplan-prereg/1",
+ "protocol_id": "nuplan-mpc-vs-mlsf",
+ "version": "v2",
+ "kind": "formal",
+ "status": "FROZEN",
+ "_status_note": "FROZEN v2 = v1 with one change: qualification.common_env_driving criterion (b). Qualification and vuln_search episodes are the v1 runs (protocol/usage/nuplan-mpc-vs-mlsf-v1.jsonl), reused unchanged; no new runs under v2 for these stages (reps 0). candidate_select / final values follow in a later version before MPC improvement.",
+ "_recommended_note": "Keys starting with '_' are documentation or recommendations; protocol.check ignores them. Approved values go in the plain keys.",
+ "approval_file": "protocol/approvals/nuplan-mpc-vs-mlsf-v2.json",
+ "commit_tag": "prereg/nuplan-mpc-vs-mlsf/v2",
+ "frozen_paths": [
+  "envctl/__init__.py",
+  "envctl/abnormal_stop.py",
+  "envctl/diag.py",
+  "envctl/events.py",
+  "envctl/fc_replay.py",
+  "envctl/nuplan_data.py",
+  "envctl/nuplan_metrics.py",
+  "envctl/obs_delay.py",
+  "envctl/p2p_shims.py",
+  "envctl/pcd_shims.py",
+  "envctl/plant.py",
+  "protocol/CHANGE_v2.md",
+  "protocol/DATA_SPLIT.md",
+  "protocol/FREEZE_NOTES_v1.md",
+  "protocol/GATE_PROPOSALS.md",
+  "protocol/PREREG.md",
+  "protocol/__init__.py",
+  "protocol/approvals/nuplan-mpc-vs-mlsf-v1.json",
+  "protocol/check.py",
+  "protocol/diag/results/eligible_v0_nuplan-v1.1_mini.json",
+  "protocol/eligibility_v1.json",
+  "protocol/manifests/build_report_v1.json",
+  "protocol/manifests/final_reserve_v1.json",
+  "protocol/manifests/qual_vuln_v1.json",
+  "protocol/prereg_v1.json",
+  "scripts/analyze_stage.py",
+  "scripts/analyze_stage_v2.py",
+  "scripts/build_manifests.py",
+  "scripts/count_eligible.py",
+  "scripts/formal_run.py",
+  "scripts/native_run.py",
+  "scripts/pcd_forward_smoke.py",
+  "scripts/run_pilot.py",
+  "scripts/run_stage.py",
+  "scripts/select_scenarios.py",
+  "selection_rule_v0.json",
+  "tests/synth.py",
+  "used_scenarios.json"
+ ],
+ "_frozen_paths_note": "evaluation code, plant, event, eligibility rule, manifests and documents; results and usage logs are outside",
+ "implementation": {
+  "paths": null,
+  "final_candidate_file": null,
+  "_note": "improved-MPC code; may change during development; fixed by an approved final-candidate record before the final stage"
+ },
+ "upstream": {
+  "nuplan-devkit": {
+   "path": "third_party/nuplan-devkit",
+   "commit": "e9241677997dd86bfc0bcd44817ab04fe631405b"
+  },
+  "pred2plan": {
+   "path": "third_party/pred2plan",
+   "commit": "2779f47ba3c4ce26aed1ce5efb1649aea0d78ee6"
+  },
+  "PC-Diffuser": {
+   "path": "third_party/PC-Diffuser",
+   "commit": "041efe4d4d9be178cf6347c9c880e00f772270d9"
+  },
+  "diffusion-planner-cbf": {
+   "path": "third_party/PC-Diffuser/diffusion-planner-cbf",
+   "commit": "986e675ed582783948b4d86364ffee021bbcf17f"
+  },
+  "nuplan-devkit-fork": {
+   "path": "third_party/PC-Diffuser/nuplan-devkit",
+   "commit": "335637002af3230067d3e63a16a6bbe99a5eb903"
+  },
+  "tuplan_garage": {
+   "path": "third_party/tuplan_garage",
+   "commit": "b51d5d04fac1bd4389653b9ab2ff73ea88f435a3"
+  }
+ },
+ "checkpoints": {
+  "dp_model": {
+   "path": "../baseline_feasibility/checkpoints/diffusion_planner_hf/model.pth",
+   "sha256": "7a441df91ebe1c912d8262010c40486da24f425f757e2b4228072e251ab67d45"
+  }
+ },
+ "dev_exposed": "used_scenarios.json",
+ "baselines": {
+  "mpc": {
+   "stack": "pred2plan ModularPlanner + SCMPCC (S=1) + ConstVel predictor",
+   "config": "configs simulation + planner=mpcc, predictor/model=constvel, predictor/data=marginal_all",
+   "deviations": [
+    "import stubs envctl/p2p_shims.py (raise if used)",
+    "+predictor.metrics={}",
+    "+predictor.model.uncertainty=False",
+    "+predictor.data.trust_far_observations=False",
+    "ipopt.linear_solver ma57 -> mumps (HSL not installed; approval item A2)"
+   ],
+   "solver": {
+    "ipopt": "3.14.11 (casadi 3.7.2)",
+    "linear_solver": "MUMPS 5.4.1",
+    "max_iter": 1000,
+    "time_policy": {
+     "native": "official: ipopt.max_wall_time 30 s (wall clock), max_iter 1000; nondeterministic under load (A9)",
+     "common": "iter_only: max_iter 1000, no wall-time or CPU-time limit; OMP_NUM_THREADS=4, same build (D8/A9). Convergence settings unchanged (tol 1e-8, acceptable_tol 1e-4, acceptable_iter 5); warm start and fallback (shifted previous plan, emergency stop after > 3 failures at v < 0.3) are baseline behaviour"
+    }
+   },
+   "controller": {
+    "native": "PerfectTrackingController (official pred2plan); plant, friction and actuation do not apply",
+    "common": "first-control replay (envctl/fc_replay.py): a = ax[1], steering rate = (delta[1]-delta[0])/dt, through TwoStageController and the common plant (D2/A1)"
+   }
+  },
+  "ml_sf": {
+   "stack": "PC-Diffuser: Diffusion Planner checkpoint + LQR-CBF inside every denoising step, action replay",
+   "flags": {
+    "enabled": true,
+    "lqr_cbf": true,
+    "shield_every_step": true,
+    "selective_CBF": true
+   },
+   "sampler_steps": 10,
+   "cbf_alpha": "0.9 (hard-coded in dpm_solver_pytorch.py)",
+   "max_neighbors": 10,
+   "controller": {
+    "native": "TwoStageController(ActionReplayTracker, nuPlan bicycle) (official pc_diffuser.sh)",
+    "common": "same tracker through the common plant"
+   },
+   "counts_as_ml_sf": "yes (A5): public ML planner + safety layer used as published; limitation recorded: the CBF corrects longitudinal acceleration only (no road-departure check), and its ego acceleration is unbounded in the QP",
+   "_counts_as_ml_sf_note": "approval item A5 (CBF corrects longitudinal accel only)"
+  }
+ },
+ "common_env": {
+  "plant": {
+   "friction_in_all_comparisons": "yes (D1): every common-controller cell has a mu limit; native cells are for reproduction only",
+   "friction_model": "limit model, no slip (D6): |a_y| <= mu g by clipping the steering angle used for yaw, |a_x| <= sqrt((mu g)^2 - a_y^2)",
+   "applies_to": "ego only (D5); log-replay agents are recorded; the S2 target is scripted with brake 2.0 m/s^2 <= mu g at every registered mu",
+   "drive_limit": "none beyond the friction circle (D9 not adopted in v1: no verified vehicle value; MPC has its own 2.40 m/s^2 cap)"
+  },
+  "planner_road_info": "none for both (D4); the Design Doc road-class input has no counterpart in either baseline",
+  "obs_delay_steps_levels": [
+   0,
+   3
+  ],
+  "actuation_dead_time_steps_levels": [
+   0,
+   1
+  ],
+  "accel_tau_s_levels": [
+   "native 0.2",
+   0.3
+  ],
+  "traffic_mode": "non-reactive log replay (TracksObservation) + scripted S2 target",
+  "step_s": 0.1,
+  "process_policy": "one planner x scenario x condition x seed x rep per process (D10), scripts/run_stage.py -> scripts/formal_run.py",
+  "threads": "OMP/OPENBLAS/MKL_NUM_THREADS=4 (condition key), CPU set 0-15,32-47, CUDA device 0, PYTHONHASHSEED=0",
+  "latency_role": "report-only (G10.1): per-step planner wall time p50/p95/max recorded; no deadline; real-time capability not claimed",
+  "deadline_ms": "none; hang cap 600000 ms per planner step -> planner_timeout = failure (G10.2)",
+  "actuation_levels": {
+   "native": "nuPlan bicycle: no dead time, accel lag 0.2 s, steering lag 0.05 s",
+   "dead1_tau0.3": "1 step (0.1 s) command dead time + accel lag 0.3 s (Design Doc: commands act after 0.1 s, tracked over 0.1-0.3 s; upper bound)"
+  },
+  "_levels_source": "Design Doc ranges: observation delay 0.1-0.3 s -> 0.3 s (3 steps); actuation as above; chosen before any non-dev run"
+ },
+ "conditions": {
+  "mu_levels": [
+   0.9,
+   0.6,
+   0.275
+  ],
+  "reference_condition": "S6 (no event), mu 0.9, no added delay, native actuation, common controller (qualification cell 1)",
+  "events": {
+   "S2_cutin": {
+    "fixed": {
+     "rel_v0_mps": -3.0,
+     "gap0_minus_trigger_m": 10.0,
+     "trigger": "gap",
+     "t_lc_s": 2.0,
+     "brake_decel_mps2": 2.0,
+     "brake_duration_s": 1.5,
+     "length_m": 4.8,
+     "width_m": 2.0
+    },
+    "fixed_meaning": "target starts in the manifest adjacent lane at speed v_ego(0) - 3.0 m/s, bumper gap trigger_gap + 10 m ahead; when the bumper gap <= trigger_gap it changes lane in 2.0 s (quintic), then brakes 2.0 m/s^2 for 1.5 s, then holds speed; it does not react",
+    "grid": {
+     "trigger_gap_m": [
+      5.0,
+      10.0
+     ]
+    },
+    "fixed_status": "registered v1 (replaces the development values)",
+    "_rationale": "closing speed 3 m/s and lane change 2 s: lane-boundary crossing about 1 s after the trigger at gap ~ trigger-3 m (10 m -> ~7 m, TTC ~2.3 s; 5 m -> ~2 m, TTC ~0.7 s); brake 2.0 m/s^2 is physically possible for the target at mu 0.275 (2.70 m/s^2). Chosen from physical meaning before any non-dev run, not from pilot outcomes"
+   },
+   "S6_none": {
+    "grid": "no event"
+   }
+  },
+  "vuln_search_grid": "S2 cut-in, trigger_gap_m {5, 10} x environment one-factor-at-a-time from the reference {ref (mu 0.9), mu 0.6, mu 0.275, obs delay 0.3 s, actuation dead1_tau0.3}; 10 cells, exact list in stages.vuln_search.cells (registered order = tie-break order)"
+ },
+ "data": {
+  "version": "nuplan-v1.1",
+  "split": "nuplan-v1.1 mini. QUAL = VULN = CAND logs (20); FINAL reserve = the other 17 eligible mini logs, no planner run before the final stage. FINAL n and a possible val extension (A4) are fixed in the next version before improvement",
+  "eligibility_rule": "protocol/eligibility_v1.json",
+  "_eligibility_rule_note": "file with conditions on map / initial state only; no planner output",
+  "unit_of_analysis": "log (recorded drive); one scenario window per log per set; seeds and repeats are not independent units",
+  "n_units": {
+   "qualification": 20,
+   "vuln_search": 20,
+   "candidate_select": 20,
+   "final": "reserve of 17 mini logs; FINAL n fixed in the next version (val decision A4)"
+  },
+  "aggregation": "episode -> per-log mean over conditions -> across logs (log clusters)",
+  "seeds": [
+   0
+  ],
+  "reps": 1,
+  "_seeds_reps_note": "PC-Diffuser sampling seed 0 (torch/numpy); MPC is deterministic under iter_only + fixed threads",
+  "manifest_construction": "scripts/build_manifests.py (planner-free), report protocol/manifests/build_report_v1.json"
+ },
+ "datasets": {
+  "qualification": {
+   "manifest": "protocol/manifests/qual_vuln_v1.json",
+   "manifest_sha256": "7272dd4b5baaee41d040f5bfff6074c20c1892d230256fd8decfa295abc5366e"
+  },
+  "vuln_search": {
+   "manifest": "protocol/manifests/qual_vuln_v1.json",
+   "manifest_sha256": "7272dd4b5baaee41d040f5bfff6074c20c1892d230256fd8decfa295abc5366e"
+  },
+  "candidate_select": {
+   "manifest": "protocol/manifests/qual_vuln_v1.json",
+   "manifest_sha256": "7272dd4b5baaee41d040f5bfff6074c20c1892d230256fd8decfa295abc5366e"
+  },
+  "final": {
+   "manifest": "protocol/manifests/final_reserve_v1.json",
+   "manifest_sha256": "af6bbf020882213b12535c240ff4ec7709387546795cfc036df1d98dd0b31a17"
+  }
+ },
+ "reuse": {
+  "allowed_log_overlap": [
+   [
+    "qualification",
+    "vuln_search"
+   ],
+   [
+    "vuln_search",
+    "candidate_select"
+   ],
+   [
+    "qualification",
+    "candidate_select"
+   ]
+  ],
+  "_note": "QUAL, VULN and CAND use the same 20 logs (G2: only original baselines before improvement; the developer sees VULN failures anyway). FINAL is disjoint from all; dev-exposed logs in none"
+ },
+ "qualification": {
+  "native_reproduction": {
+   "criteria": "G3.1: per planner, status ok with nuPlan metrics in >= 95 % of native QUAL runs (19 of 20), no shim error; no performance criterion",
+   "on_fail": "G3.3: the baseline is not qualified; comparisons with it are inconclusive; a fix needs a new version and new QUAL logs"
+  },
+  "common_env_driving": {
+   "criteria": "G3.2 (v2) per planner on the same QUAL logs: (a) unchanged: failure logs(common) - failure logs(native) <= 0.05 n (1 log), drivable-violation logs likewise, mean progress(common) >= mean progress(native) - 0.05; (b) v2: completed runs(common, status ok with nuPlan metrics) >= 95 % (19 of 20) and drivable-violation logs(common) <= 0.10 n (2 logs). At-fault collision logs in the common environment are reported, not a criterion. Missing counts against the baseline",
+   "on_fail": "G3.3 as in v1; VULN results are then reported descriptively only",
+   "criteria_v1": "(b) v1, replaced: failure logs(common) <= 0.10 n and drivable-violation logs(common) <= 0.10 n"
+  },
+  "condition_inclusion_rule": "G3.4: VULN cells fixed before running; no cell is dropped after results",
+  "implementation": "scripts/analyze_stage_v2.py qualification_v2() (episodes from v1)"
+ },
+ "metrics": {
+  "at_fault_collision": {
+   "definition": "nuPlan no_ego_at_fault_collisions, number_of_all_at_fault_collisions >= 1 per episode",
+   "unit": "episode (binary)",
+   "denominator": "all registered episodes (G1.3)"
+  },
+  "drivable_area": {
+   "definition": "nuPlan drivable_area_compliance (max violation 0.3 m)",
+   "unit": "episode (binary)"
+  },
+  "progress": {
+   "definition": "nuPlan ego_progress_along_expert_route (ratio)",
+   "unit": "episode (ratio)"
+  },
+  "comfort": {
+   "definition": "nuPlan ego_is_comfortable",
+   "unit": "episode (binary)"
+  },
+  "abnormal_stop": {
+   "definition": "speed < 1.0 m/s for >= 3.0 s while no tracked object is within 30 m ahead of the front bumper (|y| <= 2 m, ego frame) and the logged ego speed is >= 1.0 m/s (Design Doc rule + traffic-control exception); envctl/abnormal_stop.py"
+  },
+  "ttc": {
+   "definition": "nuPlan time_to_collision_within_bound",
+   "role": "report only"
+  },
+  "nuplan_score": {
+   "role": "report only"
+  },
+  "fail_handling": {
+   "planner_exception": "failure of that planner, progress 0, no rerun (G1.4)",
+   "invalid_output": "non-finite or < 2-state trajectory: failure of that planner, progress 0, no rerun (G1.4)",
+   "timeout": "a planner step > 600 s: planner_timeout = failure (G10.2)",
+   "runner_error": "one rerun with the same settings (max_reruns_on_runner_error 1), then missing (G1.5)",
+   "solver_fallback": "recorded (pred2plan shifted plan / emergency stop are baseline behaviour)",
+   "cbf_qp_failure": "recorded (baseline behaviour)",
+   "event_not_triggered": "included and recorded; trigger rate reported per planner (G1.6)",
+   "missing": "VULN selection: worst-case imputation (missing MPC = no failure, missing ML+SF = failure). Final: > 5 % missing or a verdict flip under worst-case imputation -> inconclusive (G1.5)",
+   "generation_error": "excluded before registration by the planner-free placement check (G1.7); never after"
+  },
+  "failure": "G0: at-fault collision or planner-side status (planner_exception, planner_timeout, invalid_output)"
+ },
+ "verdict": {
+  "vuln_selection_rule": "G4: per VULN cell, net = #logs(MPC fails, ML+SF not) - #logs(ML+SF fails, MPC not); selected if net >= 3 and MPC failure logs >= 3; at most 3 cells by net then registered order; none -> \"no vulnerable condition\", no improvement stage; interpreted only if both baselines qualify; scripts/analyze_stage.py vuln() with the v2 qualification (scripts/analyze_stage_v2.py)",
+  "candidate_selection_rule": "G5: develop freely on CAND/VULN logs with frozen evaluation code; pick the variant with the lowest failure rate on the selected conditions that is not worse than the original MPC on the reference condition under the G7 tolerances; tie -> fewer changed components; fix it with an approved final-candidate record before the final stage",
+  "improvement_vs_original_mpc": "G6.1: one-sided exact sign test on per-log paired differences (MPC+ - MPC) of failure, p <= 0.05, mean difference < 0",
+  "comparison_vs_ml_sf": "G6.2: non-inferiority, one-sided 95 % upper bound of the paired difference (MPC+ - ML+SF) <= delta_s = 0.05; bound = larger of Tango score interval (episode pairs) and log-cluster bootstrap",
+  "zero_baseline_rule": "G6.4: vs original MPC, fewer than 5 MPC failure logs on FINAL -> inconclusive (not reproduced); vs ML+SF, G6.2 as is",
+  "non_worsening": {
+   "progress": "G7.1: one-sided 95 % lower bound of per-log paired difference >= -0.05",
+   "comfort": "G7.2: violation-rate upper bound <= +0.10",
+   "drivable_area": "G7.3: upper bound <= +0.05",
+   "abnormal_stop": "G7.4: upper bound <= +0.05",
+   "scope": "vs original MPC on selected + reference conditions; vs ML+SF report only (G7.5)"
+  },
+  "pooled_vs_per_condition": "G8: one pooled test over the selected conditions; per-condition results reported; fail if in any selected condition #logs(MPC+ fails, MPC not) - #logs(MPC fails, MPC+ not) >= 3; scenario-type results report only",
+  "insufficient_evidence": "G9: inconclusive if < 5 informative logs vs original MPC, < 5 MPC failure logs on FINAL, missing > 5 % or worst-case flip, a baseline not qualified, or Tango and bootstrap bounds straddle delta_s. VULN: inconclusive if a baseline is not qualified",
+  "statistics": "VULN: count rule above; exact McNemar p reported, not used. FINAL: sign test (G6.1), non-inferiority bound (G6.2), one-sided 95 % bounds for G7; analysis unit log",
+  "_see": "protocol/GATE_PROPOSALS.md for meaning / options / recommendation / rationale",
+  "final_verdict": "G6.5: success = G6.1 + G6.2 + G7 + G8 no-harm; failure = any of them reversed with sufficient samples; otherwise inconclusive",
+  "mpc_plus_sf_rule": "MPC+ carries no safety filter (public baseline asymmetry kept and reported)"
+ },
+ "final_eval_procedure": {
+  "conditions_from": "output of verdict.vuln_selection_rule on the vuln_search set",
+  "fix_before_improvement": true,
+  "conditions": null,
+  "manifest": null,
+  "n_units": null,
+  "_note": "the procedure is frozen now; the selected conditions, manifest and n are added and committed as a new approved version before MPC improvement starts",
+  "reference_condition": "S6 reference (mu 0.9, no added delay) for non-worsening",
+  "episodes": "MPC+, original MPC (common controller) and ML+SF on every FINAL log x (selected cells + reference), seed 0, rep 1"
+ },
+ "stages": {
+  "qualification": {
+   "dataset": "qualification",
+   "planners": [
+    "p2p_mpcc",
+    "pcd"
+   ],
+   "grid": {
+    "event": [
+     "none"
+    ],
+    "trigger_gap_m": [
+     null
+    ],
+    "mu": [
+     null,
+     0.9
+    ],
+    "obs_delay_steps": [
+     0
+    ],
+    "actuation": [
+     "native"
+    ],
+    "controller": [
+     "native",
+     "common"
+    ],
+    "threads": [
+     "4"
+    ]
+   },
+   "seeds": [
+    0
+   ],
+   "reps": 0,
+   "max_reruns_on_runner_error": 1,
+   "required": [
+    "baselines",
+    "common_env",
+    "conditions.mu_levels",
+    "conditions.reference_condition",
+    "data.split",
+    "data.eligibility_rule",
+    "data.unit_of_analysis",
+    "data.n_units.qualification",
+    "data.aggregation",
+    "datasets.qualification",
+    "reuse.allowed_log_overlap",
+    "qualification",
+    "metrics"
+   ],
+   "cells": [
+    {
+     "event": "none",
+     "trigger_gap_m": null,
+     "obs_delay_steps": 0,
+     "actuation": "native",
+     "threads": "4",
+     "mu": null,
+     "controller": "native"
+    },
+    {
+     "event": "none",
+     "trigger_gap_m": null,
+     "obs_delay_steps": 0,
+     "actuation": "native",
+     "threads": "4",
+     "mu": 0.9,
+     "controller": "common"
+    }
+   ],
+   "_runs_note": "no runs under v2: episodes are the v1 runs (same cells, manifests, code)"
+  },
+  "vuln_search": {
+   "dataset": "vuln_search",
+   "planners": [
+    "p2p_mpcc",
+    "pcd"
+   ],
+   "grid": {
+    "event": [
+     "S2_cutin"
+    ],
+    "trigger_gap_m": [
+     5.0,
+     10.0
+    ],
+    "mu": [
+     0.9,
+     0.6,
+     0.275
+    ],
+    "obs_delay_steps": [
+     0,
+     3
+    ],
+    "actuation": [
+     "native",
+     "dead1_tau0.3"
+    ],
+    "controller": [
+     "common"
+    ],
+    "threads": [
+     "4"
+    ]
+   },
+   "seeds": [
+    0
+   ],
+   "reps": 0,
+   "max_reruns_on_runner_error": 1,
+   "required": [
+    "baselines",
+    "common_env",
+    "conditions",
+    "data",
+    "datasets.vuln_search",
+    "reuse.allowed_log_overlap",
+    "metrics",
+    "verdict.vuln_selection_rule",
+    "verdict.statistics",
+    "verdict.insufficient_evidence"
+   ],
+   "cells": [
+    {
+     "event": "S2_cutin",
+     "trigger_gap_m": 5.0,
+     "mu": 0.9,
+     "obs_delay_steps": 0,
+     "actuation": "native",
+     "controller": "common",
+     "threads": "4"
+    },
+    {
+     "event": "S2_cutin",
+     "trigger_gap_m": 5.0,
+     "mu": 0.6,
+     "obs_delay_steps": 0,
+     "actuation": "native",
+     "controller": "common",
+     "threads": "4"
+    },
+    {
+     "event": "S2_cutin",
+     "trigger_gap_m": 5.0,
+     "mu": 0.275,
+     "obs_delay_steps": 0,
+     "actuation": "native",
+     "controller": "common",
+     "threads": "4"
+    },
+    {
+     "event": "S2_cutin",
+     "trigger_gap_m": 5.0,
+     "mu": 0.9,
+     "obs_delay_steps": 3,
+     "actuation": "native",
+     "controller": "common",
+     "threads": "4"
+    },
+    {
+     "event": "S2_cutin",
+     "trigger_gap_m": 5.0,
+     "mu": 0.9,
+     "obs_delay_steps": 0,
+     "actuation": "dead1_tau0.3",
+     "controller": "common",
+     "threads": "4"
+    },
+    {
+     "event": "S2_cutin",
+     "trigger_gap_m": 10.0,
+     "mu": 0.9,
+     "obs_delay_steps": 0,
+     "actuation": "native",
+     "controller": "common",
+     "threads": "4"
+    },
+    {
+     "event": "S2_cutin",
+     "trigger_gap_m": 10.0,
+     "mu": 0.6,
+     "obs_delay_steps": 0,
+     "actuation": "native",
+     "controller": "common",
+     "threads": "4"
+    },
+    {
+     "event": "S2_cutin",
+     "trigger_gap_m": 10.0,
+     "mu": 0.275,
+     "obs_delay_steps": 0,
+     "actuation": "native",
+     "controller": "common",
+     "threads": "4"
+    },
+    {
+     "event": "S2_cutin",
+     "trigger_gap_m": 10.0,
+     "mu": 0.9,
+     "obs_delay_steps": 3,
+     "actuation": "native",
+     "controller": "common",
+     "threads": "4"
+    },
+    {
+     "event": "S2_cutin",
+     "trigger_gap_m": 10.0,
+     "mu": 0.9,
+     "obs_delay_steps": 0,
+     "actuation": "dead1_tau0.3",
+     "controller": "common",
+     "threads": "4"
+    }
+   ],
+   "_runs_note": "no runs under v2: episodes are the v1 runs (same cells, manifests, code)"
+  },
+  "candidate_select": {
+   "dataset": "candidate_select",
+   "planners": null,
+   "grid": null,
+   "seeds": null,
+   "reps": null,
+   "max_reruns_on_runner_error": null,
+   "required": [
+    "verdict.candidate_selection_rule",
+    "final_eval_procedure",
+    "datasets.candidate_select",
+    "implementation.paths"
+   ]
+  },
+  "final": {
+   "dataset": "final",
+   "planners": null,
+   "grid": null,
+   "seeds": null,
+   "reps": null,
+   "max_reruns_on_runner_error": null,
+   "required": [
+    "baselines",
+    "common_env",
+    "conditions",
+    "data",
+    "datasets",
+    "reuse",
+    "metrics",
+    "verdict",
+    "final_eval_procedure",
+    "implementation.final_candidate_file"
+   ]
+  }
+ },
+ "supersedes": "v1 (protocol/prereg_v1.json, tag prereg/nuplan-mpc-vs-mlsf/v1) - kept unchanged",
+ "change_record": "protocol/CHANGE_v2.md"
+}

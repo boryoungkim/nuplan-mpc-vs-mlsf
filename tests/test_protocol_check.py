@@ -299,3 +299,13 @@ def test_cell_outside_grid_is_invalid(tmp_path):
     root = make_repo(tmp_path, reg_edit=edit)
     with pytest.raises(ProtocolError, match="outside grid"):
         run(root)
+
+
+def test_real_v2_registration_reuses_v1_runs_only():
+    from protocol.check import validate_stage
+    reg = json.loads((ROOT / "protocol/prereg_v2.json").read_text())
+    assert validate_stage(reg, "qualification") == [] and validate_stage(reg, "vuln_search") == []
+    assert reg["stages"]["qualification"]["reps"] == 0 and reg["stages"]["vuln_search"]["reps"] == 0   # no v2 runs
+    v1 = json.loads((ROOT / "protocol/prereg_v1.json").read_text())
+    assert reg["stages"]["vuln_search"]["cells"] == v1["stages"]["vuln_search"]["cells"]
+    assert reg["datasets"] == v1["datasets"]

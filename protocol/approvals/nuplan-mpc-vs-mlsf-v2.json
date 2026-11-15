@@ -1,0 +1,9 @@
+{
+ "registration": "protocol/prereg_v2.json",
+ "registration_sha256": "6e5bf5590c325b459d1a9a39c8f0f0c46600a93da22a9bfa736102ee4c2ef736",
+ "approved_by": "user (chat, 2026-11-16)",
+ "date": "2026-11-16",
+ "basis": "V2는 승인.",
+ "scope": "v1 -> v2: qualification.common_env_driving criterion (b) only, as listed in protocol/CHANGE_v2.md (proposal shown to the user before approval). Approved after the v1 qualification results and before any vuln_search analysis.",
+ "notes": "protocol/CHANGE_v2.md"
+}
