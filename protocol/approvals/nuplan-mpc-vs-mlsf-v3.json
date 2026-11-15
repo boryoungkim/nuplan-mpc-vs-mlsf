@@ -1,0 +1,9 @@
+{
+ "registration": "protocol/prereg_v3.json",
+ "registration_sha256": "1e62a0628c8ca9521de13fba162513d24e0f34bc5a2b0f9b16a4ebe3b2f2f277",
+ "approved_by": "user (chat, 2026-11-16)",
+ "date": "2026-11-16",
+ "basis": "승인.",
+ "scope": "v3 revision 2 as committed in 75ad80e (only change at freeze: status DRAFT -> FROZEN). Includes the review decisions: 6-4 approved earlier; 6-1..6-3 and 5A-5D as revised in protocol/v3/REVIEW_v3.md (revision 2) and verified in protocol/v3/CHECKS_v3.md. Earlier chat approvals: V3_DESIGN_DRAFT.md D-a..D-i, P-1..P-7.",
+ "notes": "protocol/v3/REVIEW_v3.md, protocol/v3/CHECKS_v3.md, protocol/v3/CHANGE_v3.md"
+}

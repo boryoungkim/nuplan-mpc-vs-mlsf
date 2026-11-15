@@ -3,7 +3,7 @@
  "protocol_id": "nuplan-mpc-vs-mlsf",
  "version": "v3",
  "kind": "formal",
- "status": "DRAFT",
+ "status": "FROZEN",
  "_status_note": "DRAFT until approval; FROZEN = approval record with this file's sha256 + tag prereg/nuplan-mpc-vs-mlsf/v3",
  "_recommended_note": "Keys starting with '_' are documentation or recommendations; protocol.check ignores them. Approved values go in the plain keys.",
  "approval_file": "protocol/approvals/nuplan-mpc-vs-mlsf-v3.json",

@@ -7,7 +7,7 @@ reg = json.loads((R / "protocol/prereg_v2.1.json").read_text())
 from formal_run_v3 import EVENT_LEVELS
 sha = lambda p: hashlib.sha256((R / p).read_bytes()).hexdigest() if (R / p).exists() else None
 reg["version"] = "v3"
-reg["status"] = "DRAFT"
+reg["status"] = sys.argv[2] if len(sys.argv) > 2 else "DRAFT"     # FROZEN only at the freeze commit
 reg["supersedes"] = "v2.1 (kept unchanged). v1-v2.1 used mini logs, 44/64 of which are PC-Diffuser training logs"
 reg["change_record"] = "protocol/v3/CHANGE_v3.md"
 reg["_status_note"] = "DRAFT until approval; FROZEN = approval record with this file's sha256 + tag prereg/nuplan-mpc-vs-mlsf/v3"
