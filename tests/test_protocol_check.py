@@ -309,3 +309,13 @@ def test_real_v2_registration_reuses_v1_runs_only():
     v1 = json.loads((ROOT / "protocol/prereg_v1.json").read_text())
     assert reg["stages"]["vuln_search"]["cells"] == v1["stages"]["vuln_search"]["cells"]
     assert reg["datasets"] == v1["datasets"]
+
+
+def test_real_v21_registration_adds_fallback_only():
+    from protocol.check import validate_stage
+    v2 = json.loads((ROOT / "protocol/prereg_v2.json").read_text())
+    v21 = json.loads((ROOT / "protocol/prereg_v2.1.json").read_text())
+    assert validate_stage(v21, "vuln_search") == [] and v21["stages"]["vuln_search"]["reps"] == 0
+    assert "fallback_condition" in v21["verdict"] and "fallback_condition" not in v2["verdict"]
+    assert v21["qualification"]["common_env_driving"] == v2["qualification"]["common_env_driving"]
+    assert v21["stages"]["vuln_search"]["cells"] == v2["stages"]["vuln_search"]["cells"]

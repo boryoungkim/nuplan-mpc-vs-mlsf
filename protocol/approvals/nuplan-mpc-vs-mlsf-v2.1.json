@@ -1,0 +1,9 @@
+{
+ "registration": "protocol/prereg_v2.1.json",
+ "registration_sha256": "10c621118ad7b4c7a835ddf48af6a9437287dae6a1da104cb0b04e49a45f6ebb",
+ "approved_by": "user (chat, 2026-11-16)",
+ "date": "2026-11-16",
+ "basis": "C로 진행해줘.",
+ "scope": "v2 -> v2.1: verdict.fallback_condition (option C as proposed in chat: S6 reference only if no VULN cell is selected). Declared before any vuln_search result was analysed.",
+ "notes": "protocol/CHANGE_v2.1.md"
+}
