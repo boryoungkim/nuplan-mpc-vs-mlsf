@@ -137,7 +137,7 @@ def validate_stage(reg: Dict[str, Any], stage: str) -> List[str]:
     st = reg.get("stages", {}).get(stage)
     if st is None:
         return [f"stage '{stage}' not in registration"]
-    for path in st.get("required", []):
+    for path in st.get("required") or []:
         miss = missing_values(_get(reg, path), path)
         reasons += [f"required value missing: {m}" for m in miss]
     for path in ("planners", "seeds", "reps", "dataset"):
@@ -199,7 +199,7 @@ def preflight(root: Path, registration: Path, stage: str, request: Dict[str, Any
     if not tag_sha:
         reasons.append(f"commit tag not found: {tag}")
     else:
-        for rel in [reg_rel] + ([appr_rel] if appr_rel else []) + list(reg.get("frozen_paths", [])):
+        for rel in [reg_rel] + ([appr_rel] if appr_rel else []) + list(reg.get("frozen_paths") or []):
             at = _file_at(root, tag_sha, rel)
             if at is None:
                 reasons.append(f"{rel} is not in commit {tag}")
@@ -208,7 +208,7 @@ def preflight(root: Path, registration: Path, stage: str, request: Dict[str, Any
 
     # 5 working tree
     porcelain = _git(root, "status", "--porcelain", "--untracked-files=all")
-    frozen = set(reg.get("frozen_paths", [])) | {reg_rel} | ({appr_rel} if appr_rel else set())
+    frozen = set(reg.get("frozen_paths") or []) | {reg_rel} | ({appr_rel} if appr_rel else set())
     for line in porcelain.splitlines():
         code, rel = line[:2], line[3:].strip().strip('"')
         if code == "??":
@@ -260,7 +260,7 @@ def preflight(root: Path, registration: Path, stage: str, request: Dict[str, Any
     if kind == "formal":
         if log in dev["logs"]:
             reasons.append(f"log {log} is dev-exposed; not allowed in formal stage {stage}")
-        allowed = {frozenset(p) for p in (reg.get("reuse") or {}).get("allowed_log_overlap", [])}
+        allowed = {frozenset(p) for p in ((reg.get("reuse") or {}).get("allowed_log_overlap") or [])}
         sets = {}
         for k, d in (reg.get("datasets") or {}).items():
             if d and d.get("manifest") and (root / d["manifest"]).exists():

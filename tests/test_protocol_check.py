@@ -247,3 +247,13 @@ def test_diag_stage_requires_dev_log(tmp_path):
     preflight(root, root / "protocol/prereg_t_v1.json", "p1", req(token=f"{DEV}:tok_dev", cond={"mu": 0.9}))
     with pytest.raises(ProtocolError):
         preflight(root, root / "protocol/prereg_t_v1.json", "p1", req(token="A:tok_A", cond={"mu": 0.9}))
+
+
+def test_real_draft_registration_is_rejected_cleanly():
+    """The committed DRAFT (values null) must be refused with reasons, not crash."""
+    reg = ROOT / "protocol/prereg_v1.json"
+    for stage in ("qualification", "vuln_search", "candidate_select", "final"):
+        with pytest.raises(ProtocolError) as e:
+            preflight(ROOT, reg, stage, req(token="X:Y", cond={}))
+        assert any("need FROZEN" in r for r in e.value.reasons)
+        assert any("required value missing" in r for r in e.value.reasons)
