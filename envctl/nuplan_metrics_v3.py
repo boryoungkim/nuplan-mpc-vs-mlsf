@@ -33,14 +33,17 @@ def compute_v3(sim, scenario, planner_name: str, reactive: bool, out_dir: str) -
         times = [s.ego_state.time_point.time_us for s in sim.history.data]
         first_step = times.index(ts[0]) if ts[0] in times else min(range(len(times)), key=lambda i: abs(times[i] - ts[0]))
     prog_full = base["metric_scores"].get("ego_progress_along_expert_route")
-    prog_trunc = prog_full
+    stats_full = dict(base["statistics"].get("ego_progress_along_expert_route", {}))
+    prog_trunc, stats_trunc = prog_full, stats_full
     if first_step is not None:
         h2 = copy.copy(sim.history)
         h2.data = sim.history.data[: first_step + 1]
         pm = by_name["ego_progress_along_expert_route"]
         res = pm.compute(h2, scenario)
         prog_trunc = res[0].metric_score if res else None
+        stats_trunc = {st.name: st.value for st in res[0].statistics} if res else {}
+    # the denominator (expert progress along the expert route) depends on the scenario only; both computations report it
     base["v3"] = {"first_at_fault_timestamp_us": ts[0] if ts else None, "first_at_fault_step": first_step,
                   "n_at_fault_timestamps": len(ts), "progress_until_first_at_fault": prog_trunc,
-                  "progress_nuplan": prog_full}
+                  "progress_nuplan": prog_full, "progress_stats_full": stats_full, "progress_stats_truncated": stats_trunc}
     return base

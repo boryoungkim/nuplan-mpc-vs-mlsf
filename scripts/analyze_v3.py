@@ -13,8 +13,12 @@ Qualification (per planner, cells: S6 native NR, S6 common NR) = v2 rule:
         mean progress(common) >= mean progress(native) - 0.05 (progress until the first at-fault collision, D-g)
   G3.2b completed(common) >= 95 % and drivable-violation logs(common) <= 0.10 n; at-fault logs reported only
 Discovery selection over the cells listed in verdict.selection_cells (reactive traffic, 40 cells):
-  collision track  worst-case imputation (missing / first-step crash: MPC = no failure, ML+SF = failure);
+  collision track  selection values: missing or first-step crash -> MPC "no failure", ML+SF "failure". This
+                   imputation makes the claim "MPC is weaker here" harder to establish (it never adds MPC-only
+                   failures). Raw statuses are reported separately and are not overwritten.
                    net = #logs(MPC fails, ML+SF not) - #logs(ML+SF fails, MPC not) >= 3 and MPC failure logs >= 3
+  interpretability a cell where either planner has first-step crashes in >= 2 logs is not selectable (reported);
+                   the known cause (pred2plan track table, observation delay) is fixed by envctl/log_view.py
   progress track   S3-S5 cells only; pairs where one planner is "complete" and the other "stuck" (any collision, planner
                    failure or missing in the pair -> excluded); net = #(MPC stuck, ML+SF complete) -
                    #(ML+SF stuck, MPC complete) >= 3 and MPC stuck logs >= 3
@@ -145,7 +149,12 @@ def discovery(reg, qual):
             s_ = any(f(ep, MLSF) for ep in ev[MLSF][log]) if ev[MLSF][log] else True
             mpc_fail += m
             (only_m if m and not s_ else only_s if s_ and not m else both if m and s_ else []).append(log)
-        row = {"cell": ci, "condition": c, "selection_cell": ci in sel_cells,
+        crash_logs = {p: sorted({log for log in logs for e in ev[p][log] if e.get("crash_first")}) for p in (MPC, MLSF)}
+        raw_fail_logs = {p: sorted({log for log in logs for e in ev[p][log] if e["fail"]}) for p in (MPC, MLSF)}
+        interpretable = all(len(v) < 2 for v in crash_logs.values())
+        row = {"cell": ci, "condition": c, "selection_cell": ci in sel_cells, "interpretable": interpretable,
+               "raw": {"first_step_crash_logs": crash_logs, "fail_logs": raw_fail_logs,
+                       "missing_episodes": {p: sum(1 for log in logs for e in ev[p][log] if e["missing"]) for p in (MPC, MLSF)}},
                "collision": {"net": len(only_m) - len(only_s), "mpc_fail_logs": mpc_fail, "mpc_only": only_m,
                              "mlsf_only": only_s, "both": both,
                              "mcnemar_p": round(binom_two_sided(len(only_m), len(only_m) + len(only_s)), 4)}}
@@ -178,7 +187,7 @@ def discovery(reg, qual):
                 "mean_progress": round(sum(e["progress"] for e in ok if e.get("progress") is not None) / max(1, sum(1 for e in ok if e.get("progress") is not None)), 3) if ok else None,
                 "drivable_viol_rate": round(sum(1 for e in ok if e.get("drivable_ok") == 0) / len(ok), 3) if ok else None}
         rows.append(row)
-        if ci in sel_cells:
+        if ci in sel_cells and interpretable:
             cc = row["collision"]
             if cc["net"] >= 3 and cc["mpc_fail_logs"] >= 3:
                 cands.append({"cell": ci, "track": "collision", "net": cc["net"], "condition": c, "logs": cc["mpc_only"]})

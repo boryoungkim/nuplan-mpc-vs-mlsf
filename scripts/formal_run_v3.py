@@ -72,8 +72,9 @@ EVENT_LEVELS = {
 }
 
 
-def build_event_v3(sc, event, level, side, mu, levels=EVENT_LEVELS):
-    """Planner-free; also used by the v3 manifest builder for the placement check."""
+def build_event_v3(sc, event, level, side, mu=None, levels=EVENT_LEVELS):
+    """Planner-free; also used by the v3 manifest builder for the placement check.
+    mu caps the scripted vehicles' accelerations; the formal runs pass None (friction applies to the ego only, D5)."""
     ego0 = sc.initial_ego_state
     ego_xy, adj_xy, lane_id, adj_id = lanes_from_nuplan_map(sc.map_api, ego0, side)
     lane = LanePath(ego_xy)
@@ -98,6 +99,7 @@ def main():
     ap.add_argument("--side", default=None)
     ap.add_argument("--steps", type=int, default=None)
     ap.add_argument("--levels-json", default=None, help="dev only: event level values")
+    ap.add_argument("--no-logview", action="store_true", help="dev only: regression check without envctl/log_view.py")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     cond = json.loads(a.condition)
@@ -113,8 +115,8 @@ def main():
     levels = EVENT_LEVELS
     pre = entry = None
     if a.protocol_stage:
-        if a.steps is not None or a.levels_json:
-            raise SystemExit("--steps / --levels-json are for development runs only")
+        if a.steps is not None or a.levels_json or a.no_logview:
+            raise SystemExit("--steps / --levels-json / --no-logview are for development runs only")
         from protocol.check import ProtocolError, preflight
         try:
             pre = preflight(ROOT, Path(a.registration), a.protocol_stage,
@@ -140,7 +142,7 @@ def main():
     sc = load_scenario(a.token)
     ev, lanes = None, {}
     if cond["event"] != "none":
-        ev, lanes = build_event_v3(sc, cond["event"], cond["level"], side, cond["mu"], levels)
+        ev, lanes = build_event_v3(sc, cond["event"], cond["level"], side, None, levels)   # ego-only friction (D5)
         world_sc = MultiEventScenario(sc, ev)
     else:
         world_sc = sc
@@ -155,8 +157,14 @@ def main():
 
     solver_policy = "official" if cond["controller"] == "native" else "iter_only"
     tag = (f"v3_{a.protocol_stage or 'dev'}_{a.token.split(':')[1]}_{cond['event']}_{cond['level']}_{cond['mu']}_"
-           f"{cond['obs_delay_steps']}_{cond['actuation']}_{cond['traffic']}_{cond['controller']}_s{a.seed}_r{a.rep}")
-    planner, tracker, versions = build_planner(a.planner, world_sc, cache_tag=tag, solver_policy=solver_policy)
+           f"{cond['obs_delay_steps']}_{cond['actuation']}_{cond['traffic']}_{cond['controller']}_s{a.seed}_r{a.rep}"
+           f"{'_nolv' if a.no_logview else ''}")    # the converted log view differs with / without envctl/log_view.py
+    planner_sc, logview = world_sc, None
+    if a.planner == "p2p_mpcc" and not a.no_logview:
+        # pred2plan track table also lists tracks seen only before t = 0 (observation-delay crash fix, envctl/log_view.py)
+        from envctl.log_view import PastTracksLogView
+        planner_sc = logview = PastTracksLogView(world_sc, past_horizon_s=3.0)
+    planner, tracker, versions = build_planner(a.planner, planner_sc, cache_tag=tag, solver_policy=solver_policy)
     act = ACTUATION[cond["actuation"]]
     plant = ControlledKinematicBicycleModel(VEH, mu=cond["mu"], dead_time_steps=act["dead_time_steps"],
                                             accel_tau_s=act["accel_tau_s"], record=True)
@@ -230,6 +238,21 @@ def main():
         except Exception:  # noqa: BLE001
             status, err = "runner_error", "metrics: " + traceback.format_exc()[-1200:]
     hist = sim.history.data
+    overlap = None
+    if ev is not None:
+        # scripted vehicle boxes overlapping background objects (recorded only; no exclusion after the fact)
+        ev_tokens = {v.token for v in ev.vehs}
+        steps_ov, first_ov, toks = 0, None, set()
+        for i, s_ in enumerate(hist):
+            objs = s_.observation.tracked_objects.tracked_objects
+            evs = [o for o in objs if o.track_token in ev_tokens]
+            hit = [(e.track_token, o.track_token) for e in evs for o in objs
+                   if o.track_token not in ev_tokens and e.box.geometry.intersects(o.box.geometry)]
+            if hit:
+                steps_ov += 1
+                first_ov = round(i * 0.1, 2) if first_ov is None else first_ov
+                toks.update(hit)
+        overlap = {"steps": steps_ov, "first_t_s": first_ov, "pairs": sorted(f"{a}|{b}" for a, b in toks)[:20]}
     n_at_fault = None
     if metrics and "statistics" in metrics:
         n_at_fault = metrics["statistics"].get("no_ego_at_fault_collisions", {}).get("number_of_all_at_fault_collisions")
@@ -255,6 +278,8 @@ def main():
                     "abnormal_stop": astop["abnormal_stop"] if astop else None},
         "nuplan_metrics": metrics, "abnormal_stop": astop, "pass_detail": passed,
         "event_record": ev.record() if ev else None, "event_trace": ev.trace if ev else None,
+        "event_background_overlap": overlap,
+        "logview_added_tracks": logview.added_tokens if logview else None,
         "planner_wall_ms": {"first": wall[0] if wall else None,
                             "p50": float(np.percentile(wall, 50)) if wall else None,
                             "p95": float(np.percentile(wall, 95)) if wall else None,

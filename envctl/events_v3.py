@@ -3,8 +3,9 @@
 Coordinates: s = arc length along the ego lane centre line, d = signed lateral offset (d > 0 left). The adjacent lane is
 the signed offset profile d_adj(s) (from envctl.events.lateral_offset_profile). Every scripted vehicle is a box of
 length 4.8 m x width 2.0 m that moves along (s, d); it does not react to the ego or to other agents (the event is the
-controlled variable). Accelerations of scripted vehicles are capped at mu*g when a friction level is given
-(common road surface for scripted vehicles; log-replay agents cannot be limited).
+controlled variable). Friction applies to the ego only (decision D5): the formal runner builds events with mu=None, so
+scripted vehicles use their set accelerations in every friction cell and the event unfolds the same way in every cell
+(the optional mu cap exists for diagnostics only). Set and applied values are recorded.
 
 Events (parameters per severity level come from the registration; nothing here is tuned to planner results):
   S1 lead_brake      lead in the ego lane, gap0 = thw*v_ego0, speed v_ego0; at t_trigger brakes with `decel` to a
@@ -220,7 +221,10 @@ class CutIn(ScriptedEvent):
             if p >= 1.0 - 1e-9:
                 C.d, C.d_dot = 0.0, 0.0
                 self.phase, self._tb = "brake", self.t + dt
-                self.rec["t_lc_end"] = self.t + dt
+                g_end = C.s - LEN / 2 - self.ego_front_s(ego)
+                rel = float(ego.dynamic_car_state.speed) - C.v          # closing speed (> 0: ego faster)
+                self.rec.update(t_lc_end=self.t + dt, gap_at_lc_end=g_end, closing_speed_at_lc_end=rel,
+                                ttc_at_lc_end=(g_end / rel) if rel > 1e-6 else None)
         elif self.phase == "brake" and self.t + dt - self._tb >= self.p["brake_s"] - 1e-9:
             self.phase = "hold"
         elif self.phase == "cruise":
@@ -246,7 +250,10 @@ class RevealedStop(ScriptedEvent):
         gap_ab = (B.s - LEN / 2) - (A.s + LEN / 2)
         if self.phase == "follow" and gap_ab <= A.v * self.p["ttc_reveal_s"]:
             self.phase, self._t0, self._dside = "cut_out", self.t, self.d_adj(A.s)
-            self.rec.update(t_reveal=self.t, ego_gap_to_b_at_reveal=(B.s - LEN / 2) - self.ego_front_s(ego))
+            g = (B.s - LEN / 2) - self.ego_front_s(ego)
+            v_e = float(ego.dynamic_car_state.speed)
+            self.rec.update(t_reveal=self.t, lead_ttc_to_b_at_reveal=gap_ab / A.v if A.v > 1e-6 else None,
+                            ego_gap_to_b_at_reveal=g, ego_ttc_to_b_at_reveal=(g / v_e) if v_e > 1e-6 else None)
         A.s += A.v * dt
         if self.phase == "cut_out":
             p = (self.t + dt - self._t0) / self.p["t_lc_s"]
