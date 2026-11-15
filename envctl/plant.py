@@ -57,6 +57,8 @@ class PlantStepLog:
     a_lat: float
     friction_active: bool
     v: float
+    delta_demand: float = float("nan")   # steering angle before the friction clip
+    a_lat_demand: float = float("nan")   # v^2 tan(delta_demand) / L, before the friction clip
 
 
 @dataclass
@@ -157,7 +159,8 @@ class ControlledKinematicBicycleModel(KinematicBicycleModel):
         prop = self._update_commands(state, cmd, sampling_time)
         v = prop.dynamic_car_state.rear_axle_velocity_2d.x
         a_lag = prop.dynamic_car_state.rear_axle_acceleration_2d.x
-        delta_now, a_x, a_y, active = self._friction(v, prop.tire_steering_angle, a_lag)
+        delta_dem = prop.tire_steering_angle
+        delta_now, a_x, a_y, active = self._friction(v, delta_dem, a_lag)
 
         L = self._vehicle.wheel_base
         dt = sampling_time
@@ -188,16 +191,19 @@ class ControlledKinematicBicycleModel(KinematicBicycleModel):
             tire_steering_rate=steer_rate,
         )
         if self._record:
-            self._log(state, ideal, cmd, a_lag, a_x, delta_now, active, a_y)
+            self._log(state, ideal, cmd, a_lag, a_x, delta_now, active, a_y, delta_dem)
         return nxt
 
-    def _log(self, state, ideal, cmd, a_lag, a_fric, delta, active, a_y=None):
+    def _log(self, state, ideal, cmd, a_lag, a_fric, delta, active, a_y=None, delta_dem=None):
         v = state.dynamic_car_state.rear_axle_velocity_2d.x
         if a_y is None:
             a_y = v * v * math.tan(delta) / self._vehicle.wheel_base
+        if delta_dem is None:
+            delta_dem = delta
         self.log.append(PlantStepLog(
             t_us=state.time_point.time_us,
             a_ideal=ideal.rear_axle_acceleration_2d.x, sr_ideal=ideal.tire_steering_rate,
             a_applied_cmd=cmd.rear_axle_acceleration_2d.x, sr_applied_cmd=cmd.tire_steering_rate,
             a_after_lag=a_lag, a_after_friction=a_fric, delta=delta, a_lat=a_y,
-            friction_active=active, v=v))
+            friction_active=active, v=v, delta_demand=delta_dem,
+            a_lat_demand=v * v * math.tan(delta_dem) / self._vehicle.wheel_base))

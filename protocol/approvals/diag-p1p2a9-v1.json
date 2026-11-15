@@ -1,0 +1,10 @@
+{
+ "protocol_id": "diag-p1p2a9",
+ "version": "v1",
+ "registration": "protocol/diag/diag_p1p2a9_v1.json",
+ "registration_sha256": "359d31b4dbe95c352d7483ada0372b5147a893bea74ed8b8cb482facd5881f43",
+ "approved_by": "user (chat, 2026-11-15)",
+ "date": "2026-11-15",
+ "scope": "P1/P2 diagnostics on already-seen development scenes and synthetic tests only; plan documented and committed before running. Not an approval of D1-D8 proposals, of formal evaluation runs, or of gate values.",
+ "recorded_by": "Claude (from the user's message)"
+}

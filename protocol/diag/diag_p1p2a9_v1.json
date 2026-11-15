@@ -1,0 +1,230 @@
+{
+ "schema": "nuplan-prereg/1",
+ "protocol_id": "diag-p1p2a9",
+ "version": "v1",
+ "kind": "diag",
+ "status": "APPROVED",
+ "_note": "Development diagnostic record (measurement system), not a performance gate. Plan: protocol/diag/P1P2A9_PLAN.md",
+ "approval_file": "protocol/approvals/diag-p1p2a9-v1.json",
+ "commit_tag": "diag/p1p2a9/v1",
+ "frozen_paths": [
+  "envctl/__init__.py",
+  "envctl/diag.py",
+  "envctl/events.py",
+  "envctl/fc_replay.py",
+  "envctl/nuplan_data.py",
+  "envctl/nuplan_metrics.py",
+  "envctl/obs_delay.py",
+  "envctl/p2p_shims.py",
+  "envctl/pcd_shims.py",
+  "envctl/plant.py",
+  "scripts/native_run.py",
+  "scripts/run_pilot.py",
+  "scripts/pcd_forward_smoke.py",
+  "tests/synth.py",
+  "protocol/__init__.py",
+  "protocol/check.py",
+  "used_scenarios.json",
+  "protocol/diag/P1P2A9_PLAN.md"
+ ],
+ "implementation": {
+  "paths": [],
+  "final_candidate_file": null
+ },
+ "upstream": {
+  "nuplan-devkit": {
+   "path": "third_party/nuplan-devkit",
+   "commit": "e9241677997dd86bfc0bcd44817ab04fe631405b"
+  },
+  "pred2plan": {
+   "path": "third_party/pred2plan",
+   "commit": "2779f47ba3c4ce26aed1ce5efb1649aea0d78ee6"
+  },
+  "PC-Diffuser": {
+   "path": "third_party/PC-Diffuser",
+   "commit": "041efe4d4d9be178cf6347c9c880e00f772270d9"
+  },
+  "diffusion-planner-cbf": {
+   "path": "third_party/PC-Diffuser/diffusion-planner-cbf",
+   "commit": "986e675ed582783948b4d86364ffee021bbcf17f"
+  },
+  "nuplan-devkit-fork": {
+   "path": "third_party/PC-Diffuser/nuplan-devkit",
+   "commit": "335637002af3230067d3e63a16a6bbe99a5eb903"
+  },
+  "tuplan_garage": {
+   "path": "third_party/tuplan_garage",
+   "commit": "b51d5d04fac1bd4389653b9ab2ff73ea88f435a3"
+  }
+ },
+ "checkpoints": {
+  "dp_model": {
+   "path": "../baseline_feasibility/checkpoints/diffusion_planner_hf/model.pth",
+   "sha256": "7a441df91ebe1c912d8262010c40486da24f425f757e2b4228072e251ab67d45"
+  }
+ },
+ "data": {
+  "version": "nuplan-v1.1",
+  "split": "mini",
+  "tokens": [
+   "2021.05.12.22.00.38_veh-35_01008_01518:017e34ac1fbb5771",
+   "2021.05.12.22.28.35_veh-35_00620_01164:00fe89a985d65c67",
+   "2021.05.12.23.36.44_veh-35_00152_00504:01a4b286ca535895"
+  ]
+ },
+ "dev_exposed": "used_scenarios.json",
+ "datasets": {},
+ "stages": {
+  "p1_event": {
+   "dataset": "dev_exposed",
+   "planners": [
+    "pcd"
+   ],
+   "grid": {
+    "event": [
+     "S2_cutin"
+    ],
+    "gap0_m": [
+     8.0,
+     16.0
+    ],
+    "obs_delay_steps": [
+     0
+    ],
+    "mu": [
+     null,
+     0.9,
+     0.6,
+     0.275
+    ],
+    "controller": [
+     "official"
+    ],
+    "solver_policy": [
+     "official"
+    ],
+    "threads": [
+     "4"
+    ]
+   },
+   "seeds": [
+    0
+   ],
+   "reps": 2,
+   "max_reruns_on_runner_error": 1,
+   "required": [],
+   "_plan": "tok1 only; rep1 only for gap 8 / mu 0.6"
+  },
+  "p1_s6": {
+   "dataset": "dev_exposed",
+   "planners": [
+    "pcd"
+   ],
+   "grid": {
+    "event": [
+     "none"
+    ],
+    "gap0_m": [
+     null
+    ],
+    "obs_delay_steps": [
+     0
+    ],
+    "mu": [
+     null,
+     0.9,
+     0.6,
+     0.275
+    ],
+    "controller": [
+     "official"
+    ],
+    "solver_policy": [
+     "official"
+    ],
+    "threads": [
+     "4"
+    ]
+   },
+   "seeds": [
+    0
+   ],
+   "reps": 1,
+   "max_reruns_on_runner_error": 1,
+   "required": []
+  },
+  "p2": {
+   "dataset": "dev_exposed",
+   "planners": [
+    "p2p_mpcc"
+   ],
+   "grid": {
+    "event": [
+     "none"
+    ],
+    "gap0_m": [
+     null
+    ],
+    "obs_delay_steps": [
+     0
+    ],
+    "mu": [
+     null
+    ],
+    "controller": [
+     "official",
+     "two_stage",
+     "fc_replay"
+    ],
+    "solver_policy": [
+     "iter_only"
+    ],
+    "threads": [
+     "4"
+    ]
+   },
+   "seeds": [
+    0
+   ],
+   "reps": 2,
+   "max_reruns_on_runner_error": 1,
+   "required": []
+  },
+  "a9": {
+   "dataset": "dev_exposed",
+   "planners": [
+    "p2p_mpcc"
+   ],
+   "grid": {
+    "event": [
+     "none"
+    ],
+    "gap0_m": [
+     null
+    ],
+    "obs_delay_steps": [
+     0
+    ],
+    "mu": [
+     null
+    ],
+    "controller": [
+     "official"
+    ],
+    "solver_policy": [
+     "iter_only"
+    ],
+    "threads": [
+     "1"
+    ]
+   },
+   "seeds": [
+    0
+   ],
+   "reps": 1,
+   "max_reruns_on_runner_error": 1,
+   "required": [],
+   "_plan": "tok1 and tok3"
+  }
+ }
+}

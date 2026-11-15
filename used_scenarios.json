@@ -1,18 +1,134 @@
 {
-  "purpose": "nuPlan scenes already run with a baseline before the gate freeze. Keep them out of every gate evaluation set (proposal: exclude by log).",
-  "updated": "2026-11-15",
-  "logs": [
-    "2021.05.12.22.00.38_veh-35_01008_01518",
-    "2021.05.12.22.28.35_veh-35_00620_01164",
-    "2021.05.12.23.36.44_veh-35_00152_00504"
-  ],
-  "tokens": [
-    {"version": "nuplan-v1.0", "token": "2021.05.12.22.00.38_veh-35_01008_01518:009ae144605e5dd6", "runs": ["native p2p_mpcc", "native pcd", "noop", "pilot S2 gap x obs delay (both)"]},
-    {"version": "nuplan-v1.0", "token": "2021.05.12.22.28.35_veh-35_00620_01164:00fe89a985d65c67", "runs": ["native p2p_mpcc", "native pcd"]},
-    {"version": "nuplan-v1.0", "token": "2021.05.12.23.36.44_veh-35_00152_00504:00699cdbd1a051bd", "runs": ["native p2p_mpcc", "native pcd"]},
-    {"version": "nuplan-v1.1", "token": "2021.05.12.22.00.38_veh-35_01008_01518:017e34ac1fbb5771", "runs": ["native p2p_mpcc", "native pcd", "noop", "pilot S2 gap x obs delay (both)"]},
-    {"version": "nuplan-v1.1", "token": "2021.05.12.22.28.35_veh-35_00620_01164:00fe89a985d65c67", "runs": ["native p2p_mpcc", "native pcd"]},
-    {"version": "nuplan-v1.1", "token": "2021.05.12.23.36.44_veh-35_00152_00504:01a4b286ca535895", "runs": ["native p2p_mpcc", "native pcd"]}
-  ],
-  "sources": ["out/selection_v0_nuplan-v1.0.json", "out/selection_v0_nuplan-v1.1.json", "RUN_MANIFEST.json"]
+ "purpose": "nuPlan logs/tokens already run with a baseline (development exposure). These logs are development-only: excluded from every qualification / vulnerability-search / candidate-selection / final set (whole log).",
+ "updated": "2026-11-15",
+ "logs": [
+  "2021.05.12.22.00.38_veh-35_01008_01518",
+  "2021.05.12.22.28.35_veh-35_00620_01164",
+  "2021.05.12.23.36.44_veh-35_00152_00504"
+ ],
+ "tokens": [
+  {
+   "version": "nuplan-v1.0",
+   "token": "2021.05.12.22.00.38_veh-35_01008_01518:009ae144605e5dd6",
+   "runs": [
+    "native p2p_mpcc",
+    "native pcd",
+    "noop",
+    "pilot S2 gap x obs delay (both)"
+   ],
+   "window": {
+    "start_us": 1620857981801057,
+    "end_us": 1620858001800130,
+    "duration_s": 20.0,
+    "iterations": 201,
+    "scenario_type": "unknown",
+    "map": "us-nv-las-vegas-strip"
+   },
+   "log": "2021.05.12.22.00.38_veh-35_01008_01518",
+   "purpose": "development: native reproduction, no-op regression, S2 x obs-delay pilot"
+  },
+  {
+   "version": "nuplan-v1.0",
+   "token": "2021.05.12.22.28.35_veh-35_00620_01164:00fe89a985d65c67",
+   "runs": [
+    "native p2p_mpcc",
+    "native pcd"
+   ],
+   "window": {
+    "start_us": 1620859512651083,
+    "end_us": 1620859532551253,
+    "duration_s": 19.9,
+    "iterations": 200,
+    "scenario_type": "unknown",
+    "map": "us-nv-las-vegas-strip"
+   },
+   "log": "2021.05.12.22.28.35_veh-35_00620_01164",
+   "purpose": "development: native reproduction"
+  },
+  {
+   "version": "nuplan-v1.0",
+   "token": "2021.05.12.23.36.44_veh-35_00152_00504:00699cdbd1a051bd",
+   "runs": [
+    "native p2p_mpcc",
+    "native pcd"
+   ],
+   "window": {
+    "start_us": 1620862851351466,
+    "end_us": 1620862871351147,
+    "duration_s": 20.0,
+    "iterations": 201,
+    "scenario_type": "unknown",
+    "map": "us-nv-las-vegas-strip"
+   },
+   "log": "2021.05.12.23.36.44_veh-35_00152_00504",
+   "purpose": "development: native reproduction"
+  },
+  {
+   "version": "nuplan-v1.1",
+   "token": "2021.05.12.22.00.38_veh-35_01008_01518:017e34ac1fbb5771",
+   "runs": [
+    "native p2p_mpcc",
+    "native pcd",
+    "noop",
+    "pilot S2 gap x obs delay (both)"
+   ],
+   "window": {
+    "start_us": 1620858081600314,
+    "end_us": 1620858101500968,
+    "duration_s": 19.9,
+    "iterations": 200,
+    "scenario_type": "unknown",
+    "map": "us-nv-las-vegas-strip"
+   },
+   "log": "2021.05.12.22.00.38_veh-35_01008_01518",
+   "purpose": "development: native reproduction, no-op regression, S2 x obs-delay pilot"
+  },
+  {
+   "version": "nuplan-v1.1",
+   "token": "2021.05.12.22.28.35_veh-35_00620_01164:00fe89a985d65c67",
+   "runs": [
+    "native p2p_mpcc",
+    "native pcd"
+   ],
+   "window": {
+    "start_us": 1620859512651083,
+    "end_us": 1620859532551253,
+    "duration_s": 19.9,
+    "iterations": 200,
+    "scenario_type": "unknown",
+    "map": "us-nv-las-vegas-strip"
+   },
+   "log": "2021.05.12.22.28.35_veh-35_00620_01164",
+   "purpose": "development: native reproduction"
+  },
+  {
+   "version": "nuplan-v1.1",
+   "token": "2021.05.12.23.36.44_veh-35_00152_00504:01a4b286ca535895",
+   "runs": [
+    "native p2p_mpcc",
+    "native pcd"
+   ],
+   "window": {
+    "start_us": 1620862853400158,
+    "end_us": 1620862873400103,
+    "duration_s": 20.0,
+    "iterations": 201,
+    "scenario_type": "unknown",
+    "map": "us-nv-las-vegas-strip"
+   },
+   "log": "2021.05.12.23.36.44_veh-35_00152_00504",
+   "purpose": "development: native reproduction"
+  }
+ ],
+ "sources": [
+  "out/selection_v0_nuplan-v1.0.json",
+  "out/selection_v0_nuplan-v1.1.json",
+  "RUN_MANIFEST.json"
+ ],
+ "independence": {
+  "independent_units": 3,
+  "unit": "log (one recorded drive)",
+  "note": "v1.0 and v1.1 come from the same recorded drives. 00fe89a9 is the same token in both versions; v1.0 00699cdb and v1.1 01a4b286 cover almost the same 20 s (start 2.05 s apart); v1.0 009ae144 and v1.1 017e34ac are 80 s apart in the same drive. Count 3 drives, not 5 or 6 scenes."
+ },
+ "history_after_2026-11-15": "runs under a protocol registration are appended to protocol/usage/<protocol>-<version>.jsonl"
 }
