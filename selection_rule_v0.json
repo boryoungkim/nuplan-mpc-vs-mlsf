@@ -1,0 +1,25 @@
+{
+ "rule_id": "s2-dev-selection-v0",
+ "written": "2026-11-15, before any baseline run on a selected token",
+ "purpose": "development tokens for native reproduction + S2 paired pilot (not a qualification / final-evaluation set)",
+ "data": "nuPlan mini split; data version recorded in the output (v1.0 now, re-run on v1.1 when available)",
+ "extraction": "nuplan-devkit nuplan_challenge_scenario_mapping (subsample 0.5 -> 0.1 s steps, durations from the yaml)",
+ "order": "all scenarios sorted by (log_name, token); first match wins; at most one scenario per log",
+ "conditions_at_t0": [
+  "ego centre lies on a map LANE (not a lane connector, not off-lane)",
+  "that lane has an adjacent same-direction lane on the LEFT; if none, on the RIGHT (side recorded)",
+  "ego speed >= 8.0 m/s",
+  "no vehicle whose centre is inside the adjacent lane polygon within 30 m (Euclidean) of the ego centre",
+  "ego-lane and adjacent-lane centre lines can be chained >= 150 m ahead of the ego (events.lanes_from_nuplan_map)",
+  "chained centre lines pass a geometry sanity check: max heading jump between segments <= 0.5 rad and median adjacent-lane offset within 2.5-5.0 m over [-20, +150] m around the ego (added before the first selection run)"
+ ],
+ "take": {
+  "native_reproduction": 3,
+  "paired_pilot": "the first of those 3"
+ },
+ "not_used_for_selection": [
+  "any planner output",
+  "nuPlan metric results",
+  "scenario difficulty / risk scores"
+ ]
+}

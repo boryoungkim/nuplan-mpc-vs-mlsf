@@ -1,0 +1,157 @@
+{
+ "created": "2026-11-13",
+ "purpose": "nuPlan controlled-baseline PoC (development only; not qualification / final evaluation)",
+ "host": {
+  "gpu": [
+   "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+   "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition"
+  ],
+  "driver_cuda": "580.119.02 / 13.0",
+  "python": "3.12.15",
+  "torch": "2.14.1+cu130",
+  "numpy": "1.26.4",
+  "casadi": "3.7.2",
+  "hydra": "1.3.2",
+  "cvxpy": "1.7.5",
+  "freeze": "out/venv_freeze.txt"
+ },
+ "upstream": {
+  "nuplan-devkit": {
+   "url": "https://github.com/motional/nuplan-devkit",
+   "commit": "e9241677997dd86bfc0bcd44817ab04fe631405b",
+   "edited": false
+  },
+  "pred2plan": {
+   "url": "https://github.com/aumovio/pred2plan",
+   "commit": "2779f47ba3c4ce26aed1ce5efb1649aea0d78ee6",
+   "license": "BSD-3-Clause",
+   "edited": false
+  },
+  "PC-Diffuser": {
+   "url": "https://github.com/Eugene29/PC-Diffuser",
+   "commit": "041efe4d4d9be178cf6347c9c880e00f772270d9",
+   "license": null,
+   "edited": false,
+   "submodules": {
+    "diffusion-planner-cbf": "986e675ed582783948b4d86364ffee021bbcf17f",
+    "nuplan-devkit-fork": "335637002af3230067d3e63a16a6bbe99a5eb903"
+   }
+  },
+  "tuplan_garage": {
+   "url": "https://github.com/autonomousvision/tuplan_garage",
+   "commit": "b51d5d04fac1bd4389653b9ab2ff73ea88f435a3",
+   "license": "Apache-2.0",
+   "edited": false
+  },
+  "dp_checkpoint": {
+   "path": "../baseline_feasibility/checkpoints/diffusion_planner_hf/model.pth",
+   "sha256": "7a441df91ebe1c912d8262010c40486da24f425f757e2b4228072e251ab67d45",
+   "args_sha256": "7e62b89a50953f133d55484777e54490f7f24e58feec1efcf696bcc7b91bdf10"
+  }
+ },
+ "nuplan_data": {
+  "maps": "/data/jadebr/nuplan/dataset/maps (from /data/jadebr/nuplan-maps-v1.0.zip, 970997691 B)",
+  "db": "/data/jadebr/nuplan/dataset/nuplan-v1.0/splits/mini (72 DBs, from /data/jadebr/nuplan-v1.0_mini.zip, 8854716181 B)",
+  "version_note": "v1.1 results (out/dev_v1.1) are the reference development results; v1.0 results kept for record",
+  "env": "NUPLAN_DATA_ROOT=/data/jadebr/nuplan/dataset NUPLAN_MAPS_ROOT=/data/jadebr/nuplan/dataset/maps NUPLAN_VERSION=nuplan-v1.0",
+  "db_v1.1": "/data/jadebr/nuplan/dataset/nuplan-v1.1/splits/mini (64 DBs, from official S3 Asia nuplan-v1.1_mini.zip, 8550100030 B, downloaded 2026-11-15 to /data/jadebr/nuplan/downloads/)"
+ },
+ "deviations_from_official": [
+  "pred2plan: import stubs envctl/p2p_shims.py (missing modules; raise if used)",
+  "pred2plan: hydra overrides +predictor.metrics={} +predictor.model.uncertainty=False",
+  "pred2plan: ipopt.linear_solver ma57 -> mumps (HSL not installed)",
+  "pred2plan: ego_controller perfect_tracking -> two_stage (PROPOSED, approval A1; only in run_pilot.py p2p_mpcc path)",
+  "PC-Diffuser: debug.visualize_cbf_gradients stub (frame_buffer=None, unused) + fork action_replay_tracker loaded on official devkit",
+  "env versions: py3.12 / torch 2.14.1+cu130 / numpy 1.26.4 / hydra 1.3.2 (official: py3.9 torch2.0 / py3.11 torch<=2.4.1)",
+  "pred2plan: +predictor.data.trust_far_observations=False (key missing from published configs)",
+  "event runs: EventScenario exposes a constant-speed placeholder of the event agent to code that reads the log directly (pred2plan scenario conversion); pred2plan conversion cache separated per event setting"
+ ],
+ "code_sha256": {
+  "envctl/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "envctl/events.py": "817f7854d883667261c5d1f6cc40316cec38315b668c82e1b01093e442655410",
+  "envctl/nuplan_data.py": "cf684bb4147eac7f97cef119808b46ca1e852aa828bcccf71d89201fa139c812",
+  "envctl/nuplan_metrics.py": "c5771cd6c435de760f658a474682cceff114f5c4552a352fb176df497e99a4a6",
+  "envctl/obs_delay.py": "695da1efdae6a9e0c566a6aca55a301ec75eb82e2b5bea9d4b8ef5adc2953606",
+  "envctl/p2p_shims.py": "a8be728685e7d5da594ae55fe0496b38bcc5c21c1a517c7486c664cfc26dcf86",
+  "envctl/pcd_shims.py": "0755351d7addd5ec22d059c6e8d07a90a3e237ed16cb3ccd7debb404707cd47a",
+  "envctl/plant.py": "349387b215479921d2bac88b07670a1b7cb96d29a84854311efc41a900928b1d",
+  "scripts/accel_demand.py": "6eb407ee82dbdb0b5318a2ead423ed964232af3c15e8aa589f0123db507c32d7",
+  "scripts/check_nuplan_data.py": "e2fa2aa73db4e7abf701a23587db0d143f616f536ace56b13a5e78d475289d6f",
+  "scripts/compare_traces.py": "a8540670f487201ea115d9bffcecddbae6b038a4e37888d323253633b1eb2c0f",
+  "scripts/mpcc_ocp_smoke.py": "7d1600d449624646d9a935fd4ef65308e0501ad824f148a2f5595d3f07a1db98",
+  "scripts/native_run.py": "ea4ef07fa8d8165820bb7a7d88027c82ef62ae31cab5a050c8edcbf78f6819e5",
+  "scripts/noop_real.sh": "450d4de761ce9fbaa89e65857e8eba489e6f8b28c8e6eafd5943dd90d4f9991b",
+  "scripts/p2p_compose_check.py": "ae94503c6861fd090140d73f5fad16583fa5ada26764ee526f83df3f43e5b795",
+  "scripts/pcd_forward_smoke.py": "a31cc67e6a874877c5ac250c90b9848ab995de0193d3aa12287ccb0251459644",
+  "scripts/probe_nuplan_db.py": "7afb0cab423f48dc0acd57fd11b04151d0e412427fbac665e5ef362f4daceba4",
+  "scripts/run_dev_batch.sh": "e529964ebb71c2eb8a9e706391c52486de53f546097c6ff5771ef19fbedcab81",
+  "scripts/run_native_batch.sh": "bcf3bb45cc49dfee47e64a52253f2704a6d60e8dd35bc5480d66fe5f61c48190",
+  "scripts/run_pilot.py": "9febc6eea818e60baf2145d1075f99fb03d0c60a50016931eda626d5be7d6f74",
+  "scripts/run_v11_all.sh": "234314ad8d771e9ebed7e9fffd73a0952b588a55993bf0e6cd058a3c34663edc",
+  "scripts/select_scenarios.py": "a3258737fa27b86d9e4ec04dbf7c7c4f31958476a66db3331d93dc3ba16d76c1",
+  "scripts/summarize_dev.py": "2b05b1ec8cd2176f1b434a92753b82d97d0b6b78d5436a7e4f8257efb10d2fab",
+  "tests/synth.py": "dd32bfa97a1ec81d96a0e7086e205ad586c698df284dfaa79d607f6f41d32aae",
+  "tests/test_events.py": "b60c59d0d7b2a389cdbec67ebbbb95223f811f90bd20b76c9f26599001a51bec",
+  "tests/test_obs_delay.py": "397835a67cf43472fac7a683b3e4922fdd438e5958db0ed0e9c3a2213a63c963",
+  "tests/test_plant.py": "358cb34c43adf2bd5f6f37d3edcf7bbe22e60eee3baddb0576304e532ca69b1f",
+  "selection_rule_v0.json": "dd7fae6cb0146f0e53d4f0b9d8deb789b58667b1d5ac698627bd963a284d1576"
+ },
+ "executed": [
+  {
+   "cmd": ".venv/bin/python -m pytest -q -p no:warnings tests/",
+   "result": "19 passed"
+  },
+  {
+   "cmd": "cd build && ../.venv/bin/python ../scripts/mpcc_ocp_smoke.py",
+   "result": "out/mpcc_ocp_smoke.json, log out/mpcc_ocp_smoke.log"
+  },
+  {
+   "cmd": "cd build && CUDA_VISIBLE_DEVICES='' ../.venv/bin/python ../scripts/p2p_compose_check.py '+predictor.metrics={}' '+predictor.model.uncertainty=False'",
+   "result": "out/p2p_compose_check.json"
+  },
+  {
+   "cmd": "cd build && CUDA_VISIBLE_DEVICES=0 ../.venv/bin/python ../scripts/pcd_forward_smoke.py",
+   "result": "out/pcd_forward_smoke.json"
+  },
+  {
+   "cmd": "cd build && ../.venv/bin/python ../scripts/run_pilot.py --world synthetic --planner simple --run-id harness-dryrun-simple --out ../out/pilot_dryrun_simple",
+   "result": "out/pilot_dryrun_simple/summary.json (harness check only)"
+  },
+  {
+   "cmd": "NUPLAN_VERSION=nuplan-v1.0 ... scripts/check_nuplan_data.py",
+   "result": "ALL OK"
+  },
+  {
+   "cmd": "scripts/noop_real.sh (token 2021.05.12.23.36.44_veh-35_02035_02387:e031141e20f95eb9)",
+   "result": "out/noop_real/, native x2 and envctl-off all bit-identical for both stacks"
+  },
+  {
+   "cmd": "scripts/select_scenarios.py --out out/selection_v0_nuplan-v1.0.json",
+   "result": "3 tokens (rule selection_rule_v0.json)"
+  },
+  {
+   "cmd": "scripts/run_native_batch.sh",
+   "result": "out/dev_v1.0/native/ (3 tokens x 2 stacks, full length, nuPlan metrics)"
+  },
+  {
+   "cmd": "scripts/run_pilot.py --world nuplan --planner {p2p_mpcc,pcd} --token <sel #1> --side left",
+   "result": "out/dev_v1.0/pilot_{p2p,pcd}/, out/dev_v1.0/SUMMARY.md"
+  },
+  {
+   "cmd": "pytest tests/",
+   "result": "20 passed"
+  },
+  {
+   "cmd": "cd build && ../scripts/run_v11_all.sh",
+   "result": "out/dev_v1.1/ (selection, noop_real, native, pilot, SUMMARY.md, ACCEL.md); log out/dev_v1.1_pipeline.log"
+  },
+  {
+   "cmd": "p2p native x2 + envctl-off with OMP_NUM_THREADS=1 / PYTHONHASHSEED=0",
+   "result": "out/dev_v1.1/noop_real_1thread, noop_real_hashseed0: divergence starts after an IPOPT max_wall_time (30 s) hit at step 112"
+  }
+ ],
+ "not_executed": [
+  "friction / actuation-delay runs on real scenes (MPC needs A1; plant default pending D1)"
+ ],
+ "updated": "2026-11-15"
+}
