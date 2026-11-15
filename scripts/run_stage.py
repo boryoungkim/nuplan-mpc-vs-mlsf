@@ -6,6 +6,8 @@
 Each run is scripts/formal_run.py, which does its own preflight (protocol/check.py) and appends the usage log.
 Keys that already have a usage record are skipped unless check.py allows a rerun (runner_error within the registered
 allowance, or an approved rerun record); the preflight decides, this driver only avoids launching obvious repeats.
+Working directory is build/: pred2plan loads its compiled solver ./SCMPCC_1.so from there (the binary the diagnostics
+used; generated once on 2026-11-13). Running elsewhere would make each process compile its own copy in place.
 A process that exceeds --hard-timeout-s is killed and logged as planner_timeout (the step cap inside formal_run
 normally fires first). Order: entries in manifest order, cells in registered order, planners in registered order.
 """
@@ -105,7 +107,7 @@ def main():
         with open(str(out) + ".log", "w") as lf:
             # MPC runs on CPU (as in the diagnostics; pred2plan builds an invalid device string from a set GPU list)
             env_j = dict(env, CUDA_VISIBLE_DEVICES="" if j["planner"] == "p2p_mpcc" else "0")
-            p = subprocess.Popen(cmd, stdout=lf, stderr=subprocess.STDOUT, env=env_j, cwd=str(ROOT))
+            p = subprocess.Popen(cmd, stdout=lf, stderr=subprocess.STDOUT, env=env_j, cwd=str(ROOT / "build"))
             try:
                 rc = p.wait(timeout=a.hard_timeout_s)
             except subprocess.TimeoutExpired:

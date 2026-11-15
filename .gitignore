@@ -5,3 +5,5 @@ out/
 __pycache__/
 .pytest_cache/
 *.pyc
+SCMPCC_*.c
+SCMPCC_*.so
