@@ -37,6 +37,7 @@ from typing import Any, Dict, List, Optional
 SCHEMA = "nuplan-prereg/1"
 APPEND_ONLY = ("protocol/usage/", "protocol/approvals/reruns/")
 FORMAL_STAGES = ("qualification", "vuln_search", "candidate_select", "final")
+RERUN_STAGE_PREFIX = "vuln_rerun_"   # v3.0.1: geometry-corrected reruns of vuln_search units (one stage per event x level)
 
 
 class ProtocolError(RuntimeError):
@@ -180,7 +181,7 @@ def preflight(root: Path, registration: Path, stage: str, request: Dict[str, Any
     st = reg.get("stages", {}).get(stage)
     if st is None:
         raise ProtocolError([f"stage '{stage}' not in registration"])
-    if kind == "formal" and stage not in FORMAL_STAGES:
+    if kind == "formal" and stage not in FORMAL_STAGES and not stage.startswith(RERUN_STAGE_PREFIX):
         reasons.append(f"formal registration has unknown stage {stage}")
 
     # 1 required values

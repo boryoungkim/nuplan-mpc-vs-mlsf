@@ -48,13 +48,42 @@ def binom_two_sided(k, n):
     return min(1.0, 2 * sum(math.comb(n, i) for i in range(lo + 1)) / 2 ** n)
 
 
-def load(reg, stage):
-    st = reg["stages"][stage]
-    man = json.loads((ROOT / reg["datasets"][st["dataset"]]["manifest"]).read_text())
+def episode(u, log, ci, p):
+    """One episode from its last usage record (None = not run)."""
+    ep = {"log": log, "cell": ci, "planner": p, "status": u["status"] if u else "not_run"}
+    if u:
+        try:
+            d = json.loads(Path(u["run_file"]).read_text())
+        except Exception:  # noqa: BLE001
+            d = None
+        if d:
+            o = d["outcome"]
+            ms = (d.get("nuplan_metrics") or {}).get("metric_scores", {})
+            ep.update({"at_fault": o.get("at_fault"), "crash_first": o.get("crash_at_first_step"),
+                       "pass": o.get("pass_outcome"), "drivable_ok": ms.get("drivable_area_compliance"),
+                       "progress": o.get("progress_until_first_at_fault"),
+                       "comfortable": ms.get("ego_is_comfortable"), "abnormal_stop": o.get("abnormal_stop"),
+                       "wall_p50_ms": d["planner_wall_ms"]["p50"], "error": (o.get("error") or "")[-200:]})
+    pf = ep["status"] in PLANNER_FAIL
+    ep["missing"] = ep["status"] not in ("ok",) + PLANNER_FAIL
+    ep["fail"] = None if ep["missing"] else (pf or bool(ep.get("at_fault")))
+    ep["drivable_viol"] = None if ep["missing"] else (pf or ep.get("drivable_ok") == 0)
+    ep["progress_eff"] = None if ep["missing"] else (0.0 if pf else ep.get("progress"))
+    return ep
+
+
+def last_usage(reg, stage):
     last = {}
     for u in _read_jsonl(usage_path(ROOT, reg)):
         if u.get("stage") == stage:
             last[(u["planner"], u["token"], u["condition"], u["seed"], u["rep"])] = u
+    return last
+
+
+def load(reg, stage):
+    st = reg["stages"][stage]
+    man = json.loads((ROOT / reg["datasets"][st["dataset"]]["manifest"]).read_text())
+    last = last_usage(reg, stage)
     eps = {}
     for e in man["entries"]:
         tok = f'{e["log"]}:{e["token"]}'
@@ -62,27 +91,7 @@ def load(reg, stage):
             for p in st["planners"]:
                 for s in st["seeds"]:
                     for r in range(st["reps"]):
-                        u = last.get((p, tok, condition_key(c), s, r))
-                        ep = {"log": e["log"], "cell": ci, "planner": p, "status": u["status"] if u else "not_run"}
-                        if u:
-                            try:
-                                d = json.loads(Path(u["run_file"]).read_text())
-                            except Exception:  # noqa: BLE001
-                                d = None
-                            if d:
-                                o = d["outcome"]
-                                ms = (d.get("nuplan_metrics") or {}).get("metric_scores", {})
-                                ep.update({"at_fault": o.get("at_fault"), "crash_first": o.get("crash_at_first_step"),
-                                           "pass": o.get("pass_outcome"), "drivable_ok": ms.get("drivable_area_compliance"),
-                                           "progress": o.get("progress_until_first_at_fault"),
-                                           "comfortable": ms.get("ego_is_comfortable"), "abnormal_stop": o.get("abnormal_stop"),
-                                           "wall_p50_ms": d["planner_wall_ms"]["p50"], "error": (o.get("error") or "")[-200:]})
-                        pf = ep["status"] in PLANNER_FAIL
-                        ep["missing"] = ep["status"] not in ("ok",) + PLANNER_FAIL
-                        ep["fail"] = None if ep["missing"] else (pf or bool(ep.get("at_fault")))
-                        ep["drivable_viol"] = None if ep["missing"] else (pf or ep.get("drivable_ok") == 0)
-                        ep["progress_eff"] = None if ep["missing"] else (0.0 if pf else ep.get("progress"))
-                        eps[(p, e["log"], ci, s, r)] = ep
+                        eps[(p, e["log"], ci, s, r)] = episode(last.get((p, tok, condition_key(c), s, r)), e["log"], ci, p)
     return eps, man, st
 
 
@@ -128,15 +137,18 @@ def qualification(reg):
     return res
 
 
-def discovery(reg, qual):
-    eps, man, st = load(reg, "vuln_search")
-    logs = [e["log"] for e in man["entries"]]
+def discovery(reg, qual, loaded=None, cell_logs=None):
+    """loaded: (eps, man, st) instead of load(reg, "vuln_search"); cell_logs(ci) -> logs of that cell (default: every
+    manifest log). Both are used by the v3.0.1 merge (scripts/analyze_v301.py); v3 calls neither."""
+    eps, man, st = loaded if loaded is not None else load(reg, "vuln_search")
+    all_logs = [e["log"] for e in man["entries"]]
     sel_cells = reg["verdict"]["selection_cells"]
     rows, cands = [], []
     for ci, c in enumerate(st["cells"]):
+        logs = list(cell_logs(ci)) if cell_logs is not None else all_logs
         ev = {p: {log: [] for log in logs} for p in (MPC, MLSF)}
         for (p, log, cj, s, r), ep in eps.items():
-            if cj == ci:
+            if cj == ci and log in ev[p]:
                 ev[p][log].append(ep)
         # collision track (worst-case; first-step crash = missing for selection)
         only_m, only_s, both, mpc_fail = [], [], [], 0
@@ -153,6 +165,7 @@ def discovery(reg, qual):
         raw_fail_logs = {p: sorted({log for log in logs for e in ev[p][log] if e["fail"]}) for p in (MPC, MLSF)}
         interpretable = all(len(v) < 2 for v in crash_logs.values())
         row = {"cell": ci, "condition": c, "selection_cell": ci in sel_cells, "interpretable": interpretable,
+               "n_logs": len(logs),
                "raw": {"first_step_crash_logs": crash_logs, "fail_logs": raw_fail_logs,
                        "missing_episodes": {p: sum(1 for log in logs for e in ev[p][log] if e["missing"]) for p in (MPC, MLSF)}},
                "collision": {"net": len(only_m) - len(only_s), "mpc_fail_logs": mpc_fail, "mpc_only": only_m,

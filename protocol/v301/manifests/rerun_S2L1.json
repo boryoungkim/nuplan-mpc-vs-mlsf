@@ -1,0 +1,36 @@
+{
+ "data": {
+  "version": "nuplan-v1.1",
+  "split": "val"
+ },
+ "set": "v3.0.1 rerun of vuln_search unit S2L1",
+ "source_manifest": "protocol/v3/manifests/discovery_v3.json",
+ "source_manifest_sha256": "b6d4ddf08109e56b3177f989c5a57f64d183c645d5742c1e67128aca6e0a7b32",
+ "rule": "protocol/v301/geometry_discovery.json",
+ "rule_sha256": "847ac9d43850cd7b3f13d6f7e92a02609362e0ac62e4a460c5b33eba247e3774",
+ "no_planner_run": true,
+ "entries": [
+  {
+   "log": "2021.09.23.06.45.26_veh-50_00037_00232",
+   "token": "4ea78599d71c545f",
+   "start_us": 1632379666399383,
+   "end_us": 1632379686299383,
+   "map": "sg-one-north",
+   "scenario_type": "unknown",
+   "side": "right",
+   "ego_v0_mps": 10.3,
+   "order_key": "094ca9db9c160e3d80faf8b7119c34e6ad9f02c9cbf47a0f89e27b55e7efafea"
+  },
+  {
+   "log": "2021.06.08.14.35.24_veh-26_01356_01914",
+   "token": "038391b3d27e5106",
+   "start_us": 1623178900573229,
+   "end_us": 1623178920573229,
+   "map": "us-nv-las-vegas-strip",
+   "scenario_type": "unknown",
+   "side": "left",
+   "ego_v0_mps": 8.17,
+   "order_key": "16d22f3fd7b1fab9989b8e29c896f634f79394e2b6ae8e90b34d5566fbb9ae9e"
+  }
+ ]
+}

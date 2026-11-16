@@ -1,0 +1,9 @@
+{
+ "registration": "protocol/prereg_v3.0.1.json",
+ "registration_sha256": "b8d99c1be11d97e773560fb48e66e4715741248495a1f469f0bdb0a6c132a7fa",
+ "approved_by": "user (chat, 2026-11-17)",
+ "date": "2026-11-17",
+ "basis": "승인",
+ "scope": "v3.0.1 as described in protocol/v301/CHANGE_v3.0.1.md: adj_policy v301 for S2/S3, planner-free unit classes (protocol/v301/geometry_discovery.json, geometry_final_reserve.json), 140 reruns in stages vuln_rerun_S2L1/S2L2/S3L1/S3L2, merge rule reuse.v3_results / scripts/analyze_v301.py. Direction ('fix and rerun only affected runs') approved 2026-11-16. Route-divergence check (S1/S4/S5) not included.",
+ "notes": "protocol/v301/CHANGE_v3.0.1.md, protocol/v301/INCIDENT_v3_event_geometry.md, protocol/v301/replay_check_v3_runs.json"
+}

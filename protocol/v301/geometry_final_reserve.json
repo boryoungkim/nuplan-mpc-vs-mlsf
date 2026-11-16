@@ -1,0 +1,9771 @@
+{
+ "rule": "scripts/event_geometry_v301.py docstring",
+ "manifest": "protocol/v3/manifests/final_reserve_v3.json",
+ "constants": {
+  "dt": 0.1,
+  "t_run_s": 20.0,
+  "factor_s2": 2.0
+ },
+ "summary": {
+  "S2L1": {
+   "unchanged": 147,
+   "rerun": 4,
+   "exclude": 26
+  },
+  "S2L2": {
+   "unchanged": 147,
+   "rerun": 5,
+   "exclude": 25
+  },
+  "S3L1": {
+   "unchanged": 142,
+   "rerun": 24,
+   "exclude": 11
+  },
+  "S3L2": {
+   "unchanged": 142,
+   "rerun": 21,
+   "exclude": 14
+  }
+ },
+ "entries": [
+  {
+   "log": "2021.10.05.06.24.06_veh-50_00717_01300",
+   "token": "453cd33f4fea530c",
+   "side": "left",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     43.0,
+     179.0
+    ],
+    "critical": [
+     154.6,
+     216.5
+    ],
+    "reach": 249.0
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     43.0,
+     179.0
+    ],
+    "critical": [
+     151.1,
+     213.0
+    ],
+    "reach": 245.5
+   },
+   "S3L1": {
+    "class": "exclude",
+    "valid": [
+     43.0,
+     179.0
+    ],
+    "critical": [
+     167.0,
+     198.2
+    ],
+    "reach": 307.3
+   },
+   "S3L2": {
+    "class": "exclude",
+    "valid": [
+     43.0,
+     179.0
+    ],
+    "critical": [
+     175.2,
+     206.4
+    ],
+    "reach": 307.3
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 0.0,
+    "ahead_of_ego_start_m": 0.0
+   }
+  },
+  {
+   "log": "2021.09.23.05.28.59_veh-53_00016_00447",
+   "token": "616ee9eec05f5877",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     334.0,
+     393.1
+    ],
+    "reach": 424.1
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     330.5,
+     389.6
+    ],
+    "reach": 420.6
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     347.0,
+     377.4
+    ],
+    "reach": 481.9
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     355.0,
+     385.4
+    ],
+    "reach": 481.9
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 4.7,
+    "ahead_of_ego_start_m": 41.2
+   }
+  },
+  {
+   "log": "2021.10.05.04.38.41_veh-50_00014_00429",
+   "token": "4093f27fd41d5750",
+   "side": "left",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     1.0,
+     196.0
+    ],
+    "critical": [
+     192.4,
+     263.8
+    ],
+    "reach": 301.3
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     1.0,
+     196.0
+    ],
+    "critical": [
+     188.9,
+     260.3
+    ],
+    "reach": 297.8
+   },
+   "S3L1": {
+    "class": "exclude",
+    "valid": [
+     1.0,
+     196.0
+    ],
+    "critical": [
+     202.6,
+     236.6
+    ],
+    "reach": 361.0
+   },
+   "S3L2": {
+    "class": "exclude",
+    "valid": [
+     1.0,
+     196.0
+    ],
+    "critical": [
+     211.5,
+     245.5
+    ],
+    "reach": 361.0
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.07.18.29.03_veh-16_03780_04226",
+   "token": "fc9d57fe2fa45d42",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     211.5,
+     301.9
+    ],
+    "reach": 349.3
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     208.0,
+     298.4
+    ],
+    "reach": 345.8
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     217.3,
+     256.8
+    ],
+    "reach": 411.9
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     227.7,
+     267.2
+    ],
+    "reach": 411.9
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.14.14.51_veh-35_00331_00850",
+   "token": "066e0ffe97205bfc",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     581.0
+    ],
+    "critical": [
+     199.2,
+     306.3
+    ],
+    "reach": 362.5
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     581.0
+    ],
+    "critical": [
+     195.7,
+     302.8
+    ],
+    "reach": 359.0
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     581.0
+    ],
+    "critical": [
+     201.2,
+     245.6
+    ],
+    "reach": 427.6
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     581.0
+    ],
+    "critical": [
+     212.9,
+     257.2
+    ],
+    "reach": 427.6
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.10.05.06.31.40_veh-52_00734_01305",
+   "token": "54d9806fd80b5a7f",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     85.7,
+     374.7
+    ],
+    "critical": [
+     183.3,
+     254.6
+    ],
+    "reach": 292.1
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     85.7,
+     374.7
+    ],
+    "critical": [
+     179.8,
+     251.1
+    ],
+    "reach": 288.6
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     85.7,
+     374.7
+    ],
+    "critical": [
+     193.4,
+     227.4
+    ],
+    "reach": 351.7
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     85.7,
+     374.7
+    ],
+    "critical": [
+     202.4,
+     236.3
+    ],
+    "reach": 351.7
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.17.36.50_veh-26_00639_01479",
+   "token": "190def3bfda85bd2",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     159.5,
+     228.7
+    ],
+    "reach": 265.0
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     156.0,
+     225.2
+    ],
+    "reach": 261.5
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     170.2,
+     203.5
+    ],
+    "reach": 324.3
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     178.9,
+     212.3
+    ],
+    "reach": 324.3
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.07.11.59.52_veh-35_00095_00555",
+   "token": "4a87732dfdd55c80",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     108.4,
+     553.4
+    ],
+    "critical": [
+     176.8,
+     300.7
+    ],
+    "reach": 365.7
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     108.4,
+     553.4
+    ],
+    "critical": [
+     173.3,
+     297.2
+    ],
+    "reach": 362.2
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     108.4,
+     553.4
+    ],
+    "critical": [
+     175.0,
+     224.2
+    ],
+    "reach": 433.4
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     108.4,
+     553.4
+    ],
+    "critical": [
+     187.9,
+     237.1
+    ],
+    "reach": 433.4
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.23.59.52_veh-12_04767_05924",
+   "token": "de5ba829958957e1",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     34.0,
+     612.0
+    ],
+    "critical": [
+     202.0,
+     262.4
+    ],
+    "reach": 294.1
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     34.0,
+     612.0
+    ],
+    "critical": [
+     198.5,
+     258.9
+    ],
+    "reach": 290.6
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     34.0,
+     612.0
+    ],
+    "critical": [
+     214.7,
+     245.5
+    ],
+    "reach": 352.1
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     34.0,
+     612.0
+    ],
+    "critical": [
+     222.8,
+     253.6
+    ],
+    "reach": 352.1
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.17.36.50_veh-26_00016_00413",
+   "token": "9269b0a54db35efb",
+   "side": "left",
+   "S2L1": {
+    "class": "rerun",
+    "valid": [
+     89.5,
+     256.5
+    ],
+    "critical": [
+     167.8,
+     232.4
+    ],
+    "reach": 266.4
+   },
+   "S2L2": {
+    "class": "rerun",
+    "valid": [
+     89.5,
+     256.5
+    ],
+    "critical": [
+     164.3,
+     228.9
+    ],
+    "reach": 262.9
+   },
+   "S3L1": {
+    "class": "rerun",
+    "valid": [
+     89.5,
+     256.5
+    ],
+    "critical": [
+     179.5,
+     211.5
+    ],
+    "reach": 325.1
+   },
+   "S3L2": {
+    "class": "rerun",
+    "valid": [
+     89.5,
+     256.5
+    ],
+    "critical": [
+     187.9,
+     219.9
+    ],
+    "reach": 325.1
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 14.0,
+    "ahead_of_ego_start_m": 127.9
+   }
+  },
+  {
+   "log": "2021.07.24.22.52.16_veh-35_02350_03214",
+   "token": "e153d9c90f585c20",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     112.0,
+     309.0
+    ],
+    "critical": [
+     193.0,
+     264.7
+    ],
+    "reach": 302.4
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     112.0,
+     309.0
+    ],
+    "critical": [
+     189.5,
+     261.2
+    ],
+    "reach": 298.9
+   },
+   "S3L1": {
+    "class": "rerun",
+    "valid": [
+     112.0,
+     309.0
+    ],
+    "critical": [
+     203.1,
+     237.2
+    ],
+    "reach": 362.1
+   },
+   "S3L2": {
+    "class": "rerun",
+    "valid": [
+     112.0,
+     309.0
+    ],
+    "critical": [
+     212.1,
+     246.2
+    ],
+    "reach": 362.1
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 4.9,
+    "ahead_of_ego_start_m": 45.3
+   }
+  },
+  {
+   "log": "2021.10.05.08.05.31_veh-53_00196_00414",
+   "token": "246b80fbe54d5487",
+   "side": "right",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     33.0,
+     225.0
+    ],
+    "critical": [
+     171.1,
+     242.6
+    ],
+    "reach": 280.1
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     33.0,
+     225.0
+    ],
+    "critical": [
+     167.6,
+     239.1
+    ],
+    "reach": 276.6
+   },
+   "S3L1": {
+    "class": "rerun",
+    "valid": [
+     33.0,
+     225.0
+    ],
+    "critical": [
+     181.3,
+     215.3
+    ],
+    "reach": 339.8
+   },
+   "S3L2": {
+    "class": "rerun",
+    "valid": [
+     33.0,
+     225.0
+    ],
+    "critical": [
+     190.2,
+     224.2
+    ],
+    "reach": 339.8
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 17.0,
+    "ahead_of_ego_start_m": 101.3
+   }
+  },
+  {
+   "log": "2021.07.24.00.58.02_veh-12_01831_03390",
+   "token": "b215185028135a1e",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     544.0
+    ],
+    "critical": [
+     160.3,
+     255.9
+    ],
+    "reach": 306.2
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     544.0
+    ],
+    "critical": [
+     156.8,
+     252.4
+    ],
+    "reach": 302.7
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     544.0
+    ],
+    "critical": [
+     164.9,
+     205.9
+    ],
+    "reach": 369.6
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     544.0
+    ],
+    "critical": [
+     175.7,
+     216.7
+    ],
+    "reach": 369.6
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.23.01.59.54_veh-51_00029_00499",
+   "token": "45eb7353e49d50bf",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     327.6,
+     387.0
+    ],
+    "reach": 418.1
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     324.1,
+     383.5
+    ],
+    "reach": 414.6
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     340.6,
+     371.0
+    ],
+    "reach": 476.0
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     348.6,
+     379.1
+    ],
+    "reach": 476.0
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 2.9,
+    "ahead_of_ego_start_m": 25.3
+   }
+  },
+  {
+   "log": "2021.09.23.03.06.36_veh-49_00732_00981",
+   "token": "5314c25febaa5150",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.8,
+     488.8
+    ],
+    "critical": [
+     95.5,
+     154.8
+    ],
+    "reach": 185.9
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.8,
+     488.8
+    ],
+    "critical": [
+     92.0,
+     151.3
+    ],
+    "reach": 182.4
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.8,
+     488.8
+    ],
+    "critical": [
+     108.4,
+     138.9
+    ],
+    "reach": 243.7
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.8,
+     488.8
+    ],
+    "critical": [
+     116.4,
+     146.9
+    ],
+    "reach": 243.7
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.18.18.30_veh-38_02113_02380",
+   "token": "c12802224b6154e0",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     168.5,
+     298.5
+    ],
+    "reach": 366.7
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     165.0,
+     295.0
+    ],
+    "reach": 363.2
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     167.2,
+     218.1
+    ],
+    "reach": 435.3
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     178.7,
+     229.7
+    ],
+    "reach": 435.3
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.03.01.39_veh-47_00005_00893",
+   "token": "a692e4659d085f61",
+   "side": "right",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     147.0,
+     269.0
+    ],
+    "critical": [
+     216.0,
+     339.8
+    ],
+    "reach": 404.8
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     147.0,
+     269.0
+    ],
+    "critical": [
+     212.5,
+     336.3
+    ],
+    "reach": 401.3
+   },
+   "S3L1": {
+    "class": "rerun",
+    "valid": [
+     147.0,
+     269.0
+    ],
+    "critical": [
+     214.2,
+     263.3
+    ],
+    "reach": 472.4
+   },
+   "S3L2": {
+    "class": "exclude",
+    "valid": [
+     147.0,
+     269.0
+    ],
+    "critical": [
+     227.1,
+     276.3
+    ],
+    "reach": 472.4
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 0.0,
+    "ahead_of_ego_start_m": 0.0
+   }
+  },
+  {
+   "log": "2021.06.08.17.36.50_veh-26_03873_04225",
+   "token": "cdd0467f2f035ca5",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     210.3,
+     306.2
+    ],
+    "reach": 356.6
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     206.8,
+     302.7
+    ],
+    "reach": 353.1
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     214.9,
+     256.0
+    ],
+    "reach": 420.0
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     225.7,
+     266.8
+    ],
+    "reach": 420.0
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.00.58.02_veh-12_00646_01056",
+   "token": "023d4770e8dd5e4e",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     170.5,
+     239.8
+    ],
+    "reach": 276.2
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     167.0,
+     236.3
+    ],
+    "reach": 272.7
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     181.2,
+     214.5
+    ],
+    "reach": 335.6
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     189.9,
+     223.3
+    ],
+    "reach": 335.6
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.23.08.19.28_veh-53_00933_01402",
+   "token": "c311243360d25d10",
+   "side": "right",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     144.3,
+     249.3
+    ],
+    "critical": [
+     196.5,
+     256.0
+    ],
+    "reach": 287.2
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     144.3,
+     249.3
+    ],
+    "critical": [
+     193.0,
+     252.5
+    ],
+    "reach": 283.7
+   },
+   "S3L1": {
+    "class": "rerun",
+    "valid": [
+     144.3,
+     249.3
+    ],
+    "critical": [
+     209.5,
+     240.0
+    ],
+    "reach": 345.1
+   },
+   "S3L2": {
+    "class": "rerun",
+    "valid": [
+     144.3,
+     249.3
+    ],
+    "critical": [
+     217.5,
+     248.0
+    ],
+    "reach": 345.1
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 9.8,
+    "ahead_of_ego_start_m": 87.3
+   }
+  },
+  {
+   "log": "2021.10.05.06.24.06_veh-50_00021_00383",
+   "token": "6e6dfb8499ed5ef7",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     324.5,
+     383.9
+    ],
+    "reach": 415.1
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     321.0,
+     380.4
+    ],
+    "reach": 411.6
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     337.4,
+     368.0
+    ],
+    "reach": 473.0
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     345.5,
+     376.0
+    ],
+    "reach": 473.0
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 6.3,
+    "ahead_of_ego_start_m": 56.0
+   }
+  },
+  {
+   "log": "2021.07.24.16.07.03_veh-35_00244_01628",
+   "token": "cfe4be2cc20b57ba",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     174.2,
+     289.9
+    ],
+    "reach": 350.6
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     170.7,
+     286.4
+    ],
+    "reach": 347.1
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     174.2,
+     221.0
+    ],
+    "reach": 417.1
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     186.5,
+     233.4
+    ],
+    "reach": 417.1
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.07.12.01.13_veh-47_00093_00572",
+   "token": "6748ce4bd7e25e54",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     168.6,
+     286.8
+    ],
+    "reach": 348.8
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     165.1,
+     283.3
+    ],
+    "reach": 345.3
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     168.1,
+     215.6
+    ],
+    "reach": 415.6
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     180.6,
+     228.2
+    ],
+    "reach": 415.6
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 1.0,
+    "ahead_of_ego_start_m": 12.2
+   }
+  },
+  {
+   "log": "2021.06.07.12.42.11_veh-38_00103_00274",
+   "token": "d01ead55058e513c",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     558.0
+    ],
+    "critical": [
+     158.5,
+     307.0
+    ],
+    "reach": 385.0
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     558.0
+    ],
+    "critical": [
+     155.0,
+     303.5
+    ],
+    "reach": 381.5
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     558.0
+    ],
+    "critical": [
+     160.0,
+     216.3
+    ],
+    "reach": 456.4
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     558.0
+    ],
+    "critical": [
+     165.9,
+     222.2
+    ],
+    "reach": 456.4
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 14.8,
+    "ahead_of_ego_start_m": 238.0
+   }
+  },
+  {
+   "log": "2021.06.07.17.46.49_veh-35_01772_02337",
+   "token": "50a66a6e6c635c46",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     100.4,
+     510.4
+    ],
+    "critical": [
+     143.8,
+     257.9
+    ],
+    "reach": 317.8
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     100.4,
+     510.4
+    ],
+    "critical": [
+     140.3,
+     254.4
+    ],
+    "reach": 314.3
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     100.4,
+     510.4
+    ],
+    "critical": [
+     144.2,
+     190.6
+    ],
+    "reach": 384.0
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     100.4,
+     510.4
+    ],
+    "critical": [
+     156.4,
+     202.8
+    ],
+    "reach": 384.0
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.20.02.23_veh-47_01668_02060",
+   "token": "45c15ba0bd1d5af4",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     149.1,
+     589.1
+    ],
+    "critical": [
+     204.7,
+     266.0
+    ],
+    "reach": 298.1
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     149.1,
+     589.1
+    ],
+    "critical": [
+     201.2,
+     262.5
+    ],
+    "reach": 294.6
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     149.1,
+     589.1
+    ],
+    "critical": [
+     217.2,
+     248.2
+    ],
+    "reach": 356.3
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     149.1,
+     589.1
+    ],
+    "critical": [
+     225.4,
+     256.4
+    ],
+    "reach": 356.3
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.00.36.59_veh-47_02465_04054",
+   "token": "a8dba3b3725854c6",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     195.1,
+     305.8
+    ],
+    "reach": 364.0
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     191.6,
+     302.3
+    ],
+    "reach": 360.5
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     196.3,
+     241.7
+    ],
+    "reach": 429.7
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     208.2,
+     253.6
+    ],
+    "reach": 429.7
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.07.12.54.00_veh-35_00267_00880",
+   "token": "a236184403ef5598",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     180.2,
+     263.6
+    ],
+    "reach": 307.4
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     176.7,
+     260.1
+    ],
+    "reach": 303.9
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     187.6,
+     225.1
+    ],
+    "reach": 368.9
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     197.5,
+     234.9
+    ],
+    "reach": 368.9
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.08.24.15.09.18_veh-45_00956_01148",
+   "token": "076a1810824b5624",
+   "side": "right",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     79.0,
+     196.0
+    ],
+    "critical": [
+     139.2,
+     216.9
+    ],
+    "reach": 257.8
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     79.0,
+     196.0
+    ],
+    "critical": [
+     135.7,
+     213.4
+    ],
+    "reach": 254.3
+   },
+   "S3L1": {
+    "class": "rerun",
+    "valid": [
+     79.0,
+     196.0
+    ],
+    "critical": [
+     147.9,
+     183.7
+    ],
+    "reach": 318.4
+   },
+   "S3L2": {
+    "class": "rerun",
+    "valid": [
+     79.0,
+     196.0
+    ],
+    "critical": [
+     157.4,
+     193.2
+    ],
+    "reach": 318.4
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 1.8,
+    "ahead_of_ego_start_m": 18.0
+   }
+  },
+  {
+   "log": "2021.06.08.14.35.24_veh-26_02246_02541",
+   "token": "5003b0840e1c55d6",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     159.5,
+     222.5
+    ],
+    "reach": 255.7
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     156.0,
+     219.0
+    ],
+    "reach": 252.2
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     171.6,
+     203.1
+    ],
+    "reach": 314.1
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     179.9,
+     211.4
+    ],
+    "reach": 314.1
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 0.1,
+    "ahead_of_ego_start_m": 0.8
+   }
+  },
+  {
+   "log": "2021.08.24.18.07.48_veh-45_00325_00550",
+   "token": "23ac8e934a34541c",
+   "side": "right",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     0.0,
+     300.0
+    ],
+    "critical": [
+     202.7,
+     303.2
+    ],
+    "reach": 356.0
+   },
+   "S2L2": {
+    "class": "rerun",
+    "valid": [
+     0.0,
+     300.0
+    ],
+    "critical": [
+     199.2,
+     299.7
+    ],
+    "reach": 352.5
+   },
+   "S3L1": {
+    "class": "rerun",
+    "valid": [
+     0.0,
+     300.0
+    ],
+    "critical": [
+     206.2,
+     248.7
+    ],
+    "reach": 420.1
+   },
+   "S3L2": {
+    "class": "rerun",
+    "valid": [
+     0.0,
+     300.0
+    ],
+    "critical": [
+     217.4,
+     259.8
+    ],
+    "reach": 420.1
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.23.07.27.52_veh-50_00118_00631",
+   "token": "b762bccc78305ba1",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     118.6,
+     546.6
+    ],
+    "critical": [
+     158.5,
+     220.6
+    ],
+    "reach": 253.2
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     118.6,
+     546.6
+    ],
+    "critical": [
+     155.0,
+     217.1
+    ],
+    "reach": 249.7
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     118.6,
+     546.6
+    ],
+    "critical": [
+     170.8,
+     202.1
+    ],
+    "reach": 311.4
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     118.6,
+     546.6
+    ],
+    "critical": [
+     179.1,
+     210.4
+    ],
+    "reach": 311.4
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 3.5,
+    "ahead_of_ego_start_m": 32.2
+   }
+  },
+  {
+   "log": "2021.09.23.08.19.28_veh-53_00017_00336",
+   "token": "a2395fc4b6d65411",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.8,
+     488.8
+    ],
+    "critical": [
+     110.3,
+     169.6
+    ],
+    "reach": 200.8
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.8,
+     488.8
+    ],
+    "critical": [
+     106.8,
+     166.1
+    ],
+    "reach": 197.3
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.8,
+     488.8
+    ],
+    "critical": [
+     123.2,
+     153.7
+    ],
+    "reach": 258.6
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.8,
+     488.8
+    ],
+    "critical": [
+     131.2,
+     161.7
+    ],
+    "reach": 258.6
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.07.17.46.49_veh-35_00923_01536",
+   "token": "6facb8c270c15962",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     554.0
+    ],
+    "critical": [
+     165.9,
+     270.9
+    ],
+    "reach": 326.0
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     554.0
+    ],
+    "critical": [
+     162.4,
+     267.4
+    ],
+    "reach": 322.5
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     554.0
+    ],
+    "critical": [
+     168.4,
+     212.1
+    ],
+    "reach": 390.8
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     554.0
+    ],
+    "critical": [
+     179.9,
+     223.6
+    ],
+    "reach": 390.8
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.00.36.59_veh-47_04360_05497",
+   "token": "1e4ad691e44e5cef",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     444.0
+    ],
+    "critical": [
+     213.8,
+     308.1
+    ],
+    "reach": 357.6
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     444.0
+    ],
+    "critical": [
+     210.3,
+     304.6
+    ],
+    "reach": 354.1
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     444.0
+    ],
+    "critical": [
+     218.7,
+     259.3
+    ],
+    "reach": 420.8
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     444.0
+    ],
+    "critical": [
+     229.4,
+     270.0
+    ],
+    "reach": 420.8
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 3.2,
+    "ahead_of_ego_start_m": 36.0
+   }
+  },
+  {
+   "log": "2021.06.07.12.42.11_veh-38_00741_01497",
+   "token": "05a5fc0e15cf5925",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     73.5,
+     540.5
+    ],
+    "critical": [
+     171.9,
+     290.7
+    ],
+    "reach": 353.1
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     73.5,
+     540.5
+    ],
+    "critical": [
+     168.4,
+     287.2
+    ],
+    "reach": 349.6
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     73.5,
+     540.5
+    ],
+    "critical": [
+     171.2,
+     219.0
+    ],
+    "reach": 420.0
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     73.5,
+     540.5
+    ],
+    "critical": [
+     183.8,
+     231.5
+    ],
+    "reach": 420.0
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.14.17.35.14_veh-45_00016_00212",
+   "token": "b78c7c032d555c85",
+   "side": "left",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     136.0,
+     176.0
+    ],
+    "critical": [
+     173.7,
+     234.3
+    ],
+    "reach": 266.1
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     136.0,
+     176.0
+    ],
+    "critical": [
+     170.2,
+     230.8
+    ],
+    "reach": 262.6
+   },
+   "S3L1": {
+    "class": "exclude",
+    "valid": [
+     136.0,
+     176.0
+    ],
+    "critical": [
+     186.3,
+     217.2
+    ],
+    "reach": 324.2
+   },
+   "S3L2": {
+    "class": "exclude",
+    "valid": [
+     136.0,
+     176.0
+    ],
+    "critical": [
+     194.4,
+     225.3
+    ],
+    "reach": 324.2
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 11.1,
+    "ahead_of_ego_start_m": 68.7
+   }
+  },
+  {
+   "log": "2021.06.07.18.29.03_veh-16_02679_03723",
+   "token": "ec5bd8d69ba95144",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     179.9,
+     270.7
+    ],
+    "reach": 318.3
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     176.4,
+     267.2
+    ],
+    "reach": 314.8
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     185.6,
+     225.2
+    ],
+    "reach": 381.0
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     196.0,
+     235.6
+    ],
+    "reach": 381.0
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.07.19.29.59_veh-38_01949_02349",
+   "token": "e11aa43549ad55cf",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     178.8,
+     286.5
+    ],
+    "reach": 343.1
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     175.3,
+     283.0
+    ],
+    "reach": 339.6
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     180.7,
+     225.2
+    ],
+    "reach": 408.3
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     192.4,
+     236.9
+    ],
+    "reach": 408.3
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 5.3,
+    "ahead_of_ego_start_m": 60.4
+   }
+  },
+  {
+   "log": "2021.07.24.23.59.52_veh-12_01548_02862",
+   "token": "92502c0e3aef5678",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     641.0
+    ],
+    "critical": [
+     175.4,
+     258.3
+    ],
+    "reach": 301.8
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     641.0
+    ],
+    "critical": [
+     171.9,
+     254.8
+    ],
+    "reach": 298.3
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     641.0
+    ],
+    "critical": [
+     183.0,
+     220.3
+    ],
+    "reach": 363.2
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     641.0
+    ],
+    "critical": [
+     192.8,
+     230.1
+    ],
+    "reach": 363.2
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.15.54.20_veh-47_02088_03551",
+   "token": "b48bfe50cf6e53a7",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     561.0
+    ],
+    "critical": [
+     180.1,
+     305.9
+    ],
+    "reach": 372.0
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     561.0
+    ],
+    "critical": [
+     176.6,
+     302.4
+    ],
+    "reach": 368.5
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     561.0
+    ],
+    "critical": [
+     178.1,
+     227.9
+    ],
+    "reach": 440.0
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     561.0
+    ],
+    "critical": [
+     190.9,
+     240.7
+    ],
+    "reach": 440.0
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.07.11.59.52_veh-35_02283_02464",
+   "token": "f5bb37535da95039",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     180.0,
+     258.3
+    ],
+    "reach": 299.5
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     176.5,
+     254.8
+    ],
+    "reach": 296.0
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     188.6,
+     224.6
+    ],
+    "reach": 360.2
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     198.1,
+     234.1
+    ],
+    "reach": 360.2
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.23.02.12.02_veh-53_01314_01582",
+   "token": "34c70e98793754dd",
+   "side": "right",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     33.0,
+     225.0
+    ],
+    "critical": [
+     170.8,
+     230.1
+    ],
+    "reach": 261.3
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     33.0,
+     225.0
+    ],
+    "critical": [
+     167.3,
+     226.6
+    ],
+    "reach": 257.8
+   },
+   "S3L1": {
+    "class": "rerun",
+    "valid": [
+     33.0,
+     225.0
+    ],
+    "critical": [
+     183.7,
+     214.2
+    ],
+    "reach": 319.1
+   },
+   "S3L2": {
+    "class": "rerun",
+    "valid": [
+     33.0,
+     225.0
+    ],
+    "critical": [
+     191.7,
+     222.2
+    ],
+    "reach": 319.1
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 11.6,
+    "ahead_of_ego_start_m": 87.6
+   }
+  },
+  {
+   "log": "2021.06.07.18.29.03_veh-16_01069_01662",
+   "token": "0511e5bdd3fa5d58",
+   "side": "left",
+   "S2L1": {
+    "class": "rerun",
+    "valid": [
+     89.5,
+     256.5
+    ],
+    "critical": [
+     176.0,
+     235.4
+    ],
+    "reach": 266.5
+   },
+   "S2L2": {
+    "class": "rerun",
+    "valid": [
+     89.5,
+     256.5
+    ],
+    "critical": [
+     172.5,
+     231.9
+    ],
+    "reach": 263.0
+   },
+   "S3L1": {
+    "class": "rerun",
+    "valid": [
+     89.5,
+     256.5
+    ],
+    "critical": [
+     189.0,
+     219.5
+    ],
+    "reach": 324.3
+   },
+   "S3L2": {
+    "class": "rerun",
+    "valid": [
+     89.5,
+     256.5
+    ],
+    "critical": [
+     197.0,
+     227.5
+    ],
+    "reach": 324.3
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 13.7,
+    "ahead_of_ego_start_m": 123.4
+   }
+  },
+  {
+   "log": "2021.06.07.17.46.49_veh-35_04839_05184",
+   "token": "37b131a4a19e5bbf",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     166.5,
+     238.2
+    ],
+    "reach": 275.9
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     163.0,
+     234.7
+    ],
+    "reach": 272.4
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     176.5,
+     210.6
+    ],
+    "reach": 335.7
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     185.5,
+     219.6
+    ],
+    "reach": 335.7
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.13.23.30_veh-16_01045_01275",
+   "token": "32a668cdbfde58a3",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     683.0
+    ],
+    "critical": [
+     236.0,
+     362.6
+    ],
+    "reach": 429.0
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     683.0
+    ],
+    "critical": [
+     232.5,
+     359.1
+    ],
+    "reach": 425.5
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     683.0
+    ],
+    "critical": [
+     234.1,
+     284.1
+    ],
+    "reach": 497.1
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     683.0
+    ],
+    "critical": [
+     246.7,
+     296.7
+    ],
+    "reach": 497.1
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.23.01.44.00_veh-49_00031_00661",
+   "token": "7c9d25fb4209541f",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     105.0,
+     491.0
+    ],
+    "critical": [
+     155.8,
+     218.5
+    ],
+    "reach": 251.5
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     105.0,
+     491.0
+    ],
+    "critical": [
+     152.3,
+     215.0
+    ],
+    "reach": 248.0
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     105.0,
+     491.0
+    ],
+    "critical": [
+     167.9,
+     199.4
+    ],
+    "reach": 309.9
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     105.0,
+     491.0
+    ],
+    "critical": [
+     176.2,
+     207.7
+    ],
+    "reach": 309.9
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.23.03.40.18_veh-49_00757_01172",
+   "token": "668a5fa8983b55a9",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     104.2,
+     603.2
+    ],
+    "critical": [
+     235.3,
+     294.9
+    ],
+    "reach": 326.2
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     104.2,
+     603.2
+    ],
+    "critical": [
+     231.8,
+     291.4
+    ],
+    "reach": 322.7
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     104.2,
+     603.2
+    ],
+    "critical": [
+     248.2,
+     278.7
+    ],
+    "reach": 384.1
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     104.2,
+     603.2
+    ],
+    "critical": [
+     256.2,
+     286.8
+    ],
+    "reach": 384.1
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.12.00.19_veh-35_00034_00245",
+   "token": "9cdcd1dc2af95275",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     554.0
+    ],
+    "critical": [
+     178.5,
+     284.3
+    ],
+    "reach": 339.9
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     554.0
+    ],
+    "critical": [
+     175.0,
+     280.8
+    ],
+    "reach": 336.4
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     554.0
+    ],
+    "critical": [
+     180.8,
+     224.7
+    ],
+    "reach": 404.8
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     554.0
+    ],
+    "critical": [
+     192.3,
+     236.3
+    ],
+    "reach": 404.8
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.16.48.51_veh-17_03553_04284",
+   "token": "6add673dfc8f5241",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     170.6,
+     249.8
+    ],
+    "reach": 291.4
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     167.1,
+     246.3
+    ],
+    "reach": 287.9
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     179.0,
+     215.2
+    ],
+    "reach": 352.3
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     188.5,
+     224.8
+    ],
+    "reach": 352.3
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.10.05.07.38.12_veh-50_00898_01058",
+   "token": "135d95d37e025d3c",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     20.3,
+     465.3
+    ],
+    "critical": [
+     183.7,
+     245.0
+    ],
+    "reach": 277.2
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     20.3,
+     465.3
+    ],
+    "critical": [
+     180.2,
+     241.5
+    ],
+    "reach": 273.7
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     20.3,
+     465.3
+    ],
+    "critical": [
+     196.2,
+     227.2
+    ],
+    "reach": 335.3
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     20.3,
+     465.3
+    ],
+    "critical": [
+     204.3,
+     235.4
+    ],
+    "reach": 335.3
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 12.1,
+    "ahead_of_ego_start_m": 137.8
+   }
+  },
+  {
+   "log": "2021.06.08.17.29.54_veh-16_02128_02701",
+   "token": "6c1c6f40be115ef1",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     162.0,
+     261.4
+    ],
+    "reach": 313.6
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     158.5,
+     257.9
+    ],
+    "reach": 310.1
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     165.7,
+     207.8
+    ],
+    "reach": 377.5
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     176.8,
+     218.9
+    ],
+    "reach": 377.5
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.23.02.37.41_veh-51_00697_01086",
+   "token": "3e00603cc7685e4b",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     9.0,
+     193.0
+    ],
+    "critical": [
+     47.6,
+     112.0
+    ],
+    "reach": 145.8
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     9.0,
+     193.0
+    ],
+    "critical": [
+     44.1,
+     108.5
+    ],
+    "reach": 142.3
+   },
+   "S3L1": {
+    "class": "rerun",
+    "valid": [
+     9.0,
+     193.0
+    ],
+    "critical": [
+     59.3,
+     91.3
+    ],
+    "reach": 204.5
+   },
+   "S3L2": {
+    "class": "rerun",
+    "valid": [
+     9.0,
+     193.0
+    ],
+    "critical": [
+     67.7,
+     99.7
+    ],
+    "reach": 204.5
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 9.5,
+    "ahead_of_ego_start_m": 72.8
+   }
+  },
+  {
+   "log": "2021.07.24.19.24.15_veh-26_01393_01556",
+   "token": "e77f42824c7a5882",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     66.4,
+     540.4
+    ],
+    "critical": [
+     157.1,
+     272.1
+    ],
+    "reach": 332.5
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     66.4,
+     540.4
+    ],
+    "critical": [
+     153.6,
+     268.6
+    ],
+    "reach": 329.0
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     66.4,
+     540.4
+    ],
+    "critical": [
+     157.3,
+     204.0
+    ],
+    "reach": 398.8
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     66.4,
+     540.4
+    ],
+    "critical": [
+     169.6,
+     216.2
+    ],
+    "reach": 398.8
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.10.05.04.03.05_veh-50_00058_00321",
+   "token": "46e6c7760e185f7c",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     338.0,
+     397.0
+    ],
+    "reach": 428.0
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     334.5,
+     393.5
+    ],
+    "reach": 424.5
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     351.0,
+     381.4
+    ],
+    "reach": 485.8
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     359.0,
+     389.4
+    ],
+    "reach": 485.8
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 10.9,
+    "ahead_of_ego_start_m": 88.0
+   }
+  },
+  {
+   "log": "2021.07.24.15.54.20_veh-47_00418_01528",
+   "token": "8ceb5f1dd2d853e7",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     168.8,
+     304.4
+    ],
+    "reach": 375.6
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     165.3,
+     300.9
+    ],
+    "reach": 372.1
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     168.3,
+     220.9
+    ],
+    "reach": 445.1
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     178.1,
+     230.7
+    ],
+    "reach": 445.1
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.23.06.10.51_veh-50_01327_01700",
+   "token": "f3e61ce94f725eeb",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     548.0
+    ],
+    "critical": [
+     155.7,
+     264.3
+    ],
+    "reach": 321.3
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     548.0
+    ],
+    "critical": [
+     152.2,
+     260.8
+    ],
+    "reach": 317.8
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     548.0
+    ],
+    "critical": [
+     157.3,
+     202.1
+    ],
+    "reach": 386.7
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     548.0
+    ],
+    "critical": [
+     169.1,
+     213.9
+    ],
+    "reach": 386.7
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 8.3,
+    "ahead_of_ego_start_m": 88.0
+   }
+  },
+  {
+   "log": "2021.06.08.13.14.49_veh-47_02404_02876",
+   "token": "0503c9380bfc5623",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     563.0
+    ],
+    "critical": [
+     158.5,
+     291.8
+    ],
+    "reach": 361.8
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     563.0
+    ],
+    "critical": [
+     155.0,
+     288.3
+    ],
+    "reach": 358.3
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     563.0
+    ],
+    "critical": [
+     157.6,
+     209.5
+    ],
+    "reach": 430.9
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     563.0
+    ],
+    "critical": [
+     168.1,
+     220.1
+    ],
+    "reach": 430.9
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 14.8,
+    "ahead_of_ego_start_m": 186.9
+   }
+  },
+  {
+   "log": "2021.07.24.03.01.39_veh-47_00930_01568",
+   "token": "3a21c289d5055701",
+   "side": "left",
+   "S2L1": {
+    "class": "rerun",
+    "valid": [
+     57.0,
+     260.0
+    ],
+    "critical": [
+     186.8,
+     254.1
+    ],
+    "reach": 289.4
+   },
+   "S2L2": {
+    "class": "rerun",
+    "valid": [
+     57.0,
+     260.0
+    ],
+    "critical": [
+     183.3,
+     250.6
+    ],
+    "reach": 285.9
+   },
+   "S3L1": {
+    "class": "rerun",
+    "valid": [
+     57.0,
+     260.0
+    ],
+    "critical": [
+     197.9,
+     230.7
+    ],
+    "reach": 348.5
+   },
+   "S3L2": {
+    "class": "rerun",
+    "valid": [
+     57.0,
+     260.0
+    ],
+    "critical": [
+     206.5,
+     239.3
+    ],
+    "reach": 348.5
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 3.6,
+    "ahead_of_ego_start_m": 27.2
+   }
+  },
+  {
+   "log": "2021.06.08.18.59.48_veh-12_04816_05011",
+   "token": "f319f34f664d5964",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     48.4,
+     599.4
+    ],
+    "critical": [
+     197.5,
+     301.1
+    ],
+    "reach": 355.5
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     48.4,
+     599.4
+    ],
+    "critical": [
+     194.0,
+     297.6
+    ],
+    "reach": 352.0
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     48.4,
+     599.4
+    ],
+    "critical": [
+     200.3,
+     243.6
+    ],
+    "reach": 420.1
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     48.4,
+     599.4
+    ],
+    "critical": [
+     211.7,
+     255.0
+    ],
+    "reach": 420.1
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.23.01.37.15_veh-53_00016_00424",
+   "token": "2bf4132e86cd52fe",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     112.7,
+     527.7
+    ],
+    "critical": [
+     157.7,
+     217.6
+    ],
+    "reach": 249.0
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     112.7,
+     527.7
+    ],
+    "critical": [
+     154.2,
+     214.1
+    ],
+    "reach": 245.5
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     112.7,
+     527.7
+    ],
+    "critical": [
+     170.5,
+     201.1
+    ],
+    "reach": 306.9
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     112.7,
+     527.7
+    ],
+    "critical": [
+     178.6,
+     209.2
+    ],
+    "reach": 306.9
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.10.05.06.31.40_veh-52_01598_02013",
+   "token": "bca538e0ce4c5536",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     11.0,
+     267.0
+    ],
+    "critical": [
+     65.9,
+     144.8
+    ],
+    "reach": 186.2
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     11.0,
+     267.0
+    ],
+    "critical": [
+     62.4,
+     141.3
+    ],
+    "reach": 182.7
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     11.0,
+     267.0
+    ],
+    "critical": [
+     74.4,
+     110.5
+    ],
+    "reach": 247.0
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     11.0,
+     267.0
+    ],
+    "critical": [
+     83.9,
+     120.0
+    ],
+    "reach": 247.0
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 12.9,
+    "ahead_of_ego_start_m": 126.2
+   }
+  },
+  {
+   "log": "2021.07.24.19.10.14_veh-37_00015_01108",
+   "token": "7f07756e0c9a53c0",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     159.8,
+     221.2
+    ],
+    "reach": 253.5
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     156.3,
+     217.7
+    ],
+    "reach": 250.0
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     172.2,
+     203.3
+    ],
+    "reach": 311.7
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     180.4,
+     211.5
+    ],
+    "reach": 311.7
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.18.19.18_veh-47_03702_03931",
+   "token": "77edfea23b2b53d4",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     73.5,
+     540.5
+    ],
+    "critical": [
+     164.1,
+     272.2
+    ],
+    "reach": 329.0
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     73.5,
+     540.5
+    ],
+    "critical": [
+     160.6,
+     268.7
+    ],
+    "reach": 325.5
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     73.5,
+     540.5
+    ],
+    "critical": [
+     165.8,
+     210.5
+    ],
+    "reach": 394.3
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     73.5,
+     540.5
+    ],
+    "critical": [
+     177.6,
+     222.2
+    ],
+    "reach": 394.3
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.17.36.50_veh-26_05134_05378",
+   "token": "a193f5055e6a5e07",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     592.0
+    ],
+    "critical": [
+     178.9,
+     265.1
+    ],
+    "reach": 310.3
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     592.0
+    ],
+    "critical": [
+     175.4,
+     261.6
+    ],
+    "reach": 306.8
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     592.0
+    ],
+    "critical": [
+     185.7,
+     224.0
+    ],
+    "reach": 372.3
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     592.0
+    ],
+    "critical": [
+     195.8,
+     234.1
+    ],
+    "reach": 372.3
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.13.23.30_veh-16_03697_04211",
+   "token": "1191b219fd5b5016",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     180.0,
+     287.5
+    ],
+    "reach": 343.9
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     176.5,
+     284.0
+    ],
+    "reach": 340.4
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     181.9,
+     226.3
+    ],
+    "reach": 409.1
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     193.6,
+     238.0
+    ],
+    "reach": 409.1
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.23.02.17.18_veh-49_00663_01081",
+   "token": "62f931e4be9a51df",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     110.3,
+     316.3
+    ],
+    "critical": [
+     151.7,
+     211.8
+    ],
+    "reach": 243.4
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     110.3,
+     316.3
+    ],
+    "critical": [
+     148.2,
+     208.3
+    ],
+    "reach": 239.9
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     110.3,
+     316.3
+    ],
+    "critical": [
+     164.4,
+     195.2
+    ],
+    "reach": 301.4
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     110.3,
+     316.3
+    ],
+    "critical": [
+     172.5,
+     203.2
+    ],
+    "reach": 301.4
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.07.18.53.26_veh-26_01208_01412",
+   "token": "6fb5e4ac80915c46",
+   "side": "left",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     0.0,
+     213.0
+    ],
+    "critical": [
+     175.8,
+     292.6
+    ],
+    "reach": 353.9
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     0.0,
+     213.0
+    ],
+    "critical": [
+     172.3,
+     289.1
+    ],
+    "reach": 350.4
+   },
+   "S3L1": {
+    "class": "exclude",
+    "valid": [
+     0.0,
+     213.0
+    ],
+    "critical": [
+     175.6,
+     222.7
+    ],
+    "reach": 420.5
+   },
+   "S3L2": {
+    "class": "exclude",
+    "valid": [
+     0.0,
+     213.0
+    ],
+    "critical": [
+     188.0,
+     235.1
+    ],
+    "reach": 420.5
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.08.31.18.15.54_veh-40_01143_01496",
+   "token": "335a5b1835075b79",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     92.4,
+     553.4
+    ],
+    "critical": [
+     157.0,
+     229.2
+    ],
+    "reach": 267.1
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     92.4,
+     553.4
+    ],
+    "critical": [
+     153.5,
+     225.7
+    ],
+    "reach": 263.6
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     92.4,
+     553.4
+    ],
+    "critical": [
+     167.0,
+     201.2
+    ],
+    "reach": 326.9
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     92.4,
+     553.4
+    ],
+    "critical": [
+     176.0,
+     210.2
+    ],
+    "reach": 326.9
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 1.4,
+    "ahead_of_ego_start_m": 12.6
+   }
+  },
+  {
+   "log": "2021.06.07.13.53.57_veh-35_00428_00678",
+   "token": "fa9ebcb333d05311",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     180.2,
+     269.9
+    ],
+    "reach": 317.0
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     176.7,
+     266.4
+    ],
+    "reach": 313.5
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     186.2,
+     225.5
+    ],
+    "reach": 379.5
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     196.5,
+     235.8
+    ],
+    "reach": 379.5
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.07.13.53.57_veh-35_00032_00417",
+   "token": "36a15dc4f84a56d2",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     628.0
+    ],
+    "critical": [
+     226.6,
+     352.3
+    ],
+    "reach": 418.3
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     628.0
+    ],
+    "critical": [
+     223.1,
+     348.8
+    ],
+    "reach": 414.8
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     628.0
+    ],
+    "critical": [
+     224.6,
+     274.3
+    ],
+    "reach": 486.3
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     628.0
+    ],
+    "critical": [
+     237.4,
+     287.2
+    ],
+    "reach": 486.3
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.18.59.48_veh-12_03122_03677",
+   "token": "dd4085e59fb25090",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     199.9,
+     316.3
+    ],
+    "reach": 377.4
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     196.4,
+     312.8
+    ],
+    "reach": 373.9
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     199.7,
+     246.8
+    ],
+    "reach": 444.0
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     212.1,
+     259.1
+    ],
+    "reach": 444.0
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.13.17.32.06_veh-39_00776_01213",
+   "token": "e711c6dbaa545f22",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     56.5,
+     349.5
+    ],
+    "critical": [
+     109.4,
+     168.5
+    ],
+    "reach": 199.6
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     56.5,
+     349.5
+    ],
+    "critical": [
+     105.9,
+     165.0
+    ],
+    "reach": 196.1
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     56.5,
+     349.5
+    ],
+    "critical": [
+     122.4,
+     152.8
+    ],
+    "reach": 257.4
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     56.5,
+     349.5
+    ],
+    "critical": [
+     130.4,
+     160.8
+    ],
+    "reach": 257.4
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 4.0,
+    "ahead_of_ego_start_m": 38.0
+   }
+  },
+  {
+   "log": "2021.07.24.16.48.51_veh-17_04593_05398",
+   "token": "c4cc183dfe625ad1",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     628.0
+    ],
+    "critical": [
+     241.6,
+     365.7
+    ],
+    "reach": 430.9
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     628.0
+    ],
+    "critical": [
+     238.1,
+     362.2
+    ],
+    "reach": 427.4
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     628.0
+    ],
+    "critical": [
+     239.8,
+     289.0
+    ],
+    "reach": 498.6
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     628.0
+    ],
+    "critical": [
+     252.7,
+     302.0
+    ],
+    "reach": 498.6
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.08.31.14.40.58_veh-40_00467_00668",
+   "token": "db1ad156b6da5f25",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     106.0,
+     586.0
+    ],
+    "critical": [
+     154.2,
+     222.1
+    ],
+    "reach": 257.8
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     106.0,
+     586.0
+    ],
+    "critical": [
+     150.7,
+     218.6
+    ],
+    "reach": 254.3
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     106.0,
+     586.0
+    ],
+    "critical": [
+     165.1,
+     198.1
+    ],
+    "reach": 316.9
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     106.0,
+     586.0
+    ],
+    "critical": [
+     173.8,
+     206.8
+    ],
+    "reach": 316.9
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 3.8,
+    "ahead_of_ego_start_m": 34.8
+   }
+  },
+  {
+   "log": "2021.09.23.02.37.41_veh-51_00039_00529",
+   "token": "8d762e10dfeb5849",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     101.0,
+     332.0
+    ],
+    "critical": [
+     200.8,
+     260.3
+    ],
+    "reach": 291.5
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     101.0,
+     332.0
+    ],
+    "critical": [
+     197.3,
+     256.8
+    ],
+    "reach": 288.0
+   },
+   "S3L1": {
+    "class": "rerun",
+    "valid": [
+     101.0,
+     332.0
+    ],
+    "critical": [
+     213.7,
+     244.2
+    ],
+    "reach": 349.4
+   },
+   "S3L2": {
+    "class": "rerun",
+    "valid": [
+     101.0,
+     332.0
+    ],
+    "critical": [
+     221.7,
+     252.3
+    ],
+    "reach": 349.4
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.07.11.59.52_veh-35_00566_00754",
+   "token": "fd513edec3235524",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     210.3,
+     311.8
+    ],
+    "reach": 365.1
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     206.8,
+     308.3
+    ],
+    "reach": 361.6
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     213.6,
+     256.3
+    ],
+    "reach": 429.4
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     224.9,
+     267.6
+    ],
+    "reach": 429.4
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.16.07.03_veh-35_03033_05899",
+   "token": "9a947b30dc6153e8",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     219.1,
+     339.6
+    ],
+    "reach": 403.0
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     215.6,
+     336.1
+    ],
+    "reach": 399.5
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     218.0,
+     266.2
+    ],
+    "reach": 470.1
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     230.7,
+     278.9
+    ],
+    "reach": 470.1
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 2.4,
+    "ahead_of_ego_start_m": 29.6
+   }
+  },
+  {
+   "log": "2021.06.07.12.01.13_veh-47_02509_02927",
+   "token": "52a9fbf17c4f5fee",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     50.7,
+     483.7
+    ],
+    "critical": [
+     177.6,
+     280.2
+    ],
+    "reach": 334.1
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     50.7,
+     483.7
+    ],
+    "critical": [
+     174.1,
+     276.7
+    ],
+    "reach": 330.6
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     50.7,
+     483.7
+    ],
+    "critical": [
+     180.7,
+     223.7
+    ],
+    "reach": 398.6
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     50.7,
+     483.7
+    ],
+    "critical": [
+     192.0,
+     235.0
+    ],
+    "reach": 398.6
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.14.14.51_veh-35_03232_03473",
+   "token": "e1514e67c1995a29",
+   "side": "left",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     148.9,
+     248.9
+    ],
+    "critical": [
+     204.2,
+     265.5
+    ],
+    "reach": 297.6
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     148.9,
+     248.9
+    ],
+    "critical": [
+     200.7,
+     262.0
+    ],
+    "reach": 294.1
+   },
+   "S3L1": {
+    "class": "rerun",
+    "valid": [
+     148.9,
+     248.9
+    ],
+    "critical": [
+     216.7,
+     247.7
+    ],
+    "reach": 355.8
+   },
+   "S3L2": {
+    "class": "exclude",
+    "valid": [
+     148.9,
+     248.9
+    ],
+    "critical": [
+     224.8,
+     255.9
+    ],
+    "reach": 355.8
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.12.54.54_veh-26_01614_02077",
+   "token": "0fdcd436157d52a4",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     569.0
+    ],
+    "critical": [
+     181.8,
+     260.3
+    ],
+    "reach": 301.5
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     569.0
+    ],
+    "critical": [
+     178.3,
+     256.8
+    ],
+    "reach": 298.0
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     569.0
+    ],
+    "critical": [
+     190.3,
+     226.4
+    ],
+    "reach": 362.3
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     569.0
+    ],
+    "critical": [
+     199.8,
+     235.9
+    ],
+    "reach": 362.3
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.20.37.45_veh-17_00386_01357",
+   "token": "db3d296df51f5ddb",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     170.4,
+     243.2
+    ],
+    "reach": 281.5
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     166.9,
+     239.7
+    ],
+    "reach": 278.0
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     180.2,
+     214.6
+    ],
+    "reach": 341.4
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     189.3,
+     223.7
+    ],
+    "reach": 341.4
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.23.59.52_veh-12_00016_00481",
+   "token": "2c8a684ed42e53eb",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     161.6,
+     230.1
+    ],
+    "reach": 266.1
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     158.1,
+     226.6
+    ],
+    "reach": 262.6
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     172.4,
+     205.6
+    ],
+    "reach": 325.4
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     181.1,
+     214.3
+    ],
+    "reach": 325.4
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.07.12.42.11_veh-38_04577_04768",
+   "token": "39fee4027cb353aa",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     149.1,
+     566.1
+    ],
+    "critical": [
+     193.2,
+     289.1
+    ],
+    "reach": 339.5
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     149.1,
+     566.1
+    ],
+    "critical": [
+     189.7,
+     285.6
+    ],
+    "reach": 336.0
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     149.1,
+     566.1
+    ],
+    "critical": [
+     197.8,
+     238.9
+    ],
+    "reach": 402.9
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     149.1,
+     566.1
+    ],
+    "critical": [
+     208.6,
+     249.7
+    ],
+    "reach": 402.9
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.12.00.19_veh-35_05235_05578",
+   "token": "64db46018a04593d",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     581.0
+    ],
+    "critical": [
+     198.4,
+     314.6
+    ],
+    "reach": 375.6
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     581.0
+    ],
+    "critical": [
+     194.9,
+     311.1
+    ],
+    "reach": 372.1
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     581.0
+    ],
+    "critical": [
+     198.3,
+     245.3
+    ],
+    "reach": 442.1
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     581.0
+    ],
+    "critical": [
+     210.7,
+     257.6
+    ],
+    "reach": 442.1
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.10.05.07.31.14_veh-53_00093_00366",
+   "token": "ac00bc6748c152c8",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     326.5,
+     385.7
+    ],
+    "reach": 416.7
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     323.0,
+     382.2
+    ],
+    "reach": 413.2
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     339.4,
+     369.9
+    ],
+    "reach": 474.6
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     347.5,
+     377.9
+    ],
+    "reach": 474.6
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 1.5,
+    "ahead_of_ego_start_m": 12.4
+   }
+  },
+  {
+   "log": "2021.09.23.06.10.51_veh-50_00016_00241",
+   "token": "eb260dff692e5ff6",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     318.6,
+     377.9
+    ],
+    "reach": 409.0
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     315.1,
+     374.4
+    ],
+    "reach": 405.5
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     331.5,
+     362.0
+    ],
+    "reach": 466.9
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     339.6,
+     370.0
+    ],
+    "reach": 466.9
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 13.4,
+    "ahead_of_ego_start_m": 115.2
+   }
+  },
+  {
+   "log": "2021.07.24.20.02.23_veh-47_00005_00767",
+   "token": "07892018f9445f27",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     169.5,
+     338.8
+    ],
+    "reach": 427.6
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     166.0,
+     335.3
+    ],
+    "reach": 424.1
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     174.1,
+     236.5
+    ],
+    "reach": 502.2
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     174.1,
+     236.5
+    ],
+    "reach": 502.2
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.14.57.07_veh-47_02472_02661",
+   "token": "16f82bd1e47f5885",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     66.4,
+     540.4
+    ],
+    "critical": [
+     165.6,
+     299.7
+    ],
+    "reach": 370.1
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     66.4,
+     540.4
+    ],
+    "critical": [
+     162.1,
+     296.2
+    ],
+    "reach": 366.6
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     66.4,
+     540.4
+    ],
+    "critical": [
+     164.8,
+     217.0
+    ],
+    "reach": 439.4
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     66.4,
+     540.4
+    ],
+    "critical": [
+     175.1,
+     227.3
+    ],
+    "reach": 439.4
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 20.0,
+    "ahead_of_ego_start_m": 260.4
+   }
+  },
+  {
+   "log": "2021.06.08.18.59.48_veh-12_04090_04528",
+   "token": "51dcc231fdb65617",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     168.2,
+     284.9
+    ],
+    "reach": 346.2
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     164.7,
+     281.4
+    ],
+    "reach": 342.7
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     168.0,
+     215.1
+    ],
+    "reach": 412.8
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     180.4,
+     227.5
+    ],
+    "reach": 412.8
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.18.59.48_veh-12_01582_02015",
+   "token": "b0019257e8ec5ab3",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     556.0
+    ],
+    "critical": [
+     186.1,
+     267.1
+    ],
+    "reach": 309.7
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     556.0
+    ],
+    "critical": [
+     182.6,
+     263.6
+    ],
+    "reach": 306.2
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     556.0
+    ],
+    "critical": [
+     194.0,
+     230.8
+    ],
+    "reach": 370.9
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     556.0
+    ],
+    "critical": [
+     203.7,
+     240.5
+    ],
+    "reach": 370.9
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.12.00.19_veh-35_04422_04725",
+   "token": "14093c10187151d2",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     180.0,
+     276.1
+    ],
+    "reach": 326.5
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     176.5,
+     272.6
+    ],
+    "reach": 323.0
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     184.6,
+     225.7
+    ],
+    "reach": 390.0
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     195.4,
+     236.5
+    ],
+    "reach": 390.0
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.23.05.28.59_veh-53_01001_01415",
+   "token": "b3cbddb49c7f52d7",
+   "side": "left",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     12.0,
+     236.0
+    ],
+    "critical": [
+     175.8,
+     244.5
+    ],
+    "reach": 280.5
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     12.0,
+     236.0
+    ],
+    "critical": [
+     172.3,
+     241.0
+    ],
+    "reach": 277.0
+   },
+   "S3L1": {
+    "class": "rerun",
+    "valid": [
+     12.0,
+     236.0
+    ],
+    "critical": [
+     186.6,
+     219.8
+    ],
+    "reach": 339.8
+   },
+   "S3L2": {
+    "class": "rerun",
+    "valid": [
+     12.0,
+     236.0
+    ],
+    "critical": [
+     195.3,
+     228.5
+    ],
+    "reach": 339.8
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.17.25.03_veh-35_00359_00894",
+   "token": "5b03bd50ac03513c",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     159.6,
+     227.0
+    ],
+    "reach": 262.4
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     156.1,
+     223.5
+    ],
+    "reach": 258.9
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     170.6,
+     203.5
+    ],
+    "reach": 321.5
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     179.3,
+     212.1
+    ],
+    "reach": 321.5
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.15.54.20_veh-47_03573_05252",
+   "token": "ed750bd0c1ea5b69",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     191.4,
+     315.7
+    ],
+    "reach": 381.0
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     187.9,
+     312.2
+    ],
+    "reach": 377.5
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     189.4,
+     238.8
+    ],
+    "reach": 448.8
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     202.4,
+     251.7
+    ],
+    "reach": 448.8
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 5.5,
+    "ahead_of_ego_start_m": 67.3
+   }
+  },
+  {
+   "log": "2021.06.07.12.01.13_veh-47_00926_01372",
+   "token": "ca0a8738cc2254cc",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     168.4,
+     288.1
+    ],
+    "reach": 350.9
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     164.9,
+     284.6
+    ],
+    "reach": 347.4
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     167.5,
+     215.5
+    ],
+    "reach": 418.0
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     180.2,
+     228.1
+    ],
+    "reach": 418.0
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 1.2,
+    "ahead_of_ego_start_m": 15.0
+   }
+  },
+  {
+   "log": "2021.06.08.14.35.24_veh-26_03588_04332",
+   "token": "ce4d23110bc35baa",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     108.4,
+     553.4
+    ],
+    "critical": [
+     189.7,
+     267.0
+    ],
+    "reach": 307.6
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     108.4,
+     553.4
+    ],
+    "critical": [
+     186.2,
+     263.5
+    ],
+    "reach": 304.1
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     108.4,
+     553.4
+    ],
+    "critical": [
+     198.5,
+     234.2
+    ],
+    "reach": 368.2
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     108.4,
+     553.4
+    ],
+    "critical": [
+     207.9,
+     243.6
+    ],
+    "reach": 368.2
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.07.18.29.03_veh-16_04252_04622",
+   "token": "534541281de55ad9",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     179.9,
+     264.5
+    ],
+    "reach": 308.9
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     176.4,
+     261.0
+    ],
+    "reach": 305.4
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     187.1,
+     224.9
+    ],
+    "reach": 370.6
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     197.0,
+     234.8
+    ],
+    "reach": 370.6
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.12.54.54_veh-26_02994_03970",
+   "token": "bb2a7f158f2154fb",
+   "side": "left",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     0.0,
+     219.0
+    ],
+    "critical": [
+     166.3,
+     230.7
+    ],
+    "reach": 264.6
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     0.0,
+     219.0
+    ],
+    "critical": [
+     162.8,
+     227.2
+    ],
+    "reach": 261.1
+   },
+   "S3L1": {
+    "class": "rerun",
+    "valid": [
+     0.0,
+     219.0
+    ],
+    "critical": [
+     178.0,
+     210.0
+    ],
+    "reach": 323.2
+   },
+   "S3L2": {
+    "class": "rerun",
+    "valid": [
+     0.0,
+     219.0
+    ],
+    "critical": [
+     186.4,
+     218.4
+    ],
+    "reach": 323.2
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.08.31.11.47.30_veh-40_00016_00141",
+   "token": "1bde266848975fd0",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     523.0
+    ],
+    "critical": [
+     194.4,
+     287.3
+    ],
+    "reach": 336.1
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     523.0
+    ],
+    "critical": [
+     190.9,
+     283.8
+    ],
+    "reach": 332.6
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     523.0
+    ],
+    "critical": [
+     199.7,
+     239.9
+    ],
+    "reach": 399.1
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     523.0
+    ],
+    "critical": [
+     210.2,
+     250.5
+    ],
+    "reach": 399.1
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 9.9,
+    "ahead_of_ego_start_m": 106.5
+   }
+  },
+  {
+   "log": "2021.07.24.23.59.52_veh-12_03414_04602",
+   "token": "e12a96fabb8c58a1",
+   "side": "left",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     148.9,
+     248.9
+    ],
+    "critical": [
+     207.1,
+     273.0
+    ],
+    "reach": 307.6
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     148.9,
+     248.9
+    ],
+    "critical": [
+     203.6,
+     269.5
+    ],
+    "reach": 304.1
+   },
+   "S3L1": {
+    "class": "exclude",
+    "valid": [
+     148.9,
+     248.9
+    ],
+    "critical": [
+     218.5,
+     250.9
+    ],
+    "reach": 366.5
+   },
+   "S3L2": {
+    "class": "exclude",
+    "valid": [
+     148.9,
+     248.9
+    ],
+    "critical": [
+     227.1,
+     259.5
+    ],
+    "reach": 366.5
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.23.07.22.32_veh-53_00522_00930",
+   "token": "0d66541c108756fc",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.8,
+     488.8
+    ],
+    "critical": [
+     109.3,
+     168.4
+    ],
+    "reach": 199.4
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.8,
+     488.8
+    ],
+    "critical": [
+     105.8,
+     164.9
+    ],
+    "reach": 195.9
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.8,
+     488.8
+    ],
+    "critical": [
+     122.2,
+     152.7
+    ],
+    "reach": 257.2
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.8,
+     488.8
+    ],
+    "critical": [
+     130.2,
+     160.7
+    ],
+    "reach": 257.2
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.10.05.07.10.04_veh-52_00689_01322",
+   "token": "fc84676abf0b57a4",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     47.0,
+     472.0
+    ],
+    "critical": [
+     104.9,
+     164.1
+    ],
+    "reach": 195.2
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     47.0,
+     472.0
+    ],
+    "critical": [
+     101.4,
+     160.6
+    ],
+    "reach": 191.7
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     47.0,
+     472.0
+    ],
+    "critical": [
+     117.9,
+     148.3
+    ],
+    "reach": 253.1
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     47.0,
+     472.0
+    ],
+    "critical": [
+     125.9,
+     156.4
+    ],
+    "reach": 253.1
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 4.8,
+    "ahead_of_ego_start_m": 43.2
+   }
+  },
+  {
+   "log": "2021.06.07.13.53.57_veh-35_02489_03145",
+   "token": "a625d7f73c705efb",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     170.8,
+     233.9
+    ],
+    "reach": 267.0
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     167.3,
+     230.4
+    ],
+    "reach": 263.5
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     182.8,
+     214.4
+    ],
+    "reach": 325.5
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     191.1,
+     222.7
+    ],
+    "reach": 325.5
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.23.06.47.56_veh-53_00669_01005",
+   "token": "c8a8c5edbffb5e1e",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     119.2,
+     632.2
+    ],
+    "critical": [
+     160.3,
+     220.9
+    ],
+    "reach": 252.8
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     119.2,
+     632.2
+    ],
+    "critical": [
+     156.8,
+     217.4
+    ],
+    "reach": 249.3
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     119.2,
+     632.2
+    ],
+    "critical": [
+     172.9,
+     203.8
+    ],
+    "reach": 310.8
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     119.2,
+     632.2
+    ],
+    "critical": [
+     181.0,
+     211.9
+    ],
+    "reach": 310.8
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 7.3,
+    "ahead_of_ego_start_m": 44.5
+   }
+  },
+  {
+   "log": "2021.06.08.12.00.19_veh-35_00759_00954",
+   "token": "3afd62996b995289",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     108.4,
+     553.4
+    ],
+    "critical": [
+     178.2,
+     295.5
+    ],
+    "reach": 357.1
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     108.4,
+     553.4
+    ],
+    "critical": [
+     174.7,
+     292.0
+    ],
+    "reach": 353.6
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     108.4,
+     553.4
+    ],
+    "critical": [
+     177.9,
+     225.2
+    ],
+    "reach": 423.7
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     108.4,
+     553.4
+    ],
+    "critical": [
+     190.4,
+     237.6
+    ],
+    "reach": 423.7
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.23.06.47.56_veh-53_01160_01435",
+   "token": "e5c6d0efae945c20",
+   "side": "left",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     77.6,
+     192.6
+    ],
+    "critical": [
+     173.0,
+     237.7
+    ],
+    "reach": 271.6
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     77.6,
+     192.6
+    ],
+    "critical": [
+     169.5,
+     234.2
+    ],
+    "reach": 268.1
+   },
+   "S3L1": {
+    "class": "exclude",
+    "valid": [
+     77.6,
+     192.6
+    ],
+    "critical": [
+     184.7,
+     216.7
+    ],
+    "reach": 330.3
+   },
+   "S3L2": {
+    "class": "exclude",
+    "valid": [
+     77.6,
+     192.6
+    ],
+    "critical": [
+     193.1,
+     225.1
+    ],
+    "reach": 330.3
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 0.0,
+    "ahead_of_ego_start_m": 0.0
+   }
+  },
+  {
+   "log": "2021.06.08.13.23.30_veh-16_04593_05174",
+   "token": "e0bb16be12cd596e",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     118.0,
+     569.0
+    ],
+    "critical": [
+     182.4,
+     322.9
+    ],
+    "reach": 396.7
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     118.0,
+     569.0
+    ],
+    "critical": [
+     178.9,
+     319.4
+    ],
+    "reach": 393.2
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     118.0,
+     569.0
+    ],
+    "critical": [
+     182.6,
+     236.6
+    ],
+    "reach": 466.9
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     118.0,
+     569.0
+    ],
+    "critical": [
+     190.9,
+     245.0
+    ],
+    "reach": 466.9
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 0.0,
+    "ahead_of_ego_start_m": 0.0
+   }
+  },
+  {
+   "log": "2021.07.24.20.58.00_veh-35_00016_00776",
+   "token": "3434ccc9bd7450f3",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     169.3,
+     263.1
+    ],
+    "reach": 312.3
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     165.8,
+     259.6
+    ],
+    "reach": 308.8
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     174.3,
+     214.8
+    ],
+    "reach": 375.4
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     185.0,
+     225.5
+    ],
+    "reach": 375.4
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.02.32.57_veh-37_00411_00959",
+   "token": "537c890b5c465d61",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     544.0
+    ],
+    "critical": [
+     172.4,
+     283.0
+    ],
+    "reach": 341.1
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     544.0
+    ],
+    "critical": [
+     168.9,
+     279.5
+    ],
+    "reach": 337.6
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     544.0
+    ],
+    "critical": [
+     173.6,
+     218.9
+    ],
+    "reach": 406.7
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     544.0
+    ],
+    "critical": [
+     185.5,
+     230.9
+    ],
+    "reach": 406.7
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.16.07.03_veh-35_01834_03011",
+   "token": "5279e16c735e589e",
+   "side": "left",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     100.0,
+     254.0
+    ],
+    "critical": [
+     158.2,
+     282.3
+    ],
+    "reach": 347.4
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     100.0,
+     254.0
+    ],
+    "critical": [
+     154.7,
+     278.8
+    ],
+    "reach": 343.9
+   },
+   "S3L1": {
+    "class": "rerun",
+    "valid": [
+     100.0,
+     254.0
+    ],
+    "critical": [
+     156.3,
+     205.6
+    ],
+    "reach": 415.2
+   },
+   "S3L2": {
+    "class": "rerun",
+    "valid": [
+     100.0,
+     254.0
+    ],
+    "critical": [
+     169.3,
+     218.5
+    ],
+    "reach": 415.2
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 10.1,
+    "ahead_of_ego_start_m": 125.9
+   }
+  },
+  {
+   "log": "2021.09.23.06.45.26_veh-50_00413_00572",
+   "token": "d0b11b1757d95d84",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     11.0,
+     267.0
+    ],
+    "critical": [
+     66.0,
+     172.6
+    ],
+    "reach": 228.5
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     11.0,
+     267.0
+    ],
+    "critical": [
+     62.5,
+     169.1
+    ],
+    "reach": 225.0
+   },
+   "S3L1": {
+    "class": "rerun",
+    "valid": [
+     11.0,
+     267.0
+    ],
+    "critical": [
+     68.2,
+     112.3
+    ],
+    "reach": 293.5
+   },
+   "S3L2": {
+    "class": "rerun",
+    "valid": [
+     11.0,
+     267.0
+    ],
+    "critical": [
+     79.8,
+     124.0
+    ],
+    "reach": 293.5
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 12.4,
+    "ahead_of_ego_start_m": 136.3
+   }
+  },
+  {
+   "log": "2021.07.24.00.36.59_veh-47_00439_02454",
+   "token": "69d8cad7e1f15673",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     66.4,
+     644.4
+    ],
+    "critical": [
+     192.5,
+     273.8
+    ],
+    "reach": 316.5
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     66.4,
+     644.4
+    ],
+    "critical": [
+     189.0,
+     270.3
+    ],
+    "reach": 313.0
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     66.4,
+     644.4
+    ],
+    "critical": [
+     200.3,
+     237.2
+    ],
+    "reach": 377.8
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     66.4,
+     644.4
+    ],
+    "critical": [
+     210.0,
+     246.9
+    ],
+    "reach": 377.8
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.23.03.40.18_veh-49_00005_00350",
+   "token": "65fa8e58d29e5f56",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     320.8,
+     388.4
+    ],
+    "reach": 424.0
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     317.3,
+     384.9
+    ],
+    "reach": 420.5
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     331.8,
+     364.7
+    ],
+    "reach": 483.1
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     158.3,
+     490.3
+    ],
+    "critical": [
+     340.5,
+     373.4
+    ],
+    "reach": 483.1
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 3.7,
+    "ahead_of_ego_start_m": 35.1
+   }
+  },
+  {
+   "log": "2021.06.08.17.36.50_veh-26_02683_03186",
+   "token": "073c82bd24265275",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     179.8,
+     263.0
+    ],
+    "reach": 306.7
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     176.3,
+     259.5
+    ],
+    "reach": 303.2
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     187.2,
+     224.6
+    ],
+    "reach": 368.2
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     197.1,
+     234.5
+    ],
+    "reach": 368.2
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.13.13.03.21_veh-28_01082_01561",
+   "token": "7724c4b52b835847",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     56.5,
+     349.5
+    ],
+    "critical": [
+     112.6,
+     171.8
+    ],
+    "reach": 203.0
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     56.5,
+     349.5
+    ],
+    "critical": [
+     109.1,
+     168.3
+    ],
+    "reach": 199.5
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     56.5,
+     349.5
+    ],
+    "critical": [
+     125.5,
+     156.0
+    ],
+    "reach": 260.8
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     56.5,
+     349.5
+    ],
+    "critical": [
+     133.5,
+     164.0
+    ],
+    "reach": 260.8
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.12.10.22_veh-38_00919_01140",
+   "token": "f0c93aaf8cf15c4d",
+   "side": "left",
+   "S2L1": {
+    "class": "rerun",
+    "valid": [
+     0.0,
+     481.0
+    ],
+    "critical": [
+     359.8,
+     464.3
+    ],
+    "reach": 519.1
+   },
+   "S2L2": {
+    "class": "rerun",
+    "valid": [
+     0.0,
+     481.0
+    ],
+    "critical": [
+     356.3,
+     460.8
+    ],
+    "reach": 515.6
+   },
+   "S3L1": {
+    "class": "rerun",
+    "valid": [
+     0.0,
+     481.0
+    ],
+    "critical": [
+     362.4,
+     406.0
+    ],
+    "reach": 583.8
+   },
+   "S3L2": {
+    "class": "rerun",
+    "valid": [
+     0.0,
+     481.0
+    ],
+    "critical": [
+     373.9,
+     417.5
+    ],
+    "reach": 583.8
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 10.3,
+    "ahead_of_ego_start_m": 155.3
+   }
+  },
+  {
+   "log": "2021.06.08.18.59.48_veh-12_02306_02500",
+   "token": "9ba2148f50a15b3f",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     149.1,
+     566.1
+    ],
+    "critical": [
+     193.0,
+     274.5
+    ],
+    "reach": 317.3
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     149.1,
+     566.1
+    ],
+    "critical": [
+     189.5,
+     271.0
+    ],
+    "reach": 313.8
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     149.1,
+     566.1
+    ],
+    "critical": [
+     200.9,
+     237.8
+    ],
+    "reach": 378.5
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     149.1,
+     566.1
+    ],
+    "critical": [
+     210.6,
+     247.5
+    ],
+    "reach": 378.5
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.19.10.14_veh-37_02937_03698",
+   "token": "ba329db4586959cc",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     210.6,
+     345.2
+    ],
+    "reach": 415.9
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     207.1,
+     341.7
+    ],
+    "reach": 412.4
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     209.9,
+     262.2
+    ],
+    "reach": 485.2
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     220.1,
+     272.4
+    ],
+    "reach": 485.2
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.07.19.51.52_veh-47_00677_01057",
+   "token": "44f33d9bf90f5a6c",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     551.0
+    ],
+    "critical": [
+     176.1,
+     320.6
+    ],
+    "reach": 396.5
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     551.0
+    ],
+    "critical": [
+     172.6,
+     317.1
+    ],
+    "reach": 393.0
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     551.0
+    ],
+    "critical": [
+     176.9,
+     232.1
+    ],
+    "reach": 467.4
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     551.0
+    ],
+    "critical": [
+     184.1,
+     239.2
+    ],
+    "reach": 467.4
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.14.19.46.05_veh-45_01029_01458",
+   "token": "71d677b2c99751dd",
+   "side": "right",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     79.0,
+     196.0
+    ],
+    "critical": [
+     138.9,
+     212.3
+    ],
+    "reach": 250.8
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     79.0,
+     196.0
+    ],
+    "critical": [
+     135.4,
+     208.8
+    ],
+    "reach": 247.3
+   },
+   "S3L1": {
+    "class": "rerun",
+    "valid": [
+     79.0,
+     196.0
+    ],
+    "critical": [
+     148.6,
+     183.2
+    ],
+    "reach": 310.8
+   },
+   "S3L2": {
+    "class": "rerun",
+    "valid": [
+     79.0,
+     196.0
+    ],
+    "critical": [
+     157.7,
+     192.3
+    ],
+    "reach": 310.8
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.22.53.21_veh-47_03396_04635",
+   "token": "f6ab54ce16a95f9b",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     149.1,
+     566.1
+    ],
+    "critical": [
+     193.4,
+     278.4
+    ],
+    "reach": 323.0
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     149.1,
+     566.1
+    ],
+    "critical": [
+     189.9,
+     274.9
+    ],
+    "reach": 319.5
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     149.1,
+     566.1
+    ],
+    "critical": [
+     200.5,
+     238.4
+    ],
+    "reach": 384.8
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     149.1,
+     566.1
+    ],
+    "critical": [
+     210.5,
+     248.4
+    ],
+    "reach": 384.8
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.23.06.06.47_veh-51_01483_01949",
+   "token": "2fc182e6065e5bfb",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     92.3,
+     530.3
+    ],
+    "critical": [
+     160.6,
+     221.2
+    ],
+    "reach": 252.9
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     92.3,
+     530.3
+    ],
+    "critical": [
+     157.1,
+     217.7
+    ],
+    "reach": 249.4
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     92.3,
+     530.3
+    ],
+    "critical": [
+     173.3,
+     204.1
+    ],
+    "reach": 311.0
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     92.3,
+     530.3
+    ],
+    "critical": [
+     181.4,
+     212.2
+    ],
+    "reach": 311.0
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 9.9,
+    "ahead_of_ego_start_m": 70.1
+   }
+  },
+  {
+   "log": "2021.06.08.14.14.51_veh-35_01815_02289",
+   "token": "f10aecd46b62522e",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     628.0
+    ],
+    "critical": [
+     226.3,
+     349.8
+    ],
+    "reach": 414.5
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     628.0
+    ],
+    "critical": [
+     222.8,
+     346.3
+    ],
+    "reach": 411.0
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     628.0
+    ],
+    "critical": [
+     224.6,
+     273.7
+    ],
+    "reach": 482.2
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     628.0
+    ],
+    "critical": [
+     237.5,
+     286.6
+    ],
+    "reach": 482.2
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.16.51.13_veh-26_01887_04395",
+   "token": "a6c9608617935cae",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     169.1,
+     294.8
+    ],
+    "reach": 360.7
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     165.6,
+     291.3
+    ],
+    "reach": 357.2
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     167.1,
+     216.8
+    ],
+    "reach": 428.7
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     179.9,
+     229.6
+    ],
+    "reach": 428.7
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.22.53.21_veh-47_04646_05066",
+   "token": "81d751c437735113",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     168.3,
+     284.5
+    ],
+    "reach": 345.5
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     164.8,
+     281.0
+    ],
+    "reach": 342.0
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     168.2,
+     215.2
+    ],
+    "reach": 412.1
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     180.5,
+     227.5
+    ],
+    "reach": 412.1
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.07.12.42.11_veh-38_01508_01766",
+   "token": "d1ec25c02345566c",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     168.7,
+     288.3
+    ],
+    "reach": 351.2
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     165.2,
+     284.8
+    ],
+    "reach": 347.7
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     167.8,
+     215.8
+    ],
+    "reach": 418.2
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     180.4,
+     228.4
+    ],
+    "reach": 418.2
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.10.05.07.38.12_veh-50_01085_01463",
+   "token": "f5cad6d7d1da5547",
+   "side": "right",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     135.6,
+     191.6
+    ],
+    "critical": [
+     173.7,
+     239.3
+    ],
+    "reach": 273.8
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     135.6,
+     191.6
+    ],
+    "critical": [
+     170.2,
+     235.8
+    ],
+    "reach": 270.3
+   },
+   "S3L1": {
+    "class": "exclude",
+    "valid": [
+     135.6,
+     191.6
+    ],
+    "critical": [
+     185.1,
+     217.5
+    ],
+    "reach": 332.6
+   },
+   "S3L2": {
+    "class": "exclude",
+    "valid": [
+     135.6,
+     191.6
+    ],
+    "critical": [
+     193.7,
+     226.0
+    ],
+    "reach": 332.6
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 13.8,
+    "ahead_of_ego_start_m": 97.5
+   }
+  },
+  {
+   "log": "2021.06.07.19.29.59_veh-38_00016_00463",
+   "token": "22ed4c16caa25785",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     168.2,
+     313.2
+    ],
+    "reach": 389.3
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     164.7,
+     309.7
+    ],
+    "reach": 385.8
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     169.1,
+     224.4
+    ],
+    "reach": 460.2
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     176.1,
+     231.4
+    ],
+    "reach": 460.2
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.13.13.21.28_veh-39_00945_01414",
+   "token": "545c0aaaeed6517b",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     56.5,
+     349.5
+    ],
+    "critical": [
+     103.7,
+     162.9
+    ],
+    "reach": 194.0
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     56.5,
+     349.5
+    ],
+    "critical": [
+     100.2,
+     159.4
+    ],
+    "reach": 190.5
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     56.5,
+     349.5
+    ],
+    "critical": [
+     116.7,
+     147.2
+    ],
+    "reach": 251.8
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     56.5,
+     349.5
+    ],
+    "critical": [
+     124.7,
+     155.2
+    ],
+    "reach": 251.8
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.08.24.14.35.46_veh-45_00244_00418",
+   "token": "bb9c5a74445b5fc0",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     117.0,
+     424.0
+    ],
+    "critical": [
+     156.9,
+     267.1
+    ],
+    "reach": 325.0
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     117.0,
+     424.0
+    ],
+    "critical": [
+     153.4,
+     263.6
+    ],
+    "reach": 321.5
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     117.0,
+     424.0
+    ],
+    "critical": [
+     158.2,
+     203.4
+    ],
+    "reach": 390.6
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     117.0,
+     424.0
+    ],
+    "critical": [
+     170.1,
+     215.3
+    ],
+    "reach": 390.6
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.23.02.12.02_veh-53_00116_00495",
+   "token": "cbecd440ab4350cf",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     20.3,
+     465.3
+    ],
+    "critical": [
+     198.8,
+     264.8
+    ],
+    "reach": 299.5
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     20.3,
+     465.3
+    ],
+    "critical": [
+     195.3,
+     261.3
+    ],
+    "reach": 296.0
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     20.3,
+     465.3
+    ],
+    "critical": [
+     210.2,
+     242.6
+    ],
+    "reach": 358.3
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     20.3,
+     465.3
+    ],
+    "critical": [
+     218.7,
+     251.1
+    ],
+    "reach": 358.3
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 12.8,
+    "ahead_of_ego_start_m": 122.1
+   }
+  },
+  {
+   "log": "2021.06.08.13.23.30_veh-16_02347_02567",
+   "token": "cee31fda8249513e",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     581.0
+    ],
+    "critical": [
+     199.2,
+     332.7
+    ],
+    "reach": 402.8
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     581.0
+    ],
+    "critical": [
+     195.7,
+     329.2
+    ],
+    "reach": 399.3
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     581.0
+    ],
+    "critical": [
+     198.3,
+     250.3
+    ],
+    "reach": 472.0
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     581.0
+    ],
+    "critical": [
+     208.8,
+     260.8
+    ],
+    "reach": 472.0
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.14.16.46.51_veh-45_00149_00900",
+   "token": "b3da86be004c51e4",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     117.0,
+     424.0
+    ],
+    "critical": [
+     156.9,
+     265.6
+    ],
+    "reach": 322.6
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     117.0,
+     424.0
+    ],
+    "critical": [
+     153.4,
+     262.1
+    ],
+    "reach": 319.1
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     117.0,
+     424.0
+    ],
+    "critical": [
+     158.5,
+     203.3
+    ],
+    "reach": 388.0
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     117.0,
+     424.0
+    ],
+    "critical": [
+     170.3,
+     215.1
+    ],
+    "reach": 388.0
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.16.48.51_veh-17_04308_04567",
+   "token": "80642aa4435053e5",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     172.3,
+     264.8
+    ],
+    "reach": 313.3
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     168.8,
+     261.3
+    ],
+    "reach": 309.8
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     177.7,
+     217.8
+    ],
+    "reach": 376.2
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     188.2,
+     228.3
+    ],
+    "reach": 376.2
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.07.13.53.57_veh-35_01195_01572",
+   "token": "34e8d319d3f0507a",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     628.0
+    ],
+    "critical": [
+     244.4,
+     372.7
+    ],
+    "reach": 440.0
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     628.0
+    ],
+    "critical": [
+     240.9,
+     369.2
+    ],
+    "reach": 436.5
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     628.0
+    ],
+    "critical": [
+     242.7,
+     293.2
+    ],
+    "reach": 508.4
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     628.0
+    ],
+    "critical": [
+     254.8,
+     305.3
+    ],
+    "reach": 508.4
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.14.14.51_veh-35_05049_05320",
+   "token": "af9a0f7662c85d80",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     159.8,
+     244.2
+    ],
+    "reach": 288.6
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     156.3,
+     240.7
+    ],
+    "reach": 285.1
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     167.0,
+     204.8
+    ],
+    "reach": 350.3
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     176.9,
+     214.7
+    ],
+    "reach": 350.3
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.12.11.33_veh-16_00243_00774",
+   "token": "6e3762a4f2b25649",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     159.6,
+     246.4
+    ],
+    "reach": 291.9
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     156.1,
+     242.9
+    ],
+    "reach": 288.4
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     166.3,
+     204.7
+    ],
+    "reach": 353.9
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     176.4,
+     214.8
+    ],
+    "reach": 353.9
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 0.4,
+    "ahead_of_ego_start_m": 4.0
+   }
+  },
+  {
+   "log": "2021.07.24.00.36.59_veh-47_05600_06769",
+   "token": "7b6a824b30fb5fd6",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     186.9,
+     291.0
+    ],
+    "reach": 345.7
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     183.4,
+     287.5
+    ],
+    "reach": 342.2
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     189.6,
+     233.1
+    ],
+    "reach": 410.4
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     201.0,
+     244.5
+    ],
+    "reach": 410.4
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.22.58.17_veh-37_03094_05238",
+   "token": "e91e44ea194d5e0c",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     544.0
+    ],
+    "critical": [
+     171.8,
+     260.6
+    ],
+    "reach": 307.2
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     544.0
+    ],
+    "critical": [
+     168.3,
+     257.1
+    ],
+    "reach": 303.7
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     544.0
+    ],
+    "critical": [
+     178.0,
+     217.0
+    ],
+    "reach": 369.6
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     544.0
+    ],
+    "critical": [
+     188.3,
+     227.3
+    ],
+    "reach": 369.6
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.10.05.08.44.14_veh-53_00010_00964",
+   "token": "8caa974efaae54b3",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     11.0,
+     267.0
+    ],
+    "critical": [
+     66.2,
+     127.6
+    ],
+    "reach": 159.9
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     11.0,
+     267.0
+    ],
+    "critical": [
+     62.7,
+     124.1
+    ],
+    "reach": 156.4
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     11.0,
+     267.0
+    ],
+    "critical": [
+     78.7,
+     109.8
+    ],
+    "reach": 218.0
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     11.0,
+     267.0
+    ],
+    "critical": [
+     86.8,
+     117.9
+    ],
+    "reach": 218.0
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 16.3,
+    "ahead_of_ego_start_m": 125.6
+   }
+  },
+  {
+   "log": "2021.07.24.16.51.13_veh-26_01241_01864",
+   "token": "f93f1d38b54156c6",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     219.6,
+     352.6
+    ],
+    "reach": 422.4
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     216.1,
+     349.1
+    ],
+    "reach": 418.9
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     218.7,
+     270.5
+    ],
+    "reach": 491.5
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     229.3,
+     281.1
+    ],
+    "reach": 491.5
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 2.8,
+    "ahead_of_ego_start_m": 36.9
+   }
+  },
+  {
+   "log": "2021.09.23.08.31.59_veh-51_01224_01557",
+   "token": "33673107497754f4",
+   "side": "right",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     144.3,
+     249.3
+    ],
+    "critical": [
+     196.5,
+     255.6
+    ],
+    "reach": 286.6
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     144.3,
+     249.3
+    ],
+    "critical": [
+     193.0,
+     252.1
+    ],
+    "reach": 283.1
+   },
+   "S3L1": {
+    "class": "rerun",
+    "valid": [
+     144.3,
+     249.3
+    ],
+    "critical": [
+     209.5,
+     239.9
+    ],
+    "reach": 344.4
+   },
+   "S3L2": {
+    "class": "rerun",
+    "valid": [
+     144.3,
+     249.3
+    ],
+    "critical": [
+     217.5,
+     247.9
+    ],
+    "reach": 344.4
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 10.7,
+    "ahead_of_ego_start_m": 86.6
+   }
+  },
+  {
+   "log": "2021.09.23.03.33.49_veh-53_00010_00520",
+   "token": "b99f3a5d2e885597",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     90.0,
+     408.0
+    ],
+    "critical": [
+     212.5,
+     285.0
+    ],
+    "reach": 323.1
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     90.0,
+     408.0
+    ],
+    "critical": [
+     209.0,
+     281.5
+    ],
+    "reach": 319.6
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     90.0,
+     408.0
+    ],
+    "critical": [
+     222.4,
+     256.7
+    ],
+    "reach": 382.9
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     90.0,
+     408.0
+    ],
+    "critical": [
+     231.4,
+     265.7
+    ],
+    "reach": 382.9
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 8.8,
+    "ahead_of_ego_start_m": 78.4
+   }
+  },
+  {
+   "log": "2021.10.05.04.03.05_veh-50_01003_01426",
+   "token": "aef0cad242de5e9d",
+   "side": "left",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     20.0,
+     243.0
+    ],
+    "critical": [
+     159.4,
+     261.0
+    ],
+    "reach": 314.3
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     20.0,
+     243.0
+    ],
+    "critical": [
+     155.9,
+     257.5
+    ],
+    "reach": 310.8
+   },
+   "S3L1": {
+    "class": "rerun",
+    "valid": [
+     20.0,
+     243.0
+    ],
+    "critical": [
+     162.7,
+     205.4
+    ],
+    "reach": 378.6
+   },
+   "S3L2": {
+    "class": "rerun",
+    "valid": [
+     20.0,
+     243.0
+    ],
+    "critical": [
+     173.9,
+     216.7
+    ],
+    "reach": 378.6
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.23.04.02.57_veh-51_01434_01622",
+   "token": "492efabceb6f527e",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     4.3,
+     490.3
+    ],
+    "critical": [
+     237.4,
+     296.8
+    ],
+    "reach": 328.0
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     4.3,
+     490.3
+    ],
+    "critical": [
+     233.9,
+     293.3
+    ],
+    "reach": 324.5
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     4.3,
+     490.3
+    ],
+    "critical": [
+     250.3,
+     280.8
+    ],
+    "reach": 385.9
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     4.3,
+     490.3
+    ],
+    "critical": [
+     258.3,
+     288.8
+    ],
+    "reach": 385.9
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 5.6,
+    "ahead_of_ego_start_m": 32.2
+   }
+  },
+  {
+   "log": "2021.09.23.06.51.14_veh-51_00434_00663",
+   "token": "5c1babb93b2f5bdb",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     528.0
+    ],
+    "critical": [
+     164.8,
+     225.4
+    ],
+    "reach": 257.3
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     528.0
+    ],
+    "critical": [
+     161.3,
+     221.9
+    ],
+    "reach": 253.8
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     528.0
+    ],
+    "critical": [
+     177.4,
+     208.3
+    ],
+    "reach": 315.3
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     528.0
+    ],
+    "critical": [
+     185.6,
+     216.4
+    ],
+    "reach": 315.3
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 1.4,
+    "ahead_of_ego_start_m": 11.2
+   }
+  },
+  {
+   "log": "2021.08.24.15.09.18_veh-45_00216_00862",
+   "token": "24f0b361375b53c9",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     117.0,
+     424.0
+    ],
+    "critical": [
+     173.0,
+     278.5
+    ],
+    "reach": 333.9
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     117.0,
+     424.0
+    ],
+    "critical": [
+     169.5,
+     275.0
+    ],
+    "reach": 330.4
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     117.0,
+     424.0
+    ],
+    "critical": [
+     175.4,
+     219.2
+    ],
+    "reach": 398.8
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     117.0,
+     424.0
+    ],
+    "critical": [
+     186.9,
+     230.8
+    ],
+    "reach": 398.8
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.10.05.06.31.40_veh-52_01316_01565",
+   "token": "44ddf61571425c46",
+   "side": "right",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     101.0,
+     332.0
+    ],
+    "critical": [
+     181.1,
+     240.2
+    ],
+    "reach": 271.2
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     101.0,
+     332.0
+    ],
+    "critical": [
+     177.6,
+     236.7
+    ],
+    "reach": 267.7
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     101.0,
+     332.0
+    ],
+    "critical": [
+     194.1,
+     224.5
+    ],
+    "reach": 329.0
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     101.0,
+     332.0
+    ],
+    "critical": [
+     202.1,
+     232.5
+    ],
+    "reach": 329.0
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 11.0,
+    "ahead_of_ego_start_m": 91.8
+   }
+  },
+  {
+   "log": "2021.07.24.15.54.20_veh-47_01539_02066",
+   "token": "ef9c0d2bcf615658",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     168.8,
+     295.3
+    ],
+    "reach": 361.8
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     165.3,
+     291.8
+    ],
+    "reach": 358.3
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     166.9,
+     216.8
+    ],
+    "reach": 429.8
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     179.5,
+     229.5
+    ],
+    "reach": 429.8
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 1.3,
+    "ahead_of_ego_start_m": 16.6
+   }
+  },
+  {
+   "log": "2021.07.24.16.48.51_veh-17_00177_02552",
+   "token": "79be07a2b5d350b9",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     170.5,
+     241.6
+    ],
+    "reach": 279.0
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     167.0,
+     238.1
+    ],
+    "reach": 275.5
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     180.7,
+     214.6
+    ],
+    "reach": 338.7
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     189.6,
+     223.5
+    ],
+    "reach": 338.7
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 16.5,
+    "ahead_of_ego_start_m": 100.3
+   }
+  },
+  {
+   "log": "2021.07.24.22.53.21_veh-47_01429_03205",
+   "token": "6f2982818b3750a3",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     168.3,
+     288.1
+    ],
+    "reach": 351.1
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     164.8,
+     284.6
+    ],
+    "reach": 347.6
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     167.4,
+     215.4
+    ],
+    "reach": 418.1
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     180.1,
+     228.1
+    ],
+    "reach": 418.1
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.23.06.51.14_veh-51_01382_01988",
+   "token": "acc9760837275f71",
+   "side": "right",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     1.0,
+     169.0
+    ],
+    "critical": [
+     156.2,
+     225.9
+    ],
+    "reach": 262.5
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     1.0,
+     169.0
+    ],
+    "critical": [
+     152.7,
+     222.4
+    ],
+    "reach": 259.0
+   },
+   "S3L1": {
+    "class": "exclude",
+    "valid": [
+     1.0,
+     169.0
+    ],
+    "critical": [
+     166.8,
+     200.3
+    ],
+    "reach": 321.9
+   },
+   "S3L2": {
+    "class": "exclude",
+    "valid": [
+     1.0,
+     169.0
+    ],
+    "critical": [
+     175.6,
+     209.1
+    ],
+    "reach": 321.9
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.23.59.52_veh-12_07598_08663",
+   "token": "a47e2e2022955b98",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     170.4,
+     260.3
+    ],
+    "reach": 307.5
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     166.9,
+     256.8
+    ],
+    "reach": 304.0
+   },
+   "S3L1": {
+    "class": "rerun",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     176.3,
+     215.6
+    ],
+    "reach": 370.1
+   },
+   "S3L2": {
+    "class": "rerun",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     186.6,
+     226.0
+    ],
+    "reach": 370.1
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.00.12.51_veh-37_02616_03464",
+   "token": "47aae6bcd9a45d7c",
+   "side": "left",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     148.9,
+     248.9
+    ],
+    "critical": [
+     206.5,
+     265.6
+    ],
+    "reach": 296.6
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     148.9,
+     248.9
+    ],
+    "critical": [
+     203.0,
+     262.1
+    ],
+    "reach": 293.1
+   },
+   "S3L1": {
+    "class": "exclude",
+    "valid": [
+     148.9,
+     248.9
+    ],
+    "critical": [
+     219.5,
+     249.9
+    ],
+    "reach": 354.5
+   },
+   "S3L2": {
+    "class": "exclude",
+    "valid": [
+     148.9,
+     248.9
+    ],
+    "critical": [
+     227.5,
+     257.9
+    ],
+    "reach": 354.5
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.14.35.24_veh-26_00824_01072",
+   "token": "656b08c9eb7e5e4c",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     581.0
+    ],
+    "critical": [
+     198.7,
+     308.2
+    ],
+    "reach": 365.6
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     581.0
+    ],
+    "critical": [
+     195.2,
+     304.7
+    ],
+    "reach": 362.1
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     581.0
+    ],
+    "critical": [
+     200.2,
+     245.2
+    ],
+    "reach": 431.1
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     581.0
+    ],
+    "critical": [
+     212.0,
+     257.0
+    ],
+    "reach": 431.1
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.12.00.19_veh-35_02988_03160",
+   "token": "64027f1f791a50cb",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     179.9,
+     271.0
+    ],
+    "reach": 318.9
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     176.4,
+     267.5
+    ],
+    "reach": 315.4
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     185.5,
+     225.3
+    ],
+    "reach": 381.6
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     196.0,
+     235.7
+    ],
+    "reach": 381.6
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.12.00.19_veh-35_00965_01253",
+   "token": "465be2cccff653f7",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     641.0
+    ],
+    "critical": [
+     175.4,
+     251.1
+    ],
+    "reach": 290.8
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     641.0
+    ],
+    "critical": [
+     171.9,
+     247.6
+    ],
+    "reach": 287.3
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     641.0
+    ],
+    "critical": [
+     184.6,
+     219.8
+    ],
+    "reach": 351.1
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     641.0
+    ],
+    "critical": [
+     193.9,
+     229.1
+    ],
+    "reach": 351.1
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.13.14.42.29_veh-39_00658_00935",
+   "token": "bfab2cf4183d597e",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     56.5,
+     349.5
+    ],
+    "critical": [
+     104.8,
+     164.2
+    ],
+    "reach": 195.4
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     56.5,
+     349.5
+    ],
+    "critical": [
+     101.3,
+     160.7
+    ],
+    "reach": 191.9
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     56.5,
+     349.5
+    ],
+    "critical": [
+     117.7,
+     148.2
+    ],
+    "reach": 253.3
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     56.5,
+     349.5
+    ],
+    "critical": [
+     125.7,
+     156.2
+    ],
+    "reach": 253.3
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.13.23.30_veh-16_01286_01467",
+   "token": "3ac1676e7e0b5d54",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     628.0
+    ],
+    "critical": [
+     231.1,
+     370.8
+    ],
+    "reach": 444.2
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     628.0
+    ],
+    "critical": [
+     227.6,
+     367.3
+    ],
+    "reach": 440.7
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     628.0
+    ],
+    "critical": [
+     231.2,
+     285.0
+    ],
+    "reach": 514.3
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     628.0
+    ],
+    "critical": [
+     239.8,
+     293.5
+    ],
+    "reach": 514.3
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.09.23.01.59.54_veh-51_00940_01482",
+   "token": "ea3ec0c37f78522c",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     47.0,
+     472.0
+    ],
+    "critical": [
+     105.2,
+     164.6
+    ],
+    "reach": 195.8
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     47.0,
+     472.0
+    ],
+    "critical": [
+     101.7,
+     161.1
+    ],
+    "reach": 192.3
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     47.0,
+     472.0
+    ],
+    "critical": [
+     118.1,
+     148.6
+    ],
+    "reach": 253.6
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     47.0,
+     472.0
+    ],
+    "critical": [
+     126.1,
+     156.6
+    ],
+    "reach": 253.6
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 14.1,
+    "ahead_of_ego_start_m": 113.5
+   }
+  },
+  {
+   "log": "2021.07.24.22.58.17_veh-37_00207_03083",
+   "token": "5ba522894c1d5a8b",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     556.0
+    ],
+    "critical": [
+     186.6,
+     280.7
+    ],
+    "reach": 330.2
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     556.0
+    ],
+    "critical": [
+     183.1,
+     277.2
+    ],
+    "reach": 326.7
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     556.0
+    ],
+    "critical": [
+     191.5,
+     232.1
+    ],
+    "reach": 393.4
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     556.0
+    ],
+    "critical": [
+     202.2,
+     242.8
+    ],
+    "reach": 393.4
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.08.24.13.20.17_veh-08_00016_00738",
+   "token": "d3169d790b8a5594",
+   "side": "right",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     780.0,
+     875.0
+    ],
+    "critical": [
+     819.1,
+     904.1
+    ],
+    "reach": 948.7
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     780.0,
+     875.0
+    ],
+    "critical": [
+     815.6,
+     900.6
+    ],
+    "reach": 945.2
+   },
+   "S3L1": {
+    "class": "rerun",
+    "valid": [
+     780.0,
+     875.0
+    ],
+    "critical": [
+     826.1,
+     864.1
+    ],
+    "reach": 1010.5
+   },
+   "S3L2": {
+    "class": "rerun",
+    "valid": [
+     780.0,
+     875.0
+    ],
+    "critical": [
+     836.1,
+     874.0
+    ],
+    "reach": 1010.5
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.00.12.51_veh-37_03485_04947",
+   "token": "8d667a468b5555db",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     210.7,
+     319.4
+    ],
+    "reach": 376.5
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     207.2,
+     315.9
+    ],
+    "reach": 373.0
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     212.3,
+     257.1
+    ],
+    "reach": 441.8
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     224.1,
+     268.9
+    ],
+    "reach": 441.8
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.14.14.51_veh-35_04291_04586",
+   "token": "f295d8d0bb0359cf",
+   "side": "left",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     148.9,
+     248.9
+    ],
+    "critical": [
+     204.2,
+     266.6
+    ],
+    "reach": 299.3
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     148.9,
+     248.9
+    ],
+    "critical": [
+     200.7,
+     263.1
+    ],
+    "reach": 295.8
+   },
+   "S3L1": {
+    "class": "rerun",
+    "valid": [
+     148.9,
+     248.9
+    ],
+    "critical": [
+     216.5,
+     247.8
+    ],
+    "reach": 357.6
+   },
+   "S3L2": {
+    "class": "exclude",
+    "valid": [
+     148.9,
+     248.9
+    ],
+    "critical": [
+     224.7,
+     256.1
+    ],
+    "reach": 357.6
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.07.12.42.11_veh-38_02445_02843",
+   "token": "5a9a417cfac0599d",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     168.4,
+     287.8
+    ],
+    "reach": 350.6
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     164.9,
+     284.3
+    ],
+    "reach": 347.1
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     167.6,
+     215.5
+    ],
+    "reach": 417.6
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     560.0
+    ],
+    "critical": [
+     180.2,
+     228.1
+    ],
+    "reach": 417.6
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.22.53.21_veh-47_00045_00901",
+   "token": "1d29cb5846fa54a3",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     563.0
+    ],
+    "critical": [
+     162.2,
+     262.0
+    ],
+    "reach": 314.3
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     563.0
+    ],
+    "critical": [
+     158.7,
+     258.5
+    ],
+    "reach": 310.8
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     563.0
+    ],
+    "critical": [
+     165.9,
+     208.1
+    ],
+    "reach": 378.3
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     563.0
+    ],
+    "critical": [
+     177.0,
+     219.2
+    ],
+    "reach": 378.3
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.07.17.48.02_veh-38_02350_02698",
+   "token": "26f8a624f9b05a01",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     180.3,
+     287.2
+    ],
+    "reach": 343.3
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     176.8,
+     283.7
+    ],
+    "reach": 339.8
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     182.4,
+     226.6
+    ],
+    "reach": 408.4
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     194.0,
+     238.3
+    ],
+    "reach": 408.4
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 1.8,
+    "ahead_of_ego_start_m": 20.4
+   }
+  },
+  {
+   "log": "2021.06.08.17.25.03_veh-35_00905_01326",
+   "token": "11648eea508158ed",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     211.2,
+     307.9
+    ],
+    "reach": 358.7
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     207.7,
+     304.4
+    ],
+    "reach": 355.2
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     215.6,
+     256.9
+    ],
+    "reach": 422.2
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     226.5,
+     267.8
+    ],
+    "reach": 422.2
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.08.12.54.54_veh-26_04829_05317",
+   "token": "cfc70aeb3b5757d2",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     581.0
+    ],
+    "critical": [
+     198.8,
+     282.8
+    ],
+    "reach": 327.0
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     581.0
+    ],
+    "critical": [
+     195.3,
+     279.3
+    ],
+    "reach": 323.5
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     581.0
+    ],
+    "critical": [
+     206.0,
+     243.7
+    ],
+    "reach": 388.6
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     581.0
+    ],
+    "critical": [
+     215.9,
+     253.6
+    ],
+    "reach": 388.6
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.00.12.51_veh-37_00501_01420",
+   "token": "d109d3af7c855b55",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     170.6,
+     233.3
+    ],
+    "reach": 266.2
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     167.1,
+     229.8
+    ],
+    "reach": 262.7
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     182.7,
+     214.2
+    ],
+    "reach": 324.5
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     41.9,
+     356.9
+    ],
+    "critical": [
+     191.0,
+     222.5
+    ],
+    "reach": 324.5
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.16.48.51_veh-17_02573_03272",
+   "token": "6aec2015b8c15455",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     180.2,
+     283.5
+    ],
+    "reach": 337.7
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     176.7,
+     280.0
+    ],
+    "reach": 334.2
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     183.1,
+     226.3
+    ],
+    "reach": 402.3
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     597.0
+    ],
+    "critical": [
+     194.5,
+     237.7
+    ],
+    "reach": 402.3
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.16.41.10_veh-12_00231_01246",
+   "token": "e0e2149d36f75396",
+   "side": "left",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     115.0,
+     167.0
+    ],
+    "critical": [
+     175.6,
+     240.2
+    ],
+    "reach": 274.2
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     115.0,
+     167.0
+    ],
+    "critical": [
+     172.1,
+     236.7
+    ],
+    "reach": 270.7
+   },
+   "S3L1": {
+    "class": "exclude",
+    "valid": [
+     115.0,
+     167.0
+    ],
+    "critical": [
+     187.3,
+     219.3
+    ],
+    "reach": 332.8
+   },
+   "S3L2": {
+    "class": "exclude",
+    "valid": [
+     115.0,
+     167.0
+    ],
+    "critical": [
+     195.7,
+     227.8
+    ],
+    "reach": 332.8
+   },
+   "report_expert_leaves_lane_path": {
+    "t_s": 6.9,
+    "ahead_of_ego_start_m": 39.7
+   }
+  },
+  {
+   "log": "2021.08.24.19.26.32_veh-08_01958_02519",
+   "token": "bed1f26826dd51dc",
+   "side": "right",
+   "S2L1": {
+    "class": "exclude",
+    "valid": [
+     154.7,
+     255.7
+    ],
+    "critical": [
+     258.3,
+     321.5
+    ],
+    "reach": 354.7
+   },
+   "S2L2": {
+    "class": "exclude",
+    "valid": [
+     154.7,
+     255.7
+    ],
+    "critical": [
+     254.8,
+     318.0
+    ],
+    "reach": 351.2
+   },
+   "S3L1": {
+    "class": "exclude",
+    "valid": [
+     154.7,
+     255.7
+    ],
+    "critical": [
+     270.4,
+     302.0
+    ],
+    "reach": 413.1
+   },
+   "S3L2": {
+    "class": "exclude",
+    "valid": [
+     154.7,
+     255.7
+    ],
+    "critical": [
+     278.7,
+     310.3
+    ],
+    "reach": 413.1
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.23.50.16_veh-17_03681_04569",
+   "token": "f393a8fb00fa54fc",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     210.1,
+     304.3
+    ],
+    "reach": 353.7
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     206.6,
+     300.8
+    ],
+    "reach": 350.2
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     215.1,
+     255.7
+    ],
+    "reach": 416.8
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     590.0
+    ],
+    "critical": [
+     225.8,
+     266.3
+    ],
+    "reach": 416.8
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.06.07.13.53.57_veh-35_03332_03909",
+   "token": "fec417e868a858f0",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     108.4,
+     553.4
+    ],
+    "critical": [
+     190.7,
+     281.9
+    ],
+    "reach": 329.8
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     108.4,
+     553.4
+    ],
+    "critical": [
+     187.2,
+     278.4
+    ],
+    "reach": 326.3
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     108.4,
+     553.4
+    ],
+    "critical": [
+     196.4,
+     236.1
+    ],
+    "reach": 392.5
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     108.4,
+     553.4
+    ],
+    "critical": [
+     206.8,
+     246.6
+    ],
+    "reach": 392.5
+   },
+   "report_expert_leaves_lane_path": null
+  },
+  {
+   "log": "2021.07.24.19.10.14_veh-37_01119_02358",
+   "token": "b9d38a2f6c1b5fc7",
+   "side": "left",
+   "S2L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     159.5,
+     239.1
+    ],
+    "reach": 280.8
+   },
+   "S2L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     156.0,
+     235.6
+    ],
+    "reach": 277.3
+   },
+   "S3L1": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     167.8,
+     204.1
+    ],
+    "reach": 341.8
+   },
+   "S3L2": {
+    "class": "unchanged",
+    "valid": [
+     0.0,
+     538.0
+    ],
+    "critical": [
+     177.4,
+     213.7
+    ],
+    "reach": 341.8
+   },
+   "report_expert_leaves_lane_path": null
+  }
+ ]
+}

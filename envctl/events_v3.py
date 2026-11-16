@@ -19,6 +19,16 @@ Events (parameters per severity level come from the registration; nothing here i
   S4 slow_vehicle    vehicle in the ego lane at gap0, constant speed max(v_ego0 - rel_v, v_min)
   S5 blocked_lane    stopped vehicle in the ego lane at distance dist
 Pass target for the S3-S5 outcome (collision / stuck / complete): B, the slow vehicle, the stopped vehicle.
+
+Adjacent-lane geometry (adj_policy, v3.0.1). d_adj(s) is the projection of the adjacent lane's centre line onto the ego
+lane centre line. Where the adjacent lane branches away (or past the end of its polyline) the projection jumps to
+tens or hundreds of metres, and a vehicle that follows d_adj(s) jumps with it (found in the v3 vuln_search, see
+out/formal_v3/INCIDENT_v3_event_geometry.md).
+  "v3"    (frozen v3 behaviour) d_adj(s) as projected, everywhere.
+  "v301"  d_adj(s) is used only inside the adjacent-lane valid interval: the contiguous part of the profile around the
+          ego front position at t = 0 where the offset is on the event side and side*d in ADJ_BAND_M. Outside it the
+          vehicle keeps the boundary offset (drives parallel to the ego lane). Inside it the value is bit-identical to
+          "v3", so a run whose vehicles never leave the interval is unchanged. First use outside is recorded.
 """
 from __future__ import annotations
 
@@ -44,6 +54,28 @@ from envctl.events import LanePath, _quintic
 
 G = 9.81
 LEN, WID = 4.8, 2.0
+ADJ_BAND_M = (2.0, 5.5)     # side*d_adj accepted as "the adjacent lane is still next to the ego lane" (v3.0.1)
+ADJ_POLICIES = ("v3", "v301")
+
+
+def adjacent_valid_interval(s_grid, d_grid, s_ref: float, band=ADJ_BAND_M) -> Optional[Tuple[float, float]]:
+    """[s_lo, s_hi] of the contiguous grid run around s_ref with side*d in band (side = sign of d at s_ref).
+    None if s_ref itself is not valid or outside the grid."""
+    sg, dg = np.asarray(s_grid, float), np.asarray(d_grid, float)
+    if len(sg) == 0 or not (sg[0] <= s_ref <= sg[-1]):
+        return None
+    i = int(np.argmin(np.abs(sg - s_ref)))
+    side = 1.0 if dg[i] > 0 else -1.0
+    ok = (side * dg >= band[0]) & (side * dg <= band[1])
+    if not ok[i]:
+        return None
+    lo = i
+    while lo > 0 and ok[lo - 1]:
+        lo -= 1
+    hi = i
+    while hi < len(sg) - 1 and ok[hi + 1]:
+        hi += 1
+    return float(sg[lo]), float(sg[hi])
 
 
 @dataclass
@@ -80,20 +112,43 @@ class ScriptedEvent:
     kind = "base"
 
     def __init__(self, params: Dict[str, Any], lane: LanePath, s_grid, d_adj, ego_front_m: float,
-                 ego_rear_m: float, mu: Optional[float] = None):
+                 ego_rear_m: float, mu: Optional[float] = None, adj_policy: str = "v3"):
+        if adj_policy not in ADJ_POLICIES:
+            raise ValueError(f"adj_policy must be one of {ADJ_POLICIES}")
         self.p = dict(params)
         self.lane = lane
         self._sg, self._dg = np.asarray(s_grid), np.asarray(d_adj)
         self.front, self.rear = ego_front_m, ego_rear_m
         self.mu = mu
+        self.adj_policy = adj_policy
+        self._adj_iv: Optional[Tuple[float, float]] = None
         self.t = 0.0
         self.vehs: List[Veh] = []
         self.target: Optional[str] = None
         self.rec: Dict[str, Any] = {"kind": self.kind, "params": dict(params), "mu_cap": mu}
+        if adj_policy != "v3":
+            self.rec["adj_policy"] = adj_policy
         self.trace: List[Dict[str, Any]] = []
 
     # geometry helpers
+    def _init_adj(self, ego0: EgoState) -> None:
+        """v301: fix the adjacent-lane valid interval around the ego front position at t = 0 (events that use d_adj)."""
+        if self.adj_policy == "v3":
+            return
+        s_ref = self.ego_front_s(ego0)
+        self._adj_iv = adjacent_valid_interval(self._sg, self._dg, s_ref)
+        if self._adj_iv is None:
+            raise ValueError(f"adjacent lane not valid at the ego front position s = {s_ref:.1f}")
+        self.rec.update(adj_valid_interval=list(self._adj_iv), adj_band_m=list(ADJ_BAND_M), adj_clamp_first_t=None)
+
     def d_adj(self, s: float) -> float:
+        if self._adj_iv is not None:
+            lo, hi = self._adj_iv
+            if s < lo or s > hi:
+                if self.rec.get("adj_clamp_first_t") is None:
+                    self.rec.update(adj_clamp_first_t=round(self.t, 2), adj_clamp_first_s=float(s),
+                                    adj_clamp_phase=getattr(self, "phase", None))
+                s = min(max(s, lo), hi)
         return float(np.interp(s, self._sg, self._dg))
 
     def ego_s(self, ego: EgoState) -> Tuple[float, float]:
@@ -192,6 +247,7 @@ class CutIn(ScriptedEvent):
     kind = "S2"
 
     def place(self, ego0):
+        self._init_adj(ego0)
         v_e = float(ego0.dynamic_car_state.speed)
         # nominal trigger gap: with constant speeds the gap at the end of the lane change gives TTC = ttc_end_s
         self.trigger_gap = self.p["rel_v_mps"] * (self.p["t_lc_s"] + self.p["ttc_end_s"])
@@ -236,6 +292,7 @@ class RevealedStop(ScriptedEvent):
     kind = "S3"
 
     def place(self, ego0):
+        self._init_adj(ego0)
         v0 = float(ego0.dynamic_car_state.speed)
         fs = self.ego_front_s(ego0)
         a = Veh("event_s3_lead", fs + self.p["thw_s"] * v0 + LEN / 2, 0.0, v0)

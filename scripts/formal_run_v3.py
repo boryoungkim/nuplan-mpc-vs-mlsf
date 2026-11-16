@@ -72,14 +72,15 @@ EVENT_LEVELS = {
 }
 
 
-def build_event_v3(sc, event, level, side, mu=None, levels=EVENT_LEVELS):
+def build_event_v3(sc, event, level, side, mu=None, levels=EVENT_LEVELS, adj_policy="v3"):
     """Planner-free; also used by the v3 manifest builder for the placement check.
-    mu caps the scripted vehicles' accelerations; the formal runs pass None (friction applies to the ego only, D5)."""
+    mu caps the scripted vehicles' accelerations; the formal runs pass None (friction applies to the ego only, D5).
+    adj_policy: adjacent-lane geometry (envctl/events_v3.py; "v3" frozen v3 behaviour, "v301" valid-interval clamp)."""
     ego0 = sc.initial_ego_state
     ego_xy, adj_xy, lane_id, adj_id = lanes_from_nuplan_map(sc.map_api, ego0, side)
     lane = LanePath(ego_xy)
     sg, dg = lateral_offset_profile(lane, adj_xy)
-    ev = EVENTS[event](levels[event][level], lane, sg, dg, EGO_FRONT_M, EGO_REAR_M, mu=mu)
+    ev = EVENTS[event](levels[event][level], lane, sg, dg, EGO_FRONT_M, EGO_REAR_M, mu=mu, adj_policy=adj_policy)
     ev.place(ego0)
     conflicts = ev.place_check(sc.get_tracked_objects_at_iteration(0).tracked_objects.tracked_objects)
     ev.rec["conflict_at_t0"] = conflicts
@@ -100,6 +101,8 @@ def main():
     ap.add_argument("--steps", type=int, default=None)
     ap.add_argument("--levels-json", default=None, help="dev only: event level values")
     ap.add_argument("--no-logview", action="store_true", help="dev only: regression check without envctl/log_view.py")
+    ap.add_argument("--event-geometry", choices=["v3", "v301"], default=None,
+                    help="dev only: adjacent-lane geometry (default v301); formal runs take it from the registration")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     cond = json.loads(a.condition)
@@ -115,8 +118,8 @@ def main():
     levels = EVENT_LEVELS
     pre = entry = None
     if a.protocol_stage:
-        if a.steps is not None or a.levels_json or a.no_logview:
-            raise SystemExit("--steps / --levels-json / --no-logview are for development runs only")
+        if a.steps is not None or a.levels_json or a.no_logview or a.event_geometry:
+            raise SystemExit("--steps / --levels-json / --no-logview / --event-geometry are for development runs only")
         from protocol.check import ProtocolError, preflight
         try:
             pre = preflight(ROOT, Path(a.registration), a.protocol_stage,
@@ -128,6 +131,7 @@ def main():
         if reg["conditions"]["events_v3"] != EVENT_LEVELS:
             raise SystemExit("registered event levels differ from the runner's EVENT_LEVELS")
         entry = manifest_entry(ROOT / reg["datasets"][pre["dataset"]]["manifest"], a.token)
+        geometry = reg["conditions"].get("event_geometry", "v3")      # v3 registrations predate the field
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(str(a.out) + ".pre.json").write_text(json.dumps(pre))
     else:
@@ -135,6 +139,7 @@ def main():
             entry = manifest_entry(a.manifest, a.token)
         if a.levels_json:
             levels = json.loads(Path(a.levels_json).read_text())
+        geometry = a.event_geometry or "v301"
     side = entry["side"] if entry else a.side
 
     torch.manual_seed(a.seed)
@@ -142,7 +147,8 @@ def main():
     sc = load_scenario(a.token)
     ev, lanes = None, {}
     if cond["event"] != "none":
-        ev, lanes = build_event_v3(sc, cond["event"], cond["level"], side, None, levels)   # ego-only friction (D5)
+        ev, lanes = build_event_v3(sc, cond["event"], cond["level"], side, None, levels,
+                                   adj_policy=geometry)   # ego-only friction (D5)
         world_sc = MultiEventScenario(sc, ev)
     else:
         world_sc = sc
@@ -158,7 +164,7 @@ def main():
     solver_policy = "official" if cond["controller"] == "native" else "iter_only"
     tag = (f"v3_{a.protocol_stage or 'dev'}_{a.token.split(':')[1]}_{cond['event']}_{cond['level']}_{cond['mu']}_"
            f"{cond['obs_delay_steps']}_{cond['actuation']}_{cond['traffic']}_{cond['controller']}_s{a.seed}_r{a.rep}"
-           f"{'_nolv' if a.no_logview else ''}")    # the converted log view differs with / without envctl/log_view.py
+           f"{'_nolv' if a.no_logview else ''}{'_g301' if geometry == 'v301' else ''}")    # the converted log view differs with / without envctl/log_view.py; separate cache per geometry
     planner_sc, logview = world_sc, None
     if a.planner == "p2p_mpcc" and not a.no_logview:
         # pred2plan track table also lists tracks seen only before t = 0 (observation-delay crash fix, envctl/log_view.py)
