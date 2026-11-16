@@ -221,3 +221,57 @@ def test_bundle_a_stuck_with_40_pairs_is_inconclusive_by_design():
             eps += [ep(f"L{i}", c, "mpc", bundle="A", passed="complete"), ep(f"L{i}", c, "mpc_plus", bundle="A", passed="complete")]
     r = fv.nonworsening(fv._index(eps), [f"L{i}" for i in range(20)], [2, 3], "stuck", b=2000)
     assert r["tango_upper"] == pytest.approx(Z * Z / (40 + Z * Z)) and r["result"] == "inconclusive"
+
+
+# --------------------------------------------------------------------- v3.0.2: bundle-A stuck pairs
+def _stuck_eps(pairs_per_log):
+    """pairs_per_log: list over cells of (mpc class, mpc_plus class), the same for 20 logs."""
+    eps = []
+    for i in range(20):
+        for c, (om, op) in enumerate(pairs_per_log):
+            eps += [ep(f"L{i}", c, "mpc", bundle="A", passed=om, fail=om == "collision"),
+                    ep(f"L{i}", c, "mpc_plus", bundle="A", passed=op, fail=op == "collision")]
+    return fv._index(eps), [f"L{i}" for i in range(20)], list(range(len(pairs_per_log)))
+
+
+def test_stuck_v302_mpc_collision_turned_into_stop_is_not_a_worsening():
+    # 8 cells: in 3 the original MPC collides and MPC+ stops behind the obstacle; in 5 both complete.
+    # v3/v3.0.1 ("all"): stuck rises by 3/8 = 0.375 > 0.05 -> fail, although MPC+ only replaced collisions by stops.
+    # v3.0.2: the 60 collision pairs are left to the collision criteria; 100 complete pairs, no change -> pass
+    # (Tango z^2/(100+z^2) = 0.026, bootstrap 0).
+    idx, logs, cells = _stuck_eps([("collision", "stuck")] * 3 + [("complete", "complete")] * 5)
+    old = fv.nonworsening(idx, logs, cells, "stuck", b=2000, stuck_pairs="all")
+    new = fv.nonworsening(idx, logs, cells, "stuck", b=2000)
+    assert old["result"] == "fail" and old["delta_hat"] == pytest.approx(3 / 8)
+    assert new["result"] == "pass" and new["n_pairs"] == 100 and new["b"] == 0 and new["c"] == 0
+
+
+def test_stuck_v302_mpcplus_collision_is_not_a_stuck_reduction():
+    # 8 cells: in 1 the original MPC is stuck and MPC+ collides; in 1 MPC completes and MPC+ gets stuck; 6 both complete.
+    # "all": the collision hides the new stuck case (b = c = 20, delta 0) -> not a fail.
+    # v3.0.2: 140 non-collision pairs, MPC+ stuck where MPC completed in 20 -> delta 0.14 -> fail.
+    idx, logs, cells = _stuck_eps([("stuck", "collision"), ("complete", "stuck")] + [("complete", "complete")] * 6)
+    old = fv.nonworsening(idx, logs, cells, "stuck", b=2000, stuck_pairs="all")
+    new = fv.nonworsening(idx, logs, cells, "stuck", b=2000)
+    assert old["delta_hat"] == 0 and old["result"] != "fail"
+    assert new["result"] == "fail" and new["n_pairs"] == 140 and new["b"] == 20 and new["c"] == 0
+
+
+def test_stuck_v302_worst_case_imputation_is_stuck_for_mpc_plus():
+    # 2 missing MPC+ episodes among 160 pairs (1.25 % <= 5 %): complete pairs pass; imputing them as MPC+ stuck
+    # (worst case for this metric) must still be evaluated, not dropped as a "collision".
+    idx_eps = []
+    for i in range(20):
+        for c in range(8):
+            miss = (i < 2 and c == 0)
+            idx_eps += [ep(f"L{i}", c, "mpc", bundle="A", passed="complete"),
+                        ep(f"L{i}", c, "mpc_plus", bundle="A", passed=None if miss else "complete", missing=miss)]
+    r = fv.nonworsening(fv._index(idx_eps), [f"L{i}" for i in range(20)], list(range(8)), "stuck", b=2000)
+    assert r["missing_share"] == pytest.approx(2 / 320)
+    assert r["n_pairs"] == 158 and r["result"] == "pass"
+
+
+def test_stuck_pairs_argument_checked():
+    idx, logs, cells = _stuck_eps([("complete", "complete")])
+    with pytest.raises(ValueError):
+        fv.nonworsening(idx, logs, cells, "stuck", stuck_pairs="some")

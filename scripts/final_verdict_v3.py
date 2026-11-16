@@ -253,8 +253,18 @@ def noninferiority_vs_mlsf(idx, logs, cells, bundle="B", b=BOOT_B):
                                                    DELTA_S, b), idx, keys)
 
 
-def nonworsening(idx, logs, cells, metric, bundle="A", b=BOOT_B):
-    """G7 on bundle A, pooled over `cells` with equal weight per cell inside each log, vs original MPC."""
+STUCK_PAIRS = ("no_collision", "all")
+
+
+def nonworsening(idx, logs, cells, metric, bundle="A", b=BOOT_B, stuck_pairs="no_collision"):
+    """G7 on bundle A, pooled over `cells` with equal weight per cell inside each log, vs original MPC.
+
+    stuck (v3.0.2, stuck_pairs="no_collision"): only pairs where BOTH the original MPC and MPC+ ended without a collision
+    or planner failure (class complete or stuck) are compared; a collision or failure on either side is judged by the
+    collision criteria (A no-harm per cell, B superiority / G6.2). So "original MPC collided -> MPC+ stopped" is not a
+    stuck increase, and "original MPC stuck -> MPC+ collided" is not a stuck reduction (as in the progress track).
+    Worst-case imputation for this metric: MPC+ missing = stuck, comparator missing = complete.
+    stuck_pairs="all" is the v3 / v3.0.1 rule (every pair; collision counted as "not stuck"), kept for comparison."""
     keys = [(bundle, l, c, p) for l in logs for c in cells for p in ("mpc_plus", "mpc")]
     if metric == "progress":
         def fn(worst):
@@ -269,9 +279,24 @@ def nonworsening(idx, logs, cells, metric, bundle="A", b=BOOT_B):
                     "mean": sum(d) / len(d), "n_logs": len(d), "limit": TOL["progress"]}
         return _with_missing_rule(fn, idx, keys)
     if metric == "stuck":
+        if stuck_pairs not in STUCK_PAIRS:
+            raise ValueError(f"stuck_pairs must be one of {STUCK_PAIRS}")
+        if stuck_pairs == "all":
+            def fn(worst):
+                pr = [(l, vp == "stuck", vm == "stuck")
+                      for l, vp, vm in _pairs(idx, bundle, logs, cells, "mpc_plus", "mpc", "pass", worst)]
+                return dual_upper(pr, TOL["stuck"], b)
+            return _with_missing_rule(fn, idx, keys)
+
         def fn(worst):
-            pr = [(l, vp == "stuck", vm == "stuck")
-                  for l, vp, vm in _pairs(idx, bundle, logs, cells, "mpc_plus", "mpc", "pass", worst)]
+            pr = []
+            for log in logs:
+                for c in cells:
+                    ex, ey = idx.get((bundle, log, c, "mpc_plus")), idx.get((bundle, log, c, "mpc"))
+                    vp = ex["pass"] if ex is not None and not ex["missing"] else ("stuck" if worst else None)
+                    vm = ey["pass"] if ey is not None and not ey["missing"] else ("complete" if worst else None)
+                    if vp in ("complete", "stuck") and vm in ("complete", "stuck"):
+                        pr.append((log, vp == "stuck", vm == "stuck"))
             return dual_upper(pr, TOL["stuck"], b)
         return _with_missing_rule(fn, idx, keys)
     return _with_missing_rule(lambda w: dual_upper(_pairs(idx, bundle, logs, cells, "mpc_plus", "mpc", metric, w),
@@ -299,7 +324,8 @@ def no_harm(idx, logs, cell, bundle="A", stuck=False) -> Dict:
 # ----------------------------------------------------------------------------------------------- overall verdict
 def final_verdict(episodes: List[Dict], plan: Dict, b: int = BOOT_B) -> Dict:
     """plan = {"selected": [{"cell": int, "track": "collision"|"progress"}], "logs_A": [...], "logs_B": [...],
-               "cells_A": [...], "cells_S3S5_A": [...], "baselines_qualified": bool}
+               "cells_A": [...], "cells_S3S5_A": [...], "baselines_qualified": bool,
+               "stuck_pairs": "no_collision" (v3.0.2 default) | "all" (v3 / v3.0.1)}
     Success requires every component to pass (intersection-union: each test at alpha, no multiplicity inflation):
       every track present among the selected items: superiority (collision: G6.1; progress: stuck reduction) and
       non-inferiority vs ML+SF on the failure rate (G6.2) on bundle B;
@@ -322,7 +348,8 @@ def final_verdict(episodes: List[Dict], plan: Dict, b: int = BOOT_B) -> Dict:
     for m in ("progress", "comfort_viol", "drivable_viol", "abnormal_stop"):
         comp[f"A:nonworsening:{m}"] = nonworsening(idx, plan["logs_A"], plan["cells_A"], m, b=b)
     if plan.get("cells_S3S5_A"):
-        comp["A:nonworsening:stuck"] = nonworsening(idx, plan["logs_A"], plan["cells_S3S5_A"], "stuck", b=b)
+        comp["A:nonworsening:stuck"] = nonworsening(idx, plan["logs_A"], plan["cells_S3S5_A"], "stuck", b=b,
+                                                    stuck_pairs=plan.get("stuck_pairs", "no_collision"))
     s3s5 = set(plan.get("cells_S3S5_A") or [])
     for c in plan["cells_A"]:
         comp[f"A:no_harm:{c}"] = no_harm(idx, plan["logs_A"], c, stuck=c in s3s5)

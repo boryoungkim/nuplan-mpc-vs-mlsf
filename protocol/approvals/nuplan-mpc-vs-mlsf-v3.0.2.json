@@ -1,0 +1,9 @@
+{
+ "registration": "protocol/prereg_v3.0.2.json",
+ "registration_sha256": "87018b11bdf5dd75e3ec1085e5fcde7e293859902c6a198a805da2435c15511f",
+ "approved_by": "user (chat, 2026-11-17)",
+ "date": "2026-11-17",
+ "basis": "1. 기준 넘는 사건 전부 2. 멈춤 기준 수정하고, 수정한 이유를 상세히 기록해놓고 수정한 내용을 커밋",
+ "scope": "v3.0.2 as described in protocol/v302/CHANGE_v3.0.2.md: (1) selection rule = the best candidate of every event that has one (option C), (2) bundle-A stuck non-worsening on pairs where neither the original MPC nor MPC+ collided or failed (stuck_pairs='no_collision'). No new runs. Both decided after the discovery results were seen; FINAL logs untouched.",
+ "notes": "protocol/v302/CHANGE_v3.0.2.md; out/formal_v3/analysis_v302.json (selection: cells 0, 28, 8, 39, 18)"
+}
