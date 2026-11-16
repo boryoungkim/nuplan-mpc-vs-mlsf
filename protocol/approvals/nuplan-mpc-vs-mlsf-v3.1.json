@@ -1,0 +1,9 @@
+{
+ "registration": "protocol/prereg_v3.1.json",
+ "registration_sha256": "eca58547906d117bfc39772476a9e045d60682f2acbb91484986c360367bd83d",
+ "approved_by": "user (chat, 2026-11-17)",
+ "date": "2026-11-17",
+ "basis": "승인",
+ "scope": "v3.1 as described in protocol/v31/CHANGE_v3.1.md: selected cells 0, 28, 8, 39, 18 (v3.0.2 rule); n_sel = 100 (user choice 2026-11-17 over the rule's 20, before any MPC+ result); FINAL manifests final_A_v31 (ranks 1-20) and final_B_v31 (ranks 21-100) with planner-free S2/S3 exclusions; MPC+ carries no safety filter (kept). No runs. candidate_select / final stage definitions and runner code follow in v3.2.",
+ "notes": "protocol/v31/CHANGE_v3.1.md, protocol/v31/nsel_v31.json"
+}
