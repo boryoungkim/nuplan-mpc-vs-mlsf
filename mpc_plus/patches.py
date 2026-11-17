@@ -24,9 +24,13 @@ How pred2plan predicts obstacles (needed to read the prediction changes):
                the observed speeds of the last 0.5 s, used while it is below -0.3 m/s^2, speed floored at 0, along the
                current heading; marked pred_available so step 3 keeps it.
                Round 1 had an earlier pred_ca that step 3 overwrote: it changed nothing (out/dev_improve/screen/NOTE_r1.md)
+  pred_ca_keep (round 4) the pred_ca rule applied after the original ConstVel refinement, so the original
+               predictor stays for every other obstacle (W2 only; W1 offset untouched, WEAKNESS_CLASSES.md)
   gap_lead     the in-lane leader's box is lengthened so the MPC keeps about T_GAP s of headway
   gap_lead_mv  gap_lead only while the leader moves (observed speed >= V_LEAD_MIN); a stopped obstacle keeps its own box
                (round 3: gap_lead on stopped vehicles came with lost passes in S3/S5, out/dev_improve/screen/NOTE_r2.md)
+  brake_auth   (round 5 candidate) planning braking bound widened from -4.05 to A_EMERG = -6.0 m/s^2 (W4)
+  fail_stop    (attribution only, pred2plan-specific W12) pred2plan's emergency stop after >3 failed solves at any speed
   no_reverse   standstill hold: no backward rolling and no strong braking command at standstill (see the function)
   lane_keep    lateral corridor bounds capped at LANE_KEEP_M from the reference line (no swerving into other lanes)
 
@@ -49,10 +53,13 @@ HOLD_DISP_M = 0.5    # m, no_reverse: a plan moving less than this over its hori
 K_STOP = 1.0         # 1/s, no_reverse: a = -K_STOP * v
 A_HOLD_MAX = 2.0     # m/s^2, no_reverse: cap of the hold command
 V_LEAD_MIN = 1.0     # m/s, gap_lead_mv: leader speed below which the box is not lengthened
+A_EMERG = -6.0       # m/s^2, brake_auth: planning braking bound (Apollo planning default; pred2plan config comment "#-6.0")
 
-NAMES = ("pred_nobias", "pred_raw", "pred_cv", "pred_ca", "gap_lead", "gap_lead_mv", "no_reverse", "lane_keep")
+NAMES = ("pred_nobias", "pred_raw", "pred_cv", "pred_ca", "pred_ca_keep", "gap_lead", "gap_lead_mv", "no_reverse", "lane_keep",
+         "brake_auth", "fail_stop")
 REQUIRES = {"pred_ca": "pred_cv"}
-EXCLUSIVE = [("gap_lead", "gap_lead_mv"), ("pred_raw", "pred_nobias")]
+EXCLUSIVE = [("gap_lead", "gap_lead_mv"), ("pred_raw", "pred_nobias"), ("pred_ca", "pred_ca_keep"), ("pred_raw", "pred_ca_keep"),
+             ("pred_cv", "pred_ca_keep")]
 
 
 def _modular():
@@ -150,6 +157,44 @@ def pred_ca(planner):
     _wrap_select(post)
 
 
+def pred_ca_keep(planner):
+    """W2 (MPC-general, out/dev_improve/WEAKNESS_CLASSES.md): constant-deceleration prediction for decelerating hard
+    obstacles, applied right after the original ConstVel refinement. Every other obstacle keeps the original predictor
+    (its +1.5 m/s first-mode offset is pred2plan-specific, W1, and is not changed here). Same CA rule as pred_ca."""
+    MP, _ = _modular()
+    n, dt = _nd(planner)
+    dbg = os.environ.get("MPC_PLUS_DEBUG")
+    ref0 = MP.refine_obstacle_predictions
+
+    def refine(self, obstacles, iteration, history):
+        out = ref0(self, obstacles, iteration, history)
+        for o in obstacles:
+            if getattr(o, "is_dummy", False) or not getattr(o, "x_preds", None):
+                continue
+            v = _speeds(history, o.obj_num, CA_WINDOW)
+            if len(v) < CA_WINDOW + 1 or any(x is None for x in v):
+                continue
+            a = (v[-1] - v[0]) / (CA_WINDOW * dt)
+            if a >= CA_MIN:
+                continue
+            vk = np.maximum(float(o.v) + a * dt * np.arange(n + 1), 0.0)
+            s = np.cumsum(np.concatenate([[0.0], vk[:-1] * dt]))
+            x, y = o.x + s * np.cos(o.psi), o.y + s * np.sin(o.psi)
+            for m in range(len(o.x_preds)):
+                o.x_preds[m], o.y_preds[m] = x.copy(), y.copy()
+                if m < len(o.psi_preds):
+                    o.psi_preds[m] = np.full(n + 1, o.psi)
+                if m < len(o.v_preds):
+                    o.v_preds[m] = vk.copy()
+            o.pred_available = True
+            if dbg:
+                with open(dbg, "a") as f:
+                    f.write(json.dumps({"keep": 1, "it": int(iteration), "tok": str(o.obj_num), "a": round(a, 3),
+                                        "v": round(float(o.v), 3)}) + "\n")
+        return out
+    MP.refine_obstacle_predictions = refine
+
+
 def gap_lead(planner, v_lead_min=None):
     def post(hard, soft, leader, ego_state, history):
         if leader is None:
@@ -229,8 +274,70 @@ def lane_keep(planner):
     planner.planner.solve = solve
 
 
+def brake_auth(planner):
+    """W4 (MPC-general, WEAKNESS_CLASSES.md): the planning braking bound a_min = -4.05 m/s^2 (the nuPlan comfort
+    threshold) is widened to A_EMERG at run time, without recompiling the solver:
+    - state lower bound on a_x at every node (lbx);
+    - the constant term of the two braking half-spaces of the g-g diamond (ubg of rows 3 and 4 of each group of 4 in
+      gg_ineq), i.e. -a_x -+ a_min*a_y/ay_max + a_min <= a_min - A_EMERG.
+    Costs are unchanged, so braking beyond -4.05 is chosen only when the other costs (collision slack) require it."""
+    import casadi as ca
+    pl = planner.planner
+    d = float(pl.a_min) - A_EMERG
+    nc = pl.nonlinear_constraints
+    off = int(nc["ic_eq"].shape[0] + nc["dynamics_eq"].shape[0])
+    n_gg = int(nc["gg_ineq"].shape[0])
+    ubg = ca.DM(pl.ubg)
+    for r in range(n_gg):
+        if r % 4 in (2, 3):
+            ubg[off + r] = d
+    pl.ubg = ubg
+    upd0 = pl.update_box_constraints
+    nu, ns = pl.n_controls * pl.N_edges, pl.n_states
+
+    def upd(vmax, iteration):
+        lbx, ubx = upd0(vmax, iteration)
+        for k in range(pl.N_nodes):
+            i = nu + k * ns + 4
+            lbx[i] = min(float(lbx[i]), A_EMERG)
+        return lbx, ubx
+    pl.update_box_constraints = upd
+
+
+def fail_stop(planner):
+    """W12 fix: pred2plan-specific, so it is used only for cause attribution and is never part of MPC+
+    (protocol/v311/ATTRIB_RESELECT.md). pred2plan's own emergency stop (BaseMPCC.solve: straight line, constant a_min,
+    Warmstart const_ax) after more than 3 consecutive failed solves, at any speed. The original applies it only below
+    0.3 m/s and otherwise keeps following the shifted previous plan with its last input repeated."""
+    pl = planner.planner
+    solve0 = pl.solve
+    named = ("x0", "xref", "hard_obs", "soft_obs", "path", "wl", "wr", "iteration", "vmax")
+
+    def solve(*a, **k):
+        r = solve0(*a, **k)
+        traj, u_full, x_full, success, cost = r
+        x0 = np.array(k["x0"], float).reshape(-1).copy()
+        # the original already applied its emergency stop when fail_streak > 3 and v < 0.3 (BaseMPCC.solve)
+        if success or pl._fail_streak <= 3 or x0[3] < 0.3:
+            return r
+        vmax = k.get("vmax")
+        if vmax is None:
+            vmax = pl.config["controller"]["v_max"]
+        x0[4] = pl.a_min
+        x0[5] = 0.0
+        x_full = np.array(x_full, float).copy()
+        x_full[:pl.N, :] = pl.warmstarter.generate(x0, vmax=vmax, N=pl.N, dt=pl.dt).T
+        pl._emergency_mode = True
+        rest = {key: v for key, v in k.items() if key not in named}
+        traj = pl.transform_state_to_trajectory(x_full=x_full, iteration=k["iteration"], **rest)
+        return traj, u_full, x_full, success, cost
+    pl.solve = solve
+
+
 PATCHES = {"pred_nobias": pred_nobias, "pred_raw": pred_raw, "pred_cv": pred_cv, "pred_ca": pred_ca,
-           "gap_lead": gap_lead, "gap_lead_mv": gap_lead_mv, "no_reverse": no_reverse, "lane_keep": lane_keep}
+           "pred_ca_keep": pred_ca_keep,
+           "gap_lead": gap_lead, "gap_lead_mv": gap_lead_mv, "no_reverse": no_reverse, "lane_keep": lane_keep,
+           "brake_auth": brake_auth, "fail_stop": fail_stop}
 
 
 def apply(planner, names):
