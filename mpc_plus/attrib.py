@@ -1,7 +1,9 @@
 """Cause attribution and cell reselection (protocol/v311/ATTRIB_RESELECT.md).
 
-    attrib.py jobs out/attrib/jobs.json     # rerun list: original-MPC failures in the top-3 candidate cells per event
-    attrib.py eval out/attrib/eval.json     # per-cell generic failures and the v3.0.2 selection on them
+    attrib.py jobs out/attrib/jobs.json [--all]   # rerun list: original-MPC failures in the top-3 candidate cells per event
+    attrib.py eval out/attrib/eval.json [--all]   # per-cell generic failures and the v3.0.2 selection on them
+
+--all (extension, protocol/v311/ATTRIB_EXTEND.md): every collision-track candidate cell of every event, not only the top 3.
 
 The defect-fix MPC (pred_raw, no_reverse, fail_stop) is used only to tell pred2plan-specific failures from generic
 ones. It is never MPC+. A run counts as a failure as in the registered analysis: planner failure status or at-fault
@@ -24,6 +26,9 @@ def _rows():
     return json.loads((R / "out/formal_v3/analysis_v302.json").read_text())["vuln_search"]["cells"]
 
 
+ALL = "--all" in sys.argv
+
+
 def candidates_top_k():
     import analyze_v302 as a
     rows = _rows()
@@ -32,7 +37,7 @@ def candidates_top_k():
     for x in sorted(cands, key=a.order):
         if x["track"] == "collision":
             per[x["condition"]["event"]].append(x)
-    return {ev: xs[:TOP_K] for ev, xs in sorted(per.items())}
+    return {ev: (xs if ALL else xs[:TOP_K]) for ev, xs in sorted(per.items())}
 
 
 def jobs():
