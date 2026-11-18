@@ -31,6 +31,8 @@ How pred2plan predicts obstacles (needed to read the prediction changes):
                (round 3: gap_lead on stopped vehicles came with lost passes in S3/S5, out/dev_improve/screen/NOTE_r2.md)
   brake_auth   (round 5 candidate) planning braking bound widened from -4.05 to A_EMERG = -6.0 m/s^2 (W4)
   fail_stop    (attribution only, pred2plan-specific W12) pred2plan's emergency stop after >3 failed solves at any speed
+  fail_stop2   fail_stop, but only after at least one successful solve (fail_stop also fired at start-up, before any
+               solved plan existed: protocol/v311/ATTRIB_FIX_FAILSTOP.md)
   no_reverse   standstill hold: no backward rolling and no strong braking command at standstill (see the function)
   lane_keep    lateral corridor bounds capped at LANE_KEEP_M from the reference line (no swerving into other lanes)
 
@@ -56,10 +58,10 @@ V_LEAD_MIN = 1.0     # m/s, gap_lead_mv: leader speed below which the box is not
 A_EMERG = -6.0       # m/s^2, brake_auth: planning braking bound (Apollo planning default; pred2plan config comment "#-6.0")
 
 NAMES = ("pred_nobias", "pred_raw", "pred_cv", "pred_ca", "pred_ca_keep", "gap_lead", "gap_lead_mv", "no_reverse", "lane_keep",
-         "brake_auth", "fail_stop")
+         "brake_auth", "fail_stop", "fail_stop2")
 REQUIRES = {"pred_ca": "pred_cv"}
 EXCLUSIVE = [("gap_lead", "gap_lead_mv"), ("pred_raw", "pred_nobias"), ("pred_ca", "pred_ca_keep"), ("pred_raw", "pred_ca_keep"),
-             ("pred_cv", "pred_ca_keep")]
+             ("pred_cv", "pred_ca_keep"), ("fail_stop", "fail_stop2")]
 
 
 def _modular():
@@ -334,10 +336,44 @@ def fail_stop(planner):
     pl.solve = solve
 
 
+def fail_stop2(planner):
+    """fail_stop that fires only after at least one successful solve (protocol/v311/ATTRIB_FIX_FAILSTOP.md).
+    W12 is following a stale solved plan; at start-up no solved plan exists yet, and fail_stop braked hard there after
+    cold-start failures that the original MPC recovers from. Identical to fail_stop once a solve has succeeded."""
+    pl = planner.planner
+    solve0 = pl.solve
+    named = ("x0", "xref", "hard_obs", "soft_obs", "path", "wl", "wr", "iteration", "vmax")
+    seen = {"ok": False}
+
+    def solve(*a, **k):
+        r = solve0(*a, **k)
+        traj, u_full, x_full, success, cost = r
+        if success:
+            seen["ok"] = True
+            return r
+        x0 = np.array(k["x0"], float).reshape(-1).copy()
+        # the original already applied its emergency stop when fail_streak > 3 and v < 0.3 (BaseMPCC.solve)
+        if not seen["ok"] or pl._fail_streak <= 3 or x0[3] < 0.3:
+            return r
+        vmax = k.get("vmax")
+        if vmax is None:
+            vmax = pl.config["controller"]["v_max"]
+        x0[4] = pl.a_min
+        x0[5] = 0.0
+        x_full = np.array(x_full, float).copy()
+        x_full[:pl.N, :] = pl.warmstarter.generate(x0, vmax=vmax, N=pl.N, dt=pl.dt).T
+        pl._emergency_mode = True
+        rest = {key: v for key, v in k.items() if key not in named}
+        traj = pl.transform_state_to_trajectory(x_full=x_full, iteration=k["iteration"], **rest)
+        return traj, u_full, x_full, success, cost
+    pl.solve = solve
+
+
 PATCHES = {"pred_nobias": pred_nobias, "pred_raw": pred_raw, "pred_cv": pred_cv, "pred_ca": pred_ca,
            "pred_ca_keep": pred_ca_keep,
            "gap_lead": gap_lead, "gap_lead_mv": gap_lead_mv, "no_reverse": no_reverse, "lane_keep": lane_keep,
-           "brake_auth": brake_auth, "fail_stop": fail_stop}
+           "brake_auth": brake_auth, "fail_stop": fail_stop,
+           "fail_stop2": fail_stop2}
 
 
 def apply(planner, names):

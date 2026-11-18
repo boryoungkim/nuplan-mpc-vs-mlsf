@@ -4,6 +4,9 @@
     attrib.py eval out/attrib/eval.json [--all]   # per-cell generic failures and the v3.0.2 selection on them
 
 --all (extension, protocol/v311/ATTRIB_EXTEND.md): every collision-track candidate cell of every event, not only the top 3.
+--fs2 (protocol/v311/ATTRIB_FIX_FAILSTOP.md): fail_stop2 instead of fail_stop. jobs lists only the runs in OUT_DIR where
+      fail_stop fired before the first successful solve (outputs in out/attrib/runs_fs2), plus CHECK_N unaffected runs as a
+      reproducibility check; eval uses runs_fs2 where it exists and the unaffected runs/ output otherwise.
 
 The defect-fix MPC (pred_raw, no_reverse, fail_stop) is used only to tell pred2plan-specific failures from generic
 ones. It is never MPC+. A run counts as a failure as in the registered analysis: planner failure status or at-fault
@@ -20,6 +23,10 @@ VARIANT = "pred_raw,no_reverse,fail_stop"
 TOP_K = 3
 THR = 3          # v3.0.2 candidate threshold (net >= 3 and MPC failure logs >= 3)
 OUT_DIR = "out/attrib/runs"
+FS2 = "--fs2" in sys.argv
+FS2_VARIANT = "pred_raw,no_reverse,fail_stop2"
+FS2_DIR = "out/attrib/runs_fs2"
+CHECK_N = 4
 
 
 def _rows():
@@ -40,6 +47,27 @@ def candidates_top_k():
     return {ev: (xs if ALL else xs[:TOP_K]) for ev, xs in sorted(per.items())}
 
 
+def pre_success_emergency(path):
+    """fail_stop fired before any successful solve (the start-up case fail_stop2 removes)."""
+    for x in json.loads(Path(path).read_text())["mpcc_solver"]:
+        if x.get("success"):
+            return False
+        if x.get("emergency"):
+            return True
+    return False
+
+
+def run_file(cell, token):
+    """Output used for (cell, token): under --fs2 the fail_stop2 rerun when there is one, else the fail_stop run."""
+    p2 = R / FS2_DIR / f"c{cell}_{token}.json"
+    if FS2 and p2.exists():
+        return p2
+    p = R / OUT_DIR / f"c{cell}_{token}.json"
+    if FS2 and p.exists() and pre_success_emergency(p):
+        return None   # affected but not rerun yet: counted as missing
+    return p
+
+
 def jobs():
     rows = {r["cell"]: r for r in _rows()}
     tok = {e["log"]: e["token"] for e in json.loads((R / "protocol/v3/manifests/discovery_v3.json").read_text())["entries"]}
@@ -50,6 +78,11 @@ def jobs():
             for log in sorted(set(c["mpc_only"]) | set(c["both"])):
                 out.append({"variant": VARIANT, "cell": str(x["cell"]), "event": ev, "token": f"{log}:{tok[log]}",
                             "cond": x["condition"], "steps": 1000, "out": f"{OUT_DIR}/c{x['cell']}_{tok[log]}.json"})
+    if FS2:
+        hit = [j for j in out if pre_success_emergency(R / j["out"])]
+        rest = [j for j in out if j not in hit]
+        check = [rest[i * len(rest) // CHECK_N] for i in range(CHECK_N)]
+        out = [dict(j, variant=FS2_VARIANT, out=j["out"].replace(OUT_DIR, FS2_DIR)) for j in hit + check]
     return out
 
 
@@ -64,7 +97,8 @@ def evaluate():
             tok = {e["log"]: e["token"] for e in json.loads((R / "protocol/v3/manifests/discovery_v3.json").read_text())["entries"]}
             generic, defect = [], []
             for log in fails:
-                e = se.ep(R / OUT_DIR / f"c{x['cell']}_{tok[log]}.json")
+                f = run_file(x["cell"], tok[log])
+                e = None if f is None else se.ep(f)
                 if e is None:
                     res["missing"].append([x["cell"], log])
                     continue
