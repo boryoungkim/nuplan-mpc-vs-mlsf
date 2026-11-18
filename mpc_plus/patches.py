@@ -31,6 +31,11 @@ How pred2plan predicts obstacles (needed to read the prediction changes):
                (round 3: gap_lead on stopped vehicles came with lost passes in S3/S5, out/dev_improve/screen/NOTE_r2.md)
   brake_auth   (round 5 candidate) planning braking bound widened from -4.05 to A_EMERG = -6.0 m/s^2 (W4)
   fail_stop    (attribution only, pred2plan-specific W12) pred2plan's emergency stop after >3 failed solves at any speed
+  gap_lead_cap (S1 study) gap_lead_mv with the lengthened box capped so it never reaches the ego's current collision
+               reference point (gap_lead_mv put a delayed ego inside the box: collision slack saturated, lead ignored)
+  w14_brake    (S1 study, W14 = pred2plan-specific: defect fix, labelled separately) when a successful solve saturates a
+               hard-obstacle collision slack (the plan admits a collision), brake along the planned path, ramping to
+               a_min at the jerk bound, instead of following that plan
   fail_stop2   fail_stop, but only after at least one successful solve (fail_stop also fired at start-up, before any
                solved plan existed: protocol/v311/ATTRIB_FIX_FAILSTOP.md)
   no_reverse   standstill hold: no backward rolling and no strong braking command at standstill (see the function)
@@ -56,12 +61,17 @@ K_STOP = 1.0         # 1/s, no_reverse: a = -K_STOP * v
 A_HOLD_MAX = 2.0     # m/s^2, no_reverse: cap of the hold command
 V_LEAD_MIN = 1.0     # m/s, gap_lead_mv: leader speed below which the box is not lengthened
 A_EMERG = -6.0       # m/s^2, brake_auth: planning braking bound (Apollo planning default; pred2plan config comment "#-6.0")
+GAP_CAP_MARGIN = 1.0 # m, gap_lead_cap: clearance kept between the capped box and the ego's collision reference point
+OFF_FRONT = 3.0      # m, pred2plan collision reference point ahead of the rear axle (SCMPCC off_front)
+S_SAT = 0.9          # w14_brake: collision slack above which the plan admits a collision (phi is about 0.37 at the boundary)
 
 NAMES = ("pred_nobias", "pred_raw", "pred_cv", "pred_ca", "pred_ca_keep", "gap_lead", "gap_lead_mv", "no_reverse", "lane_keep",
-         "brake_auth", "fail_stop", "fail_stop2")
+         "brake_auth", "fail_stop", "fail_stop2",
+         "gap_lead_cap", "w14_brake")
 REQUIRES = {"pred_ca": "pred_cv"}
 EXCLUSIVE = [("gap_lead", "gap_lead_mv"), ("pred_raw", "pred_nobias"), ("pred_ca", "pred_ca_keep"), ("pred_raw", "pred_ca_keep"),
-             ("pred_cv", "pred_ca_keep"), ("fail_stop", "fail_stop2")]
+             ("pred_cv", "pred_ca_keep"), ("fail_stop", "fail_stop2"),
+             ("gap_lead_cap", "gap_lead"), ("gap_lead_cap", "gap_lead_mv")]
 
 
 def _modular():
@@ -369,11 +379,109 @@ def fail_stop2(planner):
     pl.solve = solve
 
 
+def gap_lead_cap(planner):
+    """W3 (C), S1 study (out/s1_study/S1_STUDY.md 4): gap_lead_mv with a cap. The leader box is lengthened towards
+    T_GAP s of headway only while the leader moves, and never so far that it reaches the ego's current collision
+    reference point (rear axle + OFF_FRONT): its clearance 0.6 * l stays at least GAP_CAP_MARGIN short of the current
+    longitudinal distance, after pred2plan's ego radius term. Without the cap a delayed ego was already inside the box,
+    the collision slack saturated from the start and the MPC ignored the lead."""
+    import math
+    ego_r = float(planner.planner.width) / 2.0
+
+    def post(hard, soft, leader, ego_state, history):
+        if leader is None:
+            return
+        v = float(ego_state.dynamic_car_state.speed)
+        ra = ego_state.rear_axle
+        fx, fy = ra.x + OFF_FRONT * math.cos(ra.heading), ra.y + OFF_FRONT * math.sin(ra.heading)
+        for o in hard:
+            if o.obj_num != leader.obj_num or getattr(o, "is_dummy", False) or abs(float(o.v)) < V_LEAD_MIN:
+                continue
+            dist = -((fx - o.x) * math.cos(o.psi) + (fy - o.y) * math.sin(o.psi))   # leader centre ahead of the point
+            l_want = o.l + T_GAP * v / 0.6
+            l_cap = (dist - ego_r * (1.0 + 0.12 * v) - GAP_CAP_MARGIN) / 0.6
+            o.l = max(o.l, min(l_want, l_cap))
+    _wrap_select(post)
+
+
+def w14_brake(planner):
+    """W14 (pred2plan-specific, out/dev_improve/WEAKNESS_CLASSES.md): pred2plan's collision term is bounded (phi <= 1,
+    one slack per obstacle for the whole horizon, linear cost), so once a collision is unavoidable the slack saturates
+    and braking harder no longer lowers the cost: the plan drives through the obstacle. Defect fix, labelled separately.
+    When a successful solve has a hard-obstacle collision slack above S_SAT, the output follows the planned path with a
+    braking profile instead: acceleration from the current value down to a_min at the jerk bound, held until standstill."""
+    pl = planner.planner
+    named = ("x0", "xref", "hard_obs", "soft_obs", "path", "wl", "wr", "iteration", "vmax")
+    last = {}
+
+    class _Tap:
+        _w14 = True
+
+        def __init__(self, f):
+            self.f = f
+
+        def __call__(self, *a, **k):
+            res = self.f(*a, **k)
+            last["x"] = np.asarray(res["x"]).ravel()
+            return res
+
+        def __getattr__(self, k):
+            return getattr(self.f, k)
+
+    def tapped(f):
+        while f is not None:
+            if getattr(type(f), "_w14", False):
+                return True
+            f = f.__dict__.get("f") if hasattr(f, "__dict__") else None
+        return False
+
+    solve0 = pl.solve
+
+    def solve(*a, **k):
+        if pl.solver is not None and not tapped(pl.solver):
+            pl.solver = _Tap(pl.solver)
+        last.pop("x", None)
+        r = solve0(*a, **k)
+        traj, u_full, x_full, success, cost = r
+        xs = last.get("x")
+        if not success or xs is None:
+            return r
+        n = pl.num_hard_obs * pl.S
+        hard = list(k.get("hard_obs") or [])
+        sl = xs[-n:]
+        if not any(sl[o] > S_SAT for o in range(min(len(hard), n)) if not getattr(hard[o], "is_dummy", False)):
+            return r
+        X = np.array(x_full, float)
+        seg = np.hypot(np.diff(X[:, 0]), np.diff(X[:, 1]))
+        s_path = np.concatenate([[0.0], np.cumsum(seg)])
+        if s_path[-1] < 0.5 or np.any(seg <= 0):
+            return r
+        x0 = np.array(k["x0"], float).reshape(-1)
+        dt, m = pl.dt, X.shape[0]
+        acc = np.maximum(min(float(x0[4]), 0.0) - float(pl.j_max) * dt * np.arange(m), float(pl.a_min))
+        v, s = np.zeros(m), np.zeros(m)
+        v[0] = max(float(x0[3]), 0.0)
+        for i in range(1, m):
+            v[i] = max(v[i - 1] + acc[i - 1] * dt, 0.0)
+            s[i] = s[i - 1] + 0.5 * (v[i - 1] + v[i]) * dt
+        acc[v <= 0.0] = 0.0
+        s = np.minimum(s, s_path[-1])
+        Xn = X.copy()
+        psi = np.unwrap(X[:, 2])
+        for c in range(X.shape[1]):
+            Xn[:, c] = np.interp(s, s_path, psi if c == 2 else X[:, c])
+        Xn[:, 3], Xn[:, 4] = v, acc
+        rest = {key: val for key, val in k.items() if key not in named}
+        traj = pl.transform_state_to_trajectory(x_full=Xn, iteration=k["iteration"], **rest)
+        return traj, u_full, Xn, success, cost
+    pl.solve = solve
+
+
 PATCHES = {"pred_nobias": pred_nobias, "pred_raw": pred_raw, "pred_cv": pred_cv, "pred_ca": pred_ca,
            "pred_ca_keep": pred_ca_keep,
            "gap_lead": gap_lead, "gap_lead_mv": gap_lead_mv, "no_reverse": no_reverse, "lane_keep": lane_keep,
            "brake_auth": brake_auth, "fail_stop": fail_stop,
-           "fail_stop2": fail_stop2}
+           "fail_stop2": fail_stop2, "gap_lead_cap": gap_lead_cap, "w14_brake": w14_brake}
 
 
 def apply(planner, names):

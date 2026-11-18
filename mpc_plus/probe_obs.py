@@ -89,6 +89,24 @@ def install(planner):
         if getattr(pl, "x_opt", None) is not None:
             xo = np.asarray(pl.x_opt)
             rec["plan"] = [[round(float(v), 2) for v in xo[i, [0, 1, 3]]] for i in range(0, xo.shape[0], 10)]
+            # (S1 study, 2026-11-18) planned acceleration: nodes 0-10 and every 10th node
+            try:
+                rec["plan_a"] = [round(float(xo[i, 4]), 2) for i in list(range(0, 11)) + list(range(20, xo.shape[0], 10))]
+            except Exception:
+                pass
+        # (S1 study) predictions the MPC received for its hard obstacles: (x, y, v) at nodes 0, 10, ..., 50
+        try:
+            preds = []
+            for o in k.get("hard_obs") or []:
+                if getattr(o, "is_dummy", False) or not getattr(o, "x_preds", None):
+                    continue
+                xp, yp = np.asarray(o.x_preds[0], float), np.asarray(o.y_preds[0], float)
+                vp = np.asarray(o.v_preds[0], float) if getattr(o, "v_preds", None) else np.full_like(xp, np.nan)
+                idx = [i for i in range(0, len(xp), 10)]
+                preds.append([str(o.obj_num)[:8], [[round(float(xp[i]), 2), round(float(yp[i]), 2), round(float(vp[i]), 2)] for i in idx]])
+            rec["hard_pred"] = preds
+        except Exception as ex:
+            rec["hard_pred_err"] = repr(ex)[:120]
         out.write(json.dumps(rec) + "\n")
         out.flush()
         return r
