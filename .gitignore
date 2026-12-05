@@ -7,3 +7,4 @@ __pycache__/
 *.pyc
 SCMPCC_*.c
 SCMPCC_*.so
+presentation/

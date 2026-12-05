@@ -1,0 +1,16 @@
+{
+ "registration": "protocol/prereg_v4.json",
+ "candidate": "kmpc",
+ "cfg": {
+  "comfort_mode": "constraint",
+  "lane_change": false
+ },
+ "paths_sha256": {
+  "kmpc_ver4/planner.py": "c195f43160c7fadde4511a5005637c0aaeb886500fb9884d85a60ab2b7dbd7a7",
+  "kmpc_ver4/ocp.py": "bfb7df257b4e0f335114313516250978e2624399780faa79cb9c903de1ea36e8",
+  "kmpc_ver4/world.py": "2e7838939c95d98608d4bb9a7c5e9102cf4e444a94d01192f9499a9ee8cdac67"
+ },
+ "source": "final_v2/KMPC_Ver4_전달_20261202/kwon_work/kmpc (team delivery 2026-12-02), copied unchanged",
+ "approved_by": "user (chat, 2026-12-05)",
+ "date": "2026-12-05"
+}

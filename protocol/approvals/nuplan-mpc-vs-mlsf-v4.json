@@ -1,0 +1,9 @@
+{
+ "registration": "protocol/prereg_v4.json",
+ "registration_sha256": "bf29a890a41eabacea111347728be0af92250d7a6a5abf427f9d36f7f4719ed0",
+ "approved_by": "user (chat, 2026-12-05)",
+ "date": "2026-12-05",
+ "basis": "동결하고 FINAL 돌려줘",
+ "scope": "v4 as described in protocol/v4/CHANGE_v4.md: final stage = FINAL bundle A (final_A_v31 logs 1-20) x {40 reactive vuln_search cells, S6 reactive, S6 nonreactive (report only)} x {kmpc, pcd}, excluded_units absent; candidate KMPC lane-keep Ver4 (kmpc_ver4/, cfg comfort_mode constraint, lane_change false, no F1/F2), chosen from dev results only; comparison PC-Diffuser only; verdict scripts/final_gate_v4.py (both-zero collision rows pass; pooled S1-S5, each event and S6 reactive judged; direct counts; KMPC planner failures 0). No FINAL run before this approval.",
+ "notes": "user decisions 2026-12-05 in chat; summary approved after a plain-language recap"
+}

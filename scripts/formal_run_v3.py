@@ -15,6 +15,10 @@ Outcome status: ok | planner_exception | planner_timeout | invalid_output | runn
 Extra v3 outputs: first at-fault collision step, progress until the first at-fault collision, S3-S5 pass outcome
 (collision / stuck / complete), crash_at_first_step (planner_exception before any step completed).
 
+Planner kmpc (v4): KMPC Ver4 (kmpc_ver4/, team code, unchanged) on the MPC execution path (same as p2p_mpcc: log view,
+first-control replay, solver-status log). Its settings come from the registration (baselines.kmpc.cfg) in formal runs
+and from --kmpc-cfg in development runs. p2p_mpcc and pcd are unchanged.
+
 Without --protocol-stage: development run (dev-exposed logs by convention; --steps allowed; event levels may be given
 with --levels-json).
 """
@@ -87,9 +91,28 @@ def build_event_v3(sc, event, level, side, mu=None, levels=EVENT_LEVELS, adj_pol
     return ev, {"ego_lane": lane_id, "adj_lane": adj_id}
 
 
+KMPC_DIR = ROOT / "kmpc_ver4"
+
+
+def build_kmpc(cfg, log_path):
+    """KMPC Ver4 (team code in kmpc_ver4/, unchanged). Tracker: the MPC path's first-control replay (set in main)."""
+    import hashlib
+    import importlib.util
+    if str(KMPC_DIR) not in sys.path:
+        sys.path.insert(0, str(KMPC_DIR))  # for its own "from ocp / world import" (no other module has these names)
+    # loaded by file: a top-level "planner" package also exists in third_party/pred2plan
+    spec = importlib.util.spec_from_file_location("kmpc_ver4_planner", KMPC_DIR / "planner.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    KMPCPlanner = mod.KMPCPlanner
+    sha = {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(KMPC_DIR.glob("*.py"))}
+    return KMPCPlanner(cfg=dict(cfg), log_path=log_path), None, \
+        {"planner": "KMPC Ver4 (kmpc_ver4/)", "cfg": cfg, "env_KMPC_CFG": os.environ.get("KMPC_CFG"), "sha256": sha}
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--planner", required=True, choices=["p2p_mpcc", "pcd"])
+    ap.add_argument("--planner", required=True, choices=["p2p_mpcc", "pcd", "kmpc"])
     ap.add_argument("--token", required=True)
     ap.add_argument("--condition", required=True)
     ap.add_argument("--seed", type=int, default=0)
@@ -103,8 +126,11 @@ def main():
     ap.add_argument("--no-logview", action="store_true", help="dev only: regression check without envctl/log_view.py")
     ap.add_argument("--event-geometry", choices=["v3", "v301"], default=None,
                     help="dev only: adjacent-lane geometry (default v301); formal runs take it from the registration")
+    ap.add_argument("--kmpc-cfg", default=None, help="dev only: KMPC settings JSON (formal runs: baselines.kmpc.cfg)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
+    mpc_path = a.planner in ("p2p_mpcc", "kmpc")      # kmpc takes the MPC execution path (v4)
+    kmpc_cfg = None
     cond = json.loads(a.condition)
     if sorted(cond) != sorted(COND_KEYS):
         raise SystemExit(f"condition keys must be exactly {COND_KEYS}")
@@ -118,8 +144,9 @@ def main():
     levels = EVENT_LEVELS
     pre = entry = None
     if a.protocol_stage:
-        if a.steps is not None or a.levels_json or a.no_logview or a.event_geometry:
-            raise SystemExit("--steps / --levels-json / --no-logview / --event-geometry are for development runs only")
+        if a.steps is not None or a.levels_json or a.no_logview or a.event_geometry or a.kmpc_cfg:
+            raise SystemExit("--steps / --levels-json / --no-logview / --event-geometry / --kmpc-cfg are for "
+                             "development runs only")
         from protocol.check import ProtocolError, preflight
         try:
             pre = preflight(ROOT, Path(a.registration), a.protocol_stage,
@@ -132,6 +159,10 @@ def main():
             raise SystemExit("registered event levels differ from the runner's EVENT_LEVELS")
         entry = manifest_entry(ROOT / reg["datasets"][pre["dataset"]]["manifest"], a.token)
         geometry = reg["conditions"].get("event_geometry", "v3")      # v3 registrations predate the field
+        if a.planner == "kmpc":
+            if os.environ.get("KMPC_CFG"):
+                raise SystemExit("KMPC_CFG is set; formal kmpc runs take their settings from the registration only")
+            kmpc_cfg = reg["baselines"]["kmpc"]["cfg"]
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(str(a.out) + ".pre.json").write_text(json.dumps(pre))
     else:
@@ -140,6 +171,8 @@ def main():
         if a.levels_json:
             levels = json.loads(Path(a.levels_json).read_text())
         geometry = a.event_geometry or "v301"
+        if a.planner == "kmpc":
+            kmpc_cfg = json.loads(a.kmpc_cfg) if a.kmpc_cfg else {}
     side = entry["side"] if entry else a.side
 
     torch.manual_seed(a.seed)
@@ -166,18 +199,21 @@ def main():
            f"{cond['obs_delay_steps']}_{cond['actuation']}_{cond['traffic']}_{cond['controller']}_s{a.seed}_r{a.rep}"
            f"{'_nolv' if a.no_logview else ''}{'_g301' if geometry == 'v301' else ''}")    # the converted log view differs with / without envctl/log_view.py; separate cache per geometry
     planner_sc, logview = world_sc, None
-    if a.planner == "p2p_mpcc" and not a.no_logview:
+    if mpc_path and not a.no_logview:
         # pred2plan track table also lists tracks seen only before t = 0 (observation-delay crash fix, envctl/log_view.py)
         from envctl.log_view import PastTracksLogView
         planner_sc = logview = PastTracksLogView(world_sc, past_horizon_s=3.0)
-    planner, tracker, versions = build_planner(a.planner, planner_sc, cache_tag=tag, solver_policy=solver_policy)
+    if a.planner == "kmpc":
+        planner, tracker, versions = build_kmpc(kmpc_cfg, str(a.out).replace(".json", ".kmpc.json"))
+    else:
+        planner, tracker, versions = build_planner(a.planner, planner_sc, cache_tag=tag, solver_policy=solver_policy)
     act = ACTUATION[cond["actuation"]]
     plant = ControlledKinematicBicycleModel(VEH, mu=cond["mu"], dead_time_steps=act["dead_time_steps"],
                                             accel_tau_s=act["accel_tau_s"], record=True)
     fc = None
-    if a.planner == "p2p_mpcc" and cond["controller"] == "native":
+    if mpc_path and cond["controller"] == "native":
         ctrl, ctrl_name, plant = PerfectTrackingController(world_sc), "PerfectTrackingController (official)", None
-    elif a.planner == "p2p_mpcc":
+    elif mpc_path:
         from envctl.fc_replay import FirstControlReplayTracker
         fc = FirstControlReplayTracker()
         ctrl = TwoStageController(world_sc, fc, plant)
@@ -191,7 +227,7 @@ def main():
         cbf = CBFLogger()
         cbf.install()
     mpcc_log = []
-    if a.planner == "p2p_mpcc":
+    if mpc_path:
         wrap_mpcc_status(planner, mpcc_log)
     if cond["controller"] == "common":
         wplanner = DelayedObservationPlanner(planner, delay_steps=cond["obs_delay_steps"], native_buffer_size=22)
@@ -267,7 +303,7 @@ def main():
         "planner": a.planner, "token": a.token, "condition": cond, "seed": a.seed, "rep": a.rep,
         "data": {"version": ver, "split": split}, "manifest_entry": entry, "scenario_type": sc.scenario_type,
         "map": sc.map_api.map_name, "scenario_iterations": sc.get_number_of_iterations(), "steps_run": len(hist),
-        "ego_controller": ctrl_name, "solver_policy": solver_policy if a.planner == "p2p_mpcc" else None,
+        "ego_controller": ctrl_name, "solver_policy": solver_policy if mpc_path else None,
         "plant": asdict(plant.cfg) if plant else "none (perfect tracking)", "history_buffer_s": buf_s,
         "observation": type(inner).__name__, "lanes": lanes, "event_levels": levels.get(cond["event"], {}).get(cond["level"]) if ev else None,
         "protocol": pre or {"stage": "development (no protocol check)"},

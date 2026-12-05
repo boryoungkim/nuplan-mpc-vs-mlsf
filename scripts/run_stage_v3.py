@@ -42,6 +42,8 @@ def jobs_for(reg, stage):
     for e in man["entries"]:
         tok = f'{e["log"]}:{e["token"]}'
         for c in st["cells"]:
+            if c["event"] != "none" and f'{c["event"]}{c["level"]}' in (e.get("excluded_units") or []):
+                continue     # v3.1 planner-free geometry exclusion: absent for every planner, not run
             for p in st["planners"]:
                 for s in st["seeds"]:
                     for r in range(st["reps"]):
@@ -67,6 +69,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--jobs-mpc", type=int, default=6)
     ap.add_argument("--jobs-pcd", type=int, default=3)
+    ap.add_argument("--jobs-kmpc", type=int, default=8)
     ap.add_argument("--threads", default="4")
     ap.add_argument("--hard-timeout-s", type=int, default=4 * 3600)
     ap.add_argument("--dry-run", action="store_true")
@@ -107,7 +110,7 @@ def main():
         t0 = time.time()
         with open(str(out) + ".log", "w") as lf:
             # MPC runs on CPU (as in the diagnostics; pred2plan builds an invalid device string from a set GPU list)
-            env_j = dict(env, CUDA_VISIBLE_DEVICES="" if j["planner"] == "p2p_mpcc" else "0")
+            env_j = dict(env, CUDA_VISIBLE_DEVICES="" if j["planner"] in ("p2p_mpcc", "kmpc") else "0")
             p = subprocess.Popen(cmd, stdout=lf, stderr=subprocess.STDOUT, env=env_j, cwd=str(ROOT / "build"))
             try:
                 rc = p.wait(timeout=a.hard_timeout_s)
@@ -128,7 +131,8 @@ def main():
         log(f"{k}/{len(todo)} rc={rc} {time.time() - t0:.0f}s {name} | {tail}")
 
     # one pool per planner so a full MPC queue never idles the GPU slots (and the reverse)
-    pools = {"p2p_mpcc": ThreadPoolExecutor(max_workers=a.jobs_mpc), "pcd": ThreadPoolExecutor(max_workers=a.jobs_pcd)}
+    pools = {"p2p_mpcc": ThreadPoolExecutor(max_workers=a.jobs_mpc), "pcd": ThreadPoolExecutor(max_workers=a.jobs_pcd),
+             "kmpc": ThreadPoolExecutor(max_workers=a.jobs_kmpc)}
     futs = [pools[j["planner"]].submit(run, j) for j in todo]
     for f in futs:
         f.result()
