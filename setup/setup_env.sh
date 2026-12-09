@@ -56,7 +56,7 @@ else
 fi
 
 echo "[setup 6/6] pred2plan MPCC solver build/SCMPCC_1.so (CasADi codegen + gcc, about 2-5 min)"
-mkdir -p build
+mkdir -p build out   # the smoke script also writes its timing report to out/mpcc_ocp_smoke.json
 if [ ! -f build/SCMPCC_1.so ]; then
   (cd build && "$PY" ../scripts/mpcc_ocp_smoke.py > solver_build.log 2>&1) || { tail -20 build/solver_build.log; exit 1; }
 fi

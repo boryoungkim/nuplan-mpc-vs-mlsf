@@ -47,13 +47,13 @@ One command from a clean checkout. Linux x86-64 with `git`, `gcc`, `curl`; an NV
 |---|---|---|---|
 | full | 780 units × {KMPC, Baseline, ML+SF} + 9 GIF runs | ~7 GB nuPlan + ~6 GB Python wheels | ~10–12 h (1 GPU, 4 parallel PC-Diffuser runs, 8 parallel MPC runs × 4 threads) |
 | `--quick` | 9 GIF runs, compared run by run with the released logs | ~0.2 GB nuPlan + wheels + 0.1 GB logs | ~20–30 min |
-| `--from-logs` | analysis only | 0.1 GB logs + small Python env | ~5 min |
+| `--from-logs` | analysis only | 0.1 GB logs + small Python env | ~2 min |
 
 Options: `--cpu` (no GPU; PC-Diffuser then runs on the CPU and the full mode takes days), `--jobs-mpc N`,
 `--jobs-pcd N`. Set `NUPLAN_DATA_ROOT` (and `NUPLAN_MAPS_ROOT`) to reuse an existing nuPlan v1.1 copy.
 
 Every mode writes the tables and GIFs to `reproduced/`. It then compares the tables with the committed `results/` and
-ends with `all result tables identical`. The tables rebuilt from the released logs match `results/` exactly. A
+ends with `all result tables identical`. The tables and GIFs rebuilt from the released logs match `results/` byte for byte. A
 re-simulated run on our machine is bit-identical to the released one; we checked this for all 9 GIF runs (KMPC,
 Baseline and PC-Diffuser on GPU). On other hardware, MPC runs can drift by floating-point rounding and PC-Diffuser
 is not bit-reproducible across GPU models. `repro/compare_runs.py` lists any run whose outcome or trajectory differs.

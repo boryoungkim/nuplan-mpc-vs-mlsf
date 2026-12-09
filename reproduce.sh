@@ -6,7 +6,7 @@
 #   ./reproduce.sh --quick       environment, 2 nuPlan logs, the 9 GIF simulations, GIFs; the 9 runs are compared
 #                                with the released logs and the tables are rebuilt from the released logs (~30 min)
 #   ./reproduce.sh --from-logs   tables and GIFs from the released run logs only: no simulation, no nuPlan data,
-#                                small Python environment (~5 min)
+#                                small Python environment (~2 min)
 # Options: --cpu (no NVIDIA GPU), --jobs-mpc N (default 8), --jobs-pcd N (default 4).
 # NUPLAN_DATA_ROOT / NUPLAN_MAPS_ROOT: an existing nuPlan copy to use instead of downloading into data/nuplan.
 # Outputs: runs/ (new simulations), released/ (downloaded logs), reproduced/ (tables, CSV, GIFs).
