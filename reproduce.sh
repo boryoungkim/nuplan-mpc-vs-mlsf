@@ -2,9 +2,9 @@
 # One command from a clean checkout to the report's tables and GIFs, checked against the committed results/.
 #
 #   ./reproduce.sh               full: environment, nuPlan data (7.1 GB), all 2,349 simulations, tables, GIFs
-#                                (about 14 h on 1 GPU + 32 CPU threads; see README "Reproduce")
+#                                (about 10-12 h on 1 GPU + 32 CPU threads, estimated; see README "Reproduce")
 #   ./reproduce.sh --quick       environment, 2 nuPlan logs, the 9 GIF simulations, GIFs; the 9 runs are compared
-#                                with the released logs and the tables are rebuilt from the released logs (~30 min)
+#                                with the released logs and the tables are rebuilt from the released logs (~10 min)
 #   ./reproduce.sh --from-logs   tables and GIFs from the released run logs only: no simulation, no nuPlan data,
 #                                small Python environment (~2 min)
 # Options: --cpu (no NVIDIA GPU), --jobs-mpc N (default 8), --jobs-pcd N (default 4).

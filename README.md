@@ -43,11 +43,11 @@ One command from a clean checkout. Linux x86-64 with `git`, `gcc`, `curl`; an NV
 ./reproduce.sh --from-logs   # tables and GIFs from the released run logs only (no simulation, no nuPlan data)
 ```
 
-| Mode | What runs | Download | Time (measured on our machine) |
+| Mode | What runs | Download | Time on our machine |
 |---|---|---|---|
-| full | 780 units × {KMPC, Baseline, ML+SF} + 9 GIF runs | 7.1 GB nuPlan + 8 GB Python environment | ~10–12 h (1 GPU, 4 parallel PC-Diffuser runs, 8 parallel MPC runs × 4 threads) |
-| `--quick` | 9 GIF runs, compared run by run with the released logs | 1.6 GB nuPlan (maps + 2 logs) + 8 GB Python environment + 0.1 GB logs | ~20–30 min |
-| `--from-logs` | analysis only | 0.1 GB logs + small Python env | ~2 min |
+| full | 780 units × {KMPC, Baseline, ML+SF} + 9 GIF runs | 7.1 GB nuPlan + 8 GB Python environment | ~10–12 h, estimated (the registered FINAL run alone took 8.4 h with 5 parallel PC-Diffuser runs on 1 GPU) |
+| `--quick` | 9 GIF runs, compared run by run with the released logs | 1.6 GB nuPlan (maps + 2 logs) + 8 GB Python environment + 0.1 GB logs | 9 min measured with cached downloads; add the first-time download of ~10 GB |
+| `--from-logs` | analysis only | 0.1 GB logs + small Python env | 2 min measured |
 
 Options: `--cpu` (no GPU; PC-Diffuser then runs on the CPU and the full mode takes days), `--jobs-mpc N`,
 `--jobs-pcd N`. Set `NUPLAN_DATA_ROOT` (and `NUPLAN_MAPS_ROOT`) to reuse an existing nuPlan v1.1 copy.
