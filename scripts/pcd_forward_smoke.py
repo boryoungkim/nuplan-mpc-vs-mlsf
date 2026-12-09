@@ -1,6 +1,6 @@
 """PC-Diffuser (ML + CBF safety correction) construction and forward smoke test on this GPU. No nuPlan data.
 
-- loads the local Diffusion Planner HF checkpoint (sha256 checked against baseline_feasibility/PROVENANCE.json)
+- loads the local Diffusion Planner HF checkpoint (sha256 checked against setup/third_party.json)
   into PC-Diffuser's Diffusion_Planner class, strict;
 - runs one forward on a synthetic straight 3-lane input (ego 10 m/s, one car 20 m ahead at 5 m/s) for
   (a) vanilla DP config and (b) the official pc_diffuser.sh flags (lqr_cbf + shield_every_step + selective_CBF);
@@ -37,7 +37,10 @@ from diffusion_planner.utils.config import Config  # noqa: E402
 # Diffusion Planner weights (setup/third_party.json "checkpoint"). The results were produced with the same files at
 # ../baseline_feasibility/checkpoints/diffusion_planner_hf (same sha256); only the default location changed.
 CKPT_DIR = Path(os.environ.get("DP_CKPT_DIR") or ROOT / "checkpoints" / "diffusion_planner_hf")
-PROV = json.loads((ROOT.parent / "baseline_feasibility" / "PROVENANCE.json").read_text())
+# Expected checkpoint hashes. Originally read from ../baseline_feasibility/PROVENANCE.json (outside this repository);
+# the same sha256 values are pinned in setup/third_party.json.
+PROV = {"checkpoints": {f"checkpoints/diffusion_planner_hf/{k}": {"sha256": v} for k, v in
+                        json.loads((ROOT / "setup" / "third_party.json").read_text())["checkpoint"]["files"].items()}}
 
 CBF_DEFAULT = dict(enabled=False, mpc_cbf=False, lqr_cbf=False, lqr_cbf_one_step=False, selective_CBF=False,
                    shield_every_step=False, profile_before_and_after=False, scale_slack=False,

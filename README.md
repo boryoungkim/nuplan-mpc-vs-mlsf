@@ -132,9 +132,10 @@ We trained no model; the ML planner uses the public weights as published.
 
 ## Notes
 
-- After the FINAL run, one frozen file changed: `scripts/pcd_forward_smoke.py` now reads the weights from
-  `checkpoints/` (or `$DP_CKPT_DIR`) instead of a folder outside the repository. The weights are the same file
-  (sha256 `7a441df9…b67d45`, also recorded in every PC-Diffuser run JSON).
+- After the FINAL run, one frozen file changed: `scripts/pcd_forward_smoke.py` read the weights and their expected
+  sha256 from a folder outside the repository. It now reads the weights from `checkpoints/` (or `$DP_CKPT_DIR`) and the
+  hashes from `setup/third_party.json`. The weights are the same file (sha256 `7a441df9…b67d45`, also recorded in
+  every PC-Diffuser run JSON).
 - Some older development scripts and records contain paths of the machine they ran on (`/data/...`,
   `taskset 0-15,32-47`). The FINAL path reads `NUPLAN_DATA_ROOT` / `NUPLAN_MAPS_ROOT` and sets no CPU affinity
   unless `REPRO_CPUSET` is given.
