@@ -1,0 +1,50 @@
+{
+ "_note": "GIF scenes. Illustrations only, not evidence; the tables carry the results. Each scene was picked by the stated rule from the FINAL episodes (manifest order, then registered cell order) on 2026-12-09, after the v4 verdict. All three planners are shown on the same unit.",
+ "scenes": {
+  "S1_brake_616ee9ee": {
+   "token": "2021.09.23.05.28.59_veh-53_00016_00447:616ee9eec05f5877",
+   "condition": {
+    "event": "S1",
+    "level": "L2",
+    "traffic": "reactive",
+    "controller": "common",
+    "threads": "4",
+    "mu": 0.9,
+    "obs_delay_steps": 0,
+    "actuation": "native"
+   },
+   "rule": "S1 lead braking, level L2, base environment (mu 0.9, no added delay): first FINAL scene where Baseline has an at-fault collision and KMPC does not",
+   "title": "S1 lead vehicle brakes hard (L2), dry road"
+  },
+  "S2_cutin_616ee9ee": {
+   "token": "2021.09.23.05.28.59_veh-53_00016_00447:616ee9eec05f5877",
+   "condition": {
+    "event": "S2",
+    "level": "L1",
+    "traffic": "reactive",
+    "controller": "common",
+    "threads": "4",
+    "mu": 0.275,
+    "obs_delay_steps": 0,
+    "actuation": "native"
+   },
+   "rule": "S2 cut-in, any level and environment: first FINAL episode where KMPC has an at-fault collision and PC-Diffuser does not (there is none in the base environment)",
+   "title": "S2 cut-in (L1), low friction μ 0.275"
+  },
+  "S6_route_453cd33f": {
+   "token": "2021.10.05.06.24.06_veh-50_00717_01300:453cd33f4fea530c",
+   "condition": {
+    "event": "none",
+    "level": null,
+    "obs_delay_steps": 0,
+    "actuation": "native",
+    "threads": "4",
+    "mu": 0.9,
+    "controller": "common",
+    "traffic": "reactive"
+   },
+   "rule": "S6 reactive (no injected event): the only FINAL S6 scene where KMPC has an abnormal stop (scene 453cd33f, ambiguous lane at the start)",
+   "title": "S6 no event: KMPC picks a lane that leaves the route"
+  }
+ }
+}

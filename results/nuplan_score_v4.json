@@ -1,0 +1,1152 @@
+{
+ "rows": {
+  "S1-S5": {
+   "pairs": 740,
+   "K": {
+    "score": 0.792687977504068,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 18,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 17,
+     "drivable_area_compliance": 3,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.5311945761665997,
+     "time_to_collision_within_bound": 0.9445945945945946,
+     "speed_limit_compliance": 0.9870718604176492,
+     "ego_is_comfortable": 0.772972972972973
+    }
+   },
+   "P": {
+    "score": 0.8053570973662055,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 10,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 6,
+     "drivable_area_compliance": 4,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.5410314286766514,
+     "time_to_collision_within_bound": 0.9797297297297297,
+     "speed_limit_compliance": 0.9819487289785926,
+     "ego_is_comfortable": 0.7472972972972973
+    }
+   },
+   "sign_test": {
+    "K_higher": 453,
+    "P_higher": 261,
+    "tied": 26,
+    "p_two_sided": 6.43628443253769e-13
+   },
+   "mean_diff": -0.012669119862137411,
+   "diff_se": 0.006046004104497218
+  },
+  "S1": {
+   "pairs": 160,
+   "K": {
+    "score": 0.8237792373176365,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 4,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 4,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.6061119715440387,
+     "time_to_collision_within_bound": 0.95625,
+     "speed_limit_compliance": 0.987757490193419,
+     "ego_is_comfortable": 0.81875
+    }
+   },
+   "P": {
+    "score": 0.8080836301634595,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 2,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 2,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.6038462528671672,
+     "time_to_collision_within_bound": 0.95,
+     "speed_limit_compliance": 0.9846622406756568,
+     "ego_is_comfortable": 0.6625
+    }
+   },
+   "sign_test": {
+    "K_higher": 115,
+    "P_higher": 35,
+    "tied": 10,
+    "p_two_sided": 3.768666600087514e-11
+   },
+   "mean_diff": 0.01569560715417701,
+   "diff_se": 0.009574282057770684
+  },
+  "S2": {
+   "pairs": 120,
+   "K": {
+    "score": 0.6924206944213903,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 13,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 13,
+     "drivable_area_compliance": 2,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.5868951089473524,
+     "time_to_collision_within_bound": 0.8,
+     "speed_limit_compliance": 0.9872044364568382,
+     "ego_is_comfortable": 0.49166666666666664
+    }
+   },
+   "P": {
+    "score": 0.8164016868625994,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 0,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.6103136963902064,
+     "time_to_collision_within_bound": 1.0,
+     "speed_limit_compliance": 0.9735479602959729,
+     "ego_is_comfortable": 0.5583333333333333
+    }
+   },
+   "sign_test": {
+    "K_higher": 14,
+    "P_higher": 98,
+    "tied": 8,
+    "p_two_sided": 1.0755959672248348e-16
+   },
+   "mean_diff": -0.12398099244120905,
+   "diff_se": 0.02274427546185172
+  },
+  "S3": {
+   "pairs": 140,
+   "K": {
+    "score": 0.8012065184038878,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 0,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.4296141108765852,
+     "time_to_collision_within_bound": 1.0,
+     "speed_limit_compliance": 0.9892370064483911,
+     "ego_is_comfortable": 0.8571428571428571
+    }
+   },
+   "P": {
+    "score": 0.7683266440580385,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 3,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 3,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.42838221406800137,
+     "time_to_collision_within_bound": 0.9714285714285714,
+     "speed_limit_compliance": 0.982499664266077,
+     "ego_is_comfortable": 0.7642857142857142
+    }
+   },
+   "sign_test": {
+    "K_higher": 117,
+    "P_higher": 23,
+    "tied": 0,
+    "p_two_sided": 2.3310651653913926e-16
+   },
+   "mean_diff": 0.032879874345849235,
+   "diff_se": 0.010968460718239441
+  },
+  "S4": {
+   "pairs": 160,
+   "K": {
+    "score": 0.8473363471538464,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 1,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 1,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.6442708880095079,
+     "time_to_collision_within_bound": 0.95625,
+     "speed_limit_compliance": 0.9808817786035008,
+     "ego_is_comfortable": 0.85
+    }
+   },
+   "P": {
+    "score": 0.8466110660850499,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 4,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 4,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.6516370745659987,
+     "time_to_collision_within_bound": 1.0,
+     "speed_limit_compliance": 0.9822375778350747,
+     "ego_is_comfortable": 0.85625
+    }
+   },
+   "sign_test": {
+    "K_higher": 97,
+    "P_higher": 55,
+    "tied": 8,
+    "p_two_sided": 0.0008246821059034405
+   },
+   "mean_diff": 0.0007252810687965242,
+   "diff_se": 0.013137478066452133
+  },
+  "S5": {
+   "pairs": 160,
+   "K": {
+    "score": 0.7746950870653875,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 0,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.39030837648945044,
+     "time_to_collision_within_bound": 0.98125,
+     "speed_limit_compliance": 0.9905823776497367,
+     "ego_is_comfortable": 0.7875
+    }
+   },
+   "P": {
+    "score": 0.7854948003724578,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 1,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 1,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.4142173205941912,
+     "time_to_collision_within_bound": 0.98125,
+     "speed_limit_compliance": 0.9847648765604623,
+     "ego_is_comfortable": 0.85
+    }
+   },
+   "sign_test": {
+    "K_higher": 110,
+    "P_higher": 50,
+    "tied": 0,
+    "p_two_sided": 2.388213447098244e-06
+   },
+   "mean_diff": -0.010799713307070344,
+   "diff_se": 0.007939649587845727
+  },
+  "S6 R": {
+   "pairs": 20,
+   "K": {
+    "score": 0.9412201043235462,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 0,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.9308523736410884,
+     "time_to_collision_within_bound": 0.95,
+     "speed_limit_compliance": 0.9638149502428243,
+     "ego_is_comfortable": 0.9
+    }
+   },
+   "P": {
+    "score": 0.9540078198373325,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 0,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.8899577799873724,
+     "time_to_collision_within_bound": 1.0,
+     "speed_limit_compliance": 0.9785840543651144,
+     "ego_is_comfortable": 0.95
+    }
+   },
+   "sign_test": {
+    "K_higher": 12,
+    "P_higher": 5,
+    "tied": 3,
+    "p_two_sided": 0.143463134765625
+   },
+   "mean_diff": -0.012787715513786291,
+   "diff_se": 0.023921586163687714
+  },
+  "S6 NR": {
+   "pairs": 20,
+   "K": {
+    "score": 0.9051577478084294,
+    "metric_set": [
+     "nonreactive"
+    ],
+    "zeroed": 0,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.924035328398399,
+     "time_to_collision_within_bound": 0.9,
+     "speed_limit_compliance": 0.9655868307357188,
+     "ego_is_comfortable": 0.75
+    }
+   },
+   "P": {
+    "score": 0.8853350806837026,
+    "metric_set": [
+     "nonreactive"
+    ],
+    "zeroed": 1,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 1,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.932957122193913,
+     "time_to_collision_within_bound": 0.9,
+     "speed_limit_compliance": 0.9779058676306662,
+     "ego_is_comfortable": 0.75
+    }
+   },
+   "sign_test": {
+    "K_higher": 13,
+    "P_higher": 5,
+    "tied": 2,
+    "p_two_sided": 0.09625244140625
+   },
+   "mean_diff": 0.019822667124726825,
+   "diff_se": 0.061199243274879314
+  },
+  "전체 R (S1-S6)": {
+   "pairs": 760,
+   "K": {
+    "score": 0.796596717683528,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 18,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 17,
+     "drivable_area_compliance": 3,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.5417118866264546,
+     "time_to_collision_within_bound": 0.9447368421052632,
+     "speed_limit_compliance": 0.98645983646568,
+     "ego_is_comfortable": 0.7763157894736842
+    }
+   },
+   "P": {
+    "score": 0.8092689584838667,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 10,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 6,
+     "drivable_area_compliance": 4,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.5502137010795652,
+     "time_to_collision_within_bound": 0.9802631578947368,
+     "speed_limit_compliance": 0.9818601849098169,
+     "ego_is_comfortable": 0.7526315789473684
+    }
+   },
+   "sign_test": {
+    "K_higher": 465,
+    "P_higher": 266,
+    "tied": 29,
+    "p_two_sided": 1.726359101495706e-13
+   },
+   "mean_diff": -0.012672240800338698,
+   "diff_se": 0.005918725735503357
+  }
+ },
+ "by_env": {
+  "기준": {
+   "pairs": 185,
+   "K": {
+    "score": 0.8133988203880089,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 0,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.5312431163671066,
+     "time_to_collision_within_bound": 0.9675675675675676,
+     "speed_limit_compliance": 0.9881900347418012,
+     "ego_is_comfortable": 0.7837837837837838
+    }
+   },
+   "P": {
+    "score": 0.8100025984594373,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 1,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 1,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.5406490700862854,
+     "time_to_collision_within_bound": 1.0,
+     "speed_limit_compliance": 0.9819842923764985,
+     "ego_is_comfortable": 0.7027027027027027
+    }
+   },
+   "sign_test": {
+    "K_higher": 117,
+    "P_higher": 62,
+    "tied": 6,
+    "p_two_sided": 4.785355636539689e-05
+   },
+   "mean_diff": 0.0033962219285716536,
+   "diff_se": 0.007728766650934816
+  },
+  "저마찰": {
+   "pairs": 185,
+   "K": {
+    "score": 0.7638879336625707,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 12,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 11,
+     "drivable_area_compliance": 1,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.5306875712151375,
+     "time_to_collision_within_bound": 0.8918918918918919,
+     "speed_limit_compliance": 0.9875087406950392,
+     "ego_is_comfortable": 0.8594594594594595
+    }
+   },
+   "P": {
+    "score": 0.8062133246214679,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 7,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 6,
+     "drivable_area_compliance": 1,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.5483494595073264,
+     "time_to_collision_within_bound": 0.9297297297297298,
+     "speed_limit_compliance": 0.9819842923764985,
+     "ego_is_comfortable": 0.9567567567567568
+    }
+   },
+   "sign_test": {
+    "K_higher": 102,
+    "P_higher": 75,
+    "tied": 8,
+    "p_two_sided": 0.050360539517611935
+   },
+   "mean_diff": -0.04232539095889719,
+   "diff_se": 0.01755746933684691
+  },
+  "관측지연": {
+   "pairs": 185,
+   "K": {
+    "score": 0.7900467764563017,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 5,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 5,
+     "drivable_area_compliance": 1,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.5309636581352684,
+     "time_to_collision_within_bound": 0.9567567567567568,
+     "speed_limit_compliance": 0.9881286804677646,
+     "ego_is_comfortable": 0.7081081081081081
+    }
+   },
+   "P": {
+    "score": 0.8033930463428804,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 1,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 1,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.5378590985794439,
+     "time_to_collision_within_bound": 0.9945945945945946,
+     "speed_limit_compliance": 0.9819702840750291,
+     "ego_is_comfortable": 0.6702702702702703
+    }
+   },
+   "sign_test": {
+    "K_higher": 119,
+    "P_higher": 60,
+    "tied": 6,
+    "p_two_sided": 1.2284676965180215e-05
+   },
+   "mean_diff": -0.013346269886578803,
+   "diff_se": 0.011185423873846708
+  },
+  "구동지연": {
+   "pairs": 185,
+   "K": {
+    "score": 0.8034183795093911,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 1,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 1,
+     "drivable_area_compliance": 1,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.5318839589488862,
+     "time_to_collision_within_bound": 0.9621621621621622,
+     "speed_limit_compliance": 0.9844599857659916,
+     "ego_is_comfortable": 0.7405405405405405
+    }
+   },
+   "P": {
+    "score": 0.8018194200410365,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 1,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 1,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.5372680865335503,
+     "time_to_collision_within_bound": 0.9945945945945946,
+     "speed_limit_compliance": 0.9818560470863446,
+     "ego_is_comfortable": 0.6594594594594595
+    }
+   },
+   "sign_test": {
+    "K_higher": 115,
+    "P_higher": 64,
+    "tied": 6,
+    "p_two_sided": 0.0001696452103831031
+   },
+   "mean_diff": 0.0015989594683546889,
+   "diff_se": 0.009319168405205872
+  }
+ },
+ "by_level": {
+  "S1L1": {
+   "pairs": 80,
+   "K": {
+    "score": 0.8600634484320502,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 0,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.6053672267012522,
+     "time_to_collision_within_bound": 1.0,
+     "speed_limit_compliance": 0.9897947603516355,
+     "ego_is_comfortable": 0.8875
+    }
+   },
+   "P": {
+    "score": 0.8387298241815436,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 0,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.6112283913913771,
+     "time_to_collision_within_bound": 0.975,
+     "speed_limit_compliance": 0.984633807486953,
+     "ego_is_comfortable": 0.775
+    }
+   },
+   "sign_test": {
+    "K_higher": 59,
+    "P_higher": 17,
+    "tied": 4,
+    "p_two_sided": 1.3968718113140024e-06
+   },
+   "mean_diff": 0.02133362425050661,
+   "diff_se": 0.011213151294678602
+  },
+  "S1L2": {
+   "pairs": 80,
+   "K": {
+    "score": 0.7874950262032229,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 4,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 4,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.6068567163868254,
+     "time_to_collision_within_bound": 0.9125,
+     "speed_limit_compliance": 0.9857202200352024,
+     "ego_is_comfortable": 0.75
+    }
+   },
+   "P": {
+    "score": 0.7774374361453754,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 2,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 2,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.5964641143429573,
+     "time_to_collision_within_bound": 0.925,
+     "speed_limit_compliance": 0.9846906738643607,
+     "ego_is_comfortable": 0.55
+    }
+   },
+   "sign_test": {
+    "K_higher": 56,
+    "P_higher": 18,
+    "tied": 6,
+    "p_two_sided": 1.1091146210557397e-05
+   },
+   "mean_diff": 0.010057590057847409,
+   "diff_se": 0.015570763821548293
+  },
+  "S2L1": {
+   "pairs": 60,
+   "K": {
+    "score": 0.763649475607158,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 2,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 2,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.5958844260605808,
+     "time_to_collision_within_bound": 0.9,
+     "speed_limit_compliance": 0.9869656685573475,
+     "ego_is_comfortable": 0.5333333333333333
+    }
+   },
+   "P": {
+    "score": 0.8297852733150287,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 0,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.6161316007838,
+     "time_to_collision_within_bound": 1.0,
+     "speed_limit_compliance": 0.9739765922803648,
+     "ego_is_comfortable": 0.65
+    }
+   },
+   "sign_test": {
+    "K_higher": 9,
+    "P_higher": 47,
+    "tied": 4,
+    "p_two_sided": 2.571572048082338e-07
+   },
+   "mean_diff": -0.06613579770787074,
+   "diff_se": 0.02193088553115355
+  },
+  "S2L2": {
+   "pairs": 60,
+   "K": {
+    "score": 0.6211919132356227,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 11,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 11,
+     "drivable_area_compliance": 2,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.5779057918341242,
+     "time_to_collision_within_bound": 0.7,
+     "speed_limit_compliance": 0.9874432043563288,
+     "ego_is_comfortable": 0.45
+    }
+   },
+   "P": {
+    "score": 0.8030181004101701,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 0,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.6044957919966127,
+     "time_to_collision_within_bound": 1.0,
+     "speed_limit_compliance": 0.973119328311581,
+     "ego_is_comfortable": 0.4666666666666667
+    }
+   },
+   "sign_test": {
+    "K_higher": 5,
+    "P_higher": 51,
+    "tied": 4,
+    "p_two_sided": 1.170292474039769e-10
+   },
+   "mean_diff": -0.18182618717454738,
+   "diff_se": 0.03863100054812477
+  },
+  "S3L1": {
+   "pairs": 72,
+   "K": {
+    "score": 0.8015633461864713,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 0,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.4289294805590705,
+     "time_to_collision_within_bound": 1.0,
+     "speed_limit_compliance": 0.9895359784914913,
+     "ego_is_comfortable": 0.8611111111111112
+    }
+   },
+   "P": {
+    "score": 0.7683463937345888,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 2,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 2,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.42601271429704224,
+     "time_to_collision_within_bound": 0.9722222222222222,
+     "speed_limit_compliance": 0.9829857847031305,
+     "ego_is_comfortable": 0.7916666666666666
+    }
+   },
+   "sign_test": {
+    "K_higher": 58,
+    "P_higher": 14,
+    "tied": 0,
+    "p_two_sided": 1.6464300115968573e-07
+   },
+   "mean_diff": 0.033216952451882456,
+   "diff_se": 0.016641151858610533
+  },
+  "S3L2": {
+   "pairs": 68,
+   "K": {
+    "score": 0.8008287007517406,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 0,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.43033901356571846,
+     "time_to_collision_within_bound": 1.0,
+     "speed_limit_compliance": 0.9889204478145203,
+     "ego_is_comfortable": 0.8529411764705882
+    }
+   },
+   "P": {
+    "score": 0.7683057326358089,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 1,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 1,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.4308910961784287,
+     "time_to_collision_within_bound": 0.9705882352941176,
+     "speed_limit_compliance": 0.9819849485091969,
+     "ego_is_comfortable": 0.7352941176470589
+    }
+   },
+   "sign_test": {
+    "K_higher": 59,
+    "P_higher": 9,
+    "tied": 0,
+    "p_two_sided": 3.914123197106857e-10
+   },
+   "mean_diff": 0.0325229681159317,
+   "diff_se": 0.01425270727853122
+  },
+  "S4L1": {
+   "pairs": 80,
+   "K": {
+    "score": 0.8738352403169705,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 1,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 1,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.78432782855599,
+     "time_to_collision_within_bound": 0.9375,
+     "speed_limit_compliance": 0.9711811755728945,
+     "ego_is_comfortable": 0.8125
+    }
+   },
+   "P": {
+    "score": 0.8758765530789597,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 4,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 4,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.7858213769531458,
+     "time_to_collision_within_bound": 1.0,
+     "speed_limit_compliance": 0.9794088045291538,
+     "ego_is_comfortable": 0.9375
+    }
+   },
+   "sign_test": {
+    "K_higher": 43,
+    "P_higher": 33,
+    "tied": 4,
+    "p_two_sided": 0.3018724904870077
+   },
+   "mean_diff": -0.0020413127619892542,
+   "diff_se": 0.024634202206330332
+  },
+  "S4L2": {
+   "pairs": 80,
+   "K": {
+    "score": 0.8208374539907224,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 0,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.504213947463026,
+     "time_to_collision_within_bound": 0.975,
+     "speed_limit_compliance": 0.9905823816341072,
+     "ego_is_comfortable": 0.8875
+    }
+   },
+   "P": {
+    "score": 0.81734557909114,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 0,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.5174527721788518,
+     "time_to_collision_within_bound": 1.0,
+     "speed_limit_compliance": 0.9850663511409956,
+     "ego_is_comfortable": 0.775
+    }
+   },
+   "sign_test": {
+    "K_higher": 54,
+    "P_higher": 22,
+    "tied": 4,
+    "p_two_sided": 0.0003129786008370501
+   },
+   "mean_diff": 0.0034918748995823026,
+   "diff_se": 0.009365099018916074
+  },
+  "S5L1": {
+   "pairs": 80,
+   "K": {
+    "score": 0.7960245973515879,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 0,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.45231281213079594,
+     "time_to_collision_within_bound": 0.9875,
+     "speed_limit_compliance": 0.990582374242857,
+     "ego_is_comfortable": 0.7875
+    }
+   },
+   "P": {
+    "score": 0.8118861548190095,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 0,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.4727568706778363,
+     "time_to_collision_within_bound": 0.9875,
+     "speed_limit_compliance": 0.9847235309287428,
+     "ego_is_comfortable": 0.875
+    }
+   },
+   "sign_test": {
+    "K_higher": 56,
+    "P_higher": 24,
+    "tied": 0,
+    "p_two_sided": 0.0004515172719148107
+   },
+   "mean_diff": -0.01586155746742157,
+   "diff_se": 0.009643374923315585
+  },
+  "S5L2": {
+   "pairs": 80,
+   "K": {
+    "score": 0.7533655767791869,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 0,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 0,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.328303940848105,
+     "time_to_collision_within_bound": 0.975,
+     "speed_limit_compliance": 0.9905823810566164,
+     "ego_is_comfortable": 0.7875
+    }
+   },
+   "P": {
+    "score": 0.7591034459259061,
+    "metric_set": [
+     "reactive"
+    ],
+    "zeroed": 1,
+    "mult_fail": {
+     "no_ego_at_fault_collisions": 1,
+     "drivable_area_compliance": 0,
+     "ego_is_making_progress": 0,
+     "driving_direction_compliance": 0
+    },
+    "wavg_mean": {
+     "ego_progress_along_expert_route": 0.3556777705105461,
+     "time_to_collision_within_bound": 0.975,
+     "speed_limit_compliance": 0.9848062221921817,
+     "ego_is_comfortable": 0.825
+    }
+   },
+   "sign_test": {
+    "K_higher": 54,
+    "P_higher": 26,
+    "tied": 0,
+    "p_two_sided": 0.0023245412880887038
+   },
+   "mean_diff": -0.00573786914671912,
+   "diff_se": 0.012653248478736613
+  }
+ },
+ "post_hoc": {
+  "n": 740,
+  "diff": -0.012669119862137479,
+  "s2_kmpc_collision": {
+   "pairs": 13,
+   "contrib": -0.01350966676067539
+  },
+  "scene_453cd33f": {
+   "pairs": 24,
+   "contrib": -0.0048699397519937765
+  },
+  "rest": {
+   "pairs": 703,
+   "K": 0.8074101124551188,
+   "P": 0.8013990738756117
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "_note": "Upstream code is cloned at these commits by setup/setup_env.sh, not copied into this repository (PC-Diffuser has no licence file; pred2plan is BSD-3-Clause; nuplan-devkit and tuplan_garage are Apache-2.0). Nothing in them is edited: the adaptations are in envctl/*_shims.py and mpc_plus/patches.py.",
+ "repos": [
+  {"name": "nuplan-devkit", "url": "https://github.com/motional/nuplan-devkit.git",
+   "commit": "e9241677997dd86bfc0bcd44817ab04fe631405b", "editable_install": true},
+  {"name": "tuplan_garage", "url": "https://github.com/autonomousvision/tuplan_garage.git",
+   "commit": "b51d5d04fac1bd4389653b9ab2ff73ea88f435a3", "editable_install": true},
+  {"name": "pred2plan", "url": "https://github.com/aumovio/pred2plan.git",
+   "commit": "2779f47ba3c4ce26aed1ce5efb1649aea0d78ee6"},
+  {"name": "PC-Diffuser", "url": "https://github.com/Eugene29/PC-Diffuser.git",
+   "commit": "041efe4d4d9be178cf6347c9c880e00f772270d9",
+   "submodules": {"diffusion-planner-cbf": "986e675ed582783948b4d86364ffee021bbcf17f",
+                  "nuplan-devkit": "335637002af3230067d3e63a16a6bbe99a5eb903"}}
+ ],
+ "checkpoint": {
+  "_note": "Diffusion Planner weights used by PC-Diffuser (ML+SF). Public, MIT licence; not trained or fine-tuned by us.",
+  "hf_repo": "ZhengYinan2001/Diffusion-Planner", "revision": "ae5baf1c57229c53f6309332df960ae27d35333f",
+  "dir": "checkpoints/diffusion_planner_hf",
+  "files": {"model.pth": "7a441df91ebe1c912d8262010c40486da24f425f757e2b4228072e251ab67d45",
+            "args.json": "7e62b89a50953f133d55484777e54490f7f24e58feec1efcf696bcc7b91bdf10"}
+ }
+}

@@ -1,10 +1,19 @@
-.venv/
-build/
-third_party/
-out/
+# built or downloaded by setup/setup_env.sh, setup/fetch_nuplan.py, repro/
+/.venv
+/build
+/third_party
+/checkpoints
+/data
+/runs
+# development outputs of the original working copy (not part of the release)
+/out
+/presentation
 __pycache__/
 .pytest_cache/
 *.pyc
 SCMPCC_*.c
 SCMPCC_*.so
-presentation/
+/.venv-analysis
+/released
+/reproduced
+/downloads

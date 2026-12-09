@@ -12,6 +12,7 @@ Functional test only; the synthetic input is not a nuPlan scene.
 """
 import hashlib
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -33,7 +34,9 @@ import nuplan.planning.simulation.controller.tracker.action_replay_tracker as ar
 from diffusion_planner.model.diffusion_planner import Diffusion_Planner  # noqa: E402
 from diffusion_planner.utils.config import Config  # noqa: E402
 
-CKPT_DIR = ROOT.parent / "baseline_feasibility" / "checkpoints" / "diffusion_planner_hf"
+# Diffusion Planner weights (setup/third_party.json "checkpoint"). The results were produced with the same files at
+# ../baseline_feasibility/checkpoints/diffusion_planner_hf (same sha256); only the default location changed.
+CKPT_DIR = Path(os.environ.get("DP_CKPT_DIR") or ROOT / "checkpoints" / "diffusion_planner_hf")
 PROV = json.loads((ROOT.parent / "baseline_feasibility" / "PROVENANCE.json").read_text())
 
 CBF_DEFAULT = dict(enabled=False, mpc_cbf=False, lqr_cbf=False, lqr_cbf_one_step=False, selective_CBF=False,
