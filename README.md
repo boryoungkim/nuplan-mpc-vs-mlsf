@@ -22,8 +22,8 @@ S1–S5 pooled, 740 pairs. Full tables with per-event and per-environment rows: 
 | ML+SF (PC-Diffuser) | 6 | 0.539 | 187 | 4 | 16 | 0.805 |
 
 - Registered gate (KMPC vs ML+SF, frozen rule): `results/gate_v4.md`, `results/gate_v4.json`. Verdict FAIL.
-- Report only (decided after the verdict): Baseline row (`results/table_3way.*`), nuPlan score
-  (`results/nuplan_score_v4.*`), GIFs.
+- Report only, registered before the run: sign tests, per-environment rows, S6 log replay, nuPlan score
+  (`results/nuplan_score_v4.*`). Added after the verdict: the Baseline row (`results/table_3way.*`) and the GIFs.
 - One row per episode and planner: `results/episodes.csv`.
 
 | S1 lead brakes: Baseline collides | S2 cut-in, low friction: KMPC collides | S6 no event: KMPC leaves the route and stops |
@@ -45,8 +45,8 @@ One command from a clean checkout. Linux x86-64 with `git`, `gcc`, `curl`; an NV
 
 | Mode | What runs | Download | Time (measured on our machine) |
 |---|---|---|---|
-| full | 780 units × {KMPC, Baseline, ML+SF} + 9 GIF runs | ~7 GB nuPlan + ~6 GB Python wheels | ~10–12 h (1 GPU, 4 parallel PC-Diffuser runs, 8 parallel MPC runs × 4 threads) |
-| `--quick` | 9 GIF runs, compared run by run with the released logs | ~0.2 GB nuPlan + wheels + 0.1 GB logs | ~20–30 min |
+| full | 780 units × {KMPC, Baseline, ML+SF} + 9 GIF runs | 7.1 GB nuPlan + 8 GB Python environment | ~10–12 h (1 GPU, 4 parallel PC-Diffuser runs, 8 parallel MPC runs × 4 threads) |
+| `--quick` | 9 GIF runs, compared run by run with the released logs | 1.6 GB nuPlan (maps + 2 logs) + 8 GB Python environment + 0.1 GB logs | ~20–30 min |
 | `--from-logs` | analysis only | 0.1 GB logs + small Python env | ~2 min |
 
 Options: `--cpu` (no GPU; PC-Diffuser then runs on the CPU and the full mode takes days), `--jobs-mpc N`,
@@ -93,8 +93,8 @@ Tests (no nuPlan data needed): `.venv/bin/python -m pytest -q tests/` (118 tests
 The tag `prereg/nuplan-mpc-vs-mlsf/v4` is on commit `c7ab85c` (2026-12-05 12:17:53 +09:00). The first FINAL run
 started at 12:18:36 (`protocol/usage/nuplan-mpc-vs-mlsf-v4.jsonl`, 1,560 runs, all `ok`). Earlier registrations
 (v1–v3.1) and their change notes are kept in `protocol/` with their own tags; each change is a new version, and
-none is overwritten. Decided after the verdict, report only: the Baseline row, the nuPlan score tables, the English
-summary tables and the GIF scenes.
+none is overwritten. Added after the verdict, report only: the Baseline row and the GIF scenes. The English tables
+(`results/tables.md`) only reformat the registered and report-only numbers.
 
 ## Repository layout
 
