@@ -1,5 +1,5 @@
 {
- "_note": "Run logs behind every table and GIF (built from the registered FINAL run, the Baseline reference run and the GIF re-runs). Release asset of this repository; fetched by setup/fetch_logs.py.",
+ "_note": "Run logs behind every table and GIF (built from the registered Validation-set run of Ver3 and PC-Diffuser, the Baseline reference run and the GIF re-runs). Release asset of this repository; fetched by setup/fetch_logs.py.",
  "asset": "final_v4_runs.tar.xz",
  "url": "https://github.com/boryoungkim/nuplan-mpc-vs-mlsf/releases/download/v1.0/final_v4_runs.tar.xz",
  "bytes": 101844412,

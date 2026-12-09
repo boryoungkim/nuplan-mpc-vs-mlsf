@@ -1,4 +1,4 @@
-"""repro/run.py must run exactly the registered FINAL stage (protocol/prereg_v4.json) with the registered settings."""
+"""repro/run.py must run exactly the registered Validation set (stage final of protocol/prereg_v4.json) with the registered settings."""
 import json
 import sys
 from pathlib import Path

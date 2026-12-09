@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Run the simulations behind every table and GIF, one process per run, resumable.
 
-Run sets (all on the 20 FINAL scenes of protocol/v31/manifests/final_A_v31.json, seed 0, rep 0):
-  final     KMPC lane-keep Ver4 (planner kmpc) and PC-Diffuser + safety filter (planner pcd): the registered FINAL stage
+Run sets (all on the 20 Validation-set scenes of protocol/v31/manifests/final_A_v31.json, seed 0, rep 0):
+  final     Ver3 (planner key kmpc) and PC-Diffuser (planner key pcd): the Validation set = registration stage "final"
             of protocol/prereg_v4.json = 20 scenes x 42 cells minus the geometry exclusions = 780 runs per planner.
-  baseline  defect-fix MPC (pred2plan MPCC + pred_raw, no_reverse, fail_stop2; mpc_plus/patches.py) on the same 780
-            units. Reference row, run after the v4 verdict.
+  baseline  Baseline = pred2plan MPCC with 3 defect fixes (pred_raw, no_reverse, fail_stop2; mpc_plus/patches.py) on
+            the same 780 units. Reference row, run after the Validation Gate verdict.
   gif       the 3 GIF scenes x 3 planners again, saving the full simulation history (repro/dump_run.py) and the map.
 
 Each run uses the frozen v4 settings without the registration's bookkeeping (no preflight, no usage record):
-scripts/formal_run_v3.py in development mode with the registered manifest, event geometry (v301) and KMPC settings.
+scripts/formal_run_v3.py in development mode with the registered manifest, event geometry (v301) and Ver3 settings.
 These are the same planner code and arguments as the registered runs; tests/test_repro_jobs.py checks that the job
 list equals the registered stage.
 
@@ -52,7 +52,7 @@ def registration():
 
 
 def final_units():
-    """(token, condition) of the registered FINAL stage, in registered order (= scripts/run_stage_v3.jobs_for)."""
+    """(token, condition) of the Validation set (stage final), in registered order (= scripts/run_stage_v3.jobs_for)."""
     reg, st, manifest = registration()
     man = json.loads((ROOT / manifest).read_text())
     out = []
@@ -114,7 +114,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--set", nargs="+", default=["final", "baseline", "gif"], choices=["final", "baseline", "gif"])
     ap.add_argument("--runs", default=str(ROOT / "runs"))
-    ap.add_argument("--jobs-mpc", type=int, default=8, help="parallel MPC runs (KMPC, Baseline), 4 threads each")
+    ap.add_argument("--jobs-mpc", type=int, default=8, help="parallel MPC runs (Ver3, Baseline), 4 threads each")
     ap.add_argument("--jobs-pcd", type=int, default=4, help="parallel PC-Diffuser runs on the GPU")
     ap.add_argument("--cpu", action="store_true", help="no GPU: PC-Diffuser on the CPU (needs setup_env.sh --cpu)")
     ap.add_argument("--only", nargs="*", default=None, help="run only jobs whose output name contains one of these")

@@ -2,11 +2,11 @@
 """Download only the nuPlan files this repository uses, straight out of the official zips (HTTP range requests).
 
 nuPlan may not be redistributed, so it is not in this repository. The official val zip is 97 GB; this script reads
-the zip's index over HTTP and pulls only the 20 FINAL logs listed in setup/data_logs.json plus the maps
+the zip's index over HTTP and pulls only the 20 Validation-set logs listed in setup/data_logs.json plus the maps
 (7.1 GB after extraction). Standard library only: it runs with the system python3, before the venv exists.
 By downloading you accept the nuPlan dataset terms (https://www.nuplan.org, non-commercial use).
 
-    python3 setup/fetch_nuplan.py --dest data/nuplan             # maps + FINAL logs
+    python3 setup/fetch_nuplan.py --dest data/nuplan             # maps + Validation-set logs
     python3 setup/fetch_nuplan.py --dest data/nuplan --dry-run   # list only
 
 Result layout (= NUPLAN_DATA_ROOT):

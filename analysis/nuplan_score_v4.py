@@ -1,4 +1,5 @@
-"""Report only: nuPlan closed-loop score on the FINAL v4 runs (KMPC lane-keep Ver4 vs PC-Diffuser).
+"""Report only: nuPlan closed-loop score on the Validation set, Ver3 vs PC-Diffuser (names as in the final presentation;
+Ver3 = planner key `kmpc`, the registration's "KMPC lane-keep Ver4"; JSON keys K = Ver3, P = PC-Diffuser).
 
     .venv/bin/python analysis/nuplan_score_v4.py --runs runs/final --out results/nuplan_score_v4   # writes .md/.json
 
@@ -8,7 +9,7 @@ nuPlan's WeightedAverageMetricAggregator._compute_scenario_score: product of the
 x weighted mean of (ego_progress_along_expert_route 5, time_to_collision_within_bound 5, speed_limit_compliance 4,
 ego_is_comfortable 2). Reactive cells use the closed_loop_reactive_agents set (CLS-R), S6 NR the nonreactive one
 (CLS-NR). nuPlan's final score = scenario-count weighted mean of scenario-type means = plain mean over runs.
-Episodes and pairs = the registered FINAL set of scripts/final_gate_v4.py (740 S1-S5 pairs + S6 R 20 + S6 NR 20).
+Cases = the registered Validation set of scripts/final_gate_v4.py (740 S1-S5 cases + S6 R 20 + S6 NR 20).
 Not part of the registered gate. Recomputes nothing: reads the stored metric scores only.
 """
 import argparse
@@ -23,7 +24,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 import final_gate_v4 as G  # noqa: E402
 
-RUNS = None   # set by main(): directory with the FINAL run JSONs
+RUNS = None   # set by main(): directory with the Validation-set run JSONs
 OUT = None    # set by main(): output path without suffix
 MULT = ("no_ego_at_fault_collisions", "drivable_area_compliance", "ego_is_making_progress",
         "driving_direction_compliance")
@@ -76,14 +77,14 @@ def summarize(eps):
 def main():
     global RUNS, OUT
     ap = argparse.ArgumentParser()
-    ap.add_argument("--runs", required=True, help="directory with kmpc_*/pcd_* FINAL run JSONs")
+    ap.add_argument("--runs", required=True, help="directory with kmpc_*/pcd_* Validation-set run JSONs")
     ap.add_argument("--out", required=True, help="output path without suffix (.md and .json are written)")
     a = ap.parse_args()
     RUNS, OUT = Path(a.runs), Path(a.out)
     reg = json.loads((ROOT / "protocol/prereg_v4.json").read_text())
     eps = G.registered_episodes(reg, RUNS)
     fails = [(e["token"], e["cell"], k) for e in eps for k in ("K", "P") if e[k] is None or e[k]["fail"]]
-    assert not fails, fails          # every FINAL run is status ok, so every pair has a stored score
+    assert not fails, fails          # every Validation-set run is status ok, so every pair has a stored score
     R = [e for e in eps if e["traffic"] == "reactive"]
     rows = {"S1-S5": summarize([e for e in R if e["event"] != "none"])}
     for ev in ("S1", "S2", "S3", "S4", "S5"):
@@ -107,11 +108,11 @@ def main():
     OUT.with_suffix(".json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
 
     f3 = lambda v: f"{v:.3f}"  # noqa: E731
-    L = ["# FINAL v4 — nuPlan 점수 (보고용, 판정에 안 씀)", "",
-         "값 = KMPC 차로 유지 Ver4 / PC-Diffuser. 점수는 0–1 (nuPlan 리더보드는 ×100으로 표기).", "",
+    L = ["# Validation set — nuPlan 점수 (보고용, 판정에 안 씀)", "",
+         "값 = Ver3 / PC-Diffuser. 점수는 0–1 (nuPlan 리더보드는 ×100으로 표기).", "",
          "점수 = 각 실행의 nuPlan scenario score 평균. 반응형 칸은 CLS-R 지표 세트, S6 NR은 CLS-NR 세트.",
-         "짝 = gate와 같은 FINAL 등록 짝 (S1–S5 740, S6 R 20, S6 NR 20).", "",
-         "| 범위 | 짝 | nuPlan 점수 | 차이 K−P (±SE) | 짝별 K 높음 / P 높음 / 같음 | 부호검정 p | 0점 실행 |",
+         "case = Validation Gate와 같은 등록 case (S1–S5 740, S6 R 20, S6 NR 20).", "",
+         "| 범위 | case | nuPlan 점수 | 차이 Ver3−PC-D (±SE) | case별 Ver3 높음 / PC-D 높음 / 같음 | 부호검정 p | 0점 실행 |",
          "|---|---|---|---|---|---|---|"]
 
     def line(name, v):
@@ -129,19 +130,19 @@ def main():
         L.append(f"| {k} | " + " | ".join(f"{v['K']['mult_fail'][m]} / {v['P']['mult_fail'][m]}" for m in MULT)
                  + " | " + " | ".join(f"{f3(v['K']['wavg_mean'][m])} / {f3(v['P']['wavg_mean'][m])}" for m in WAVG)
                  + " |")
-    L += ["", "## 환경별 (S1–S5)", "",
-          "| 환경 | 짝 | nuPlan 점수 | 차이 K−P (±SE) | 짝별 K 높음 / P 높음 / 같음 | 부호검정 p | 0점 실행 |",
+    L += ["", "## 랜덤 도로 환경별 (S1–S5)", "",
+          "| 환경 | case | nuPlan 점수 | 차이 Ver3−PC-D (±SE) | case별 Ver3 높음 / PC-D 높음 / 같음 | 부호검정 p | 0점 실행 |",
           "|---|---|---|---|---|---|---|"]
     L += [line(k, v) for k, v in env.items()]
     L += ["", "## 사건 수준별", "",
-          "| 칸 | 짝 | nuPlan 점수 | 차이 K−P (±SE) | 짝별 K 높음 / P 높음 / 같음 | 부호검정 p | 0점 실행 |",
+          "| 칸 | case | nuPlan 점수 | 차이 Ver3−PC-D (±SE) | case별 Ver3 높음 / PC-D 높음 / 같음 | 부호검정 p | 0점 실행 |",
           "|---|---|---|---|---|---|---|"]
     L += [line(k, v) for k, v in lv.items()]
     a, b, r = post["s2_kmpc_collision"], post["scene_453cd33f"], post["rest"]
     L += ["", "## 참고 (사후 분해, 판정·주장에 쓰지 않음)", "",
-          f"- S1–S5 점수 차이 {post['diff']:+.4f} 중 S2 KMPC 충돌 {a['pairs']}짝이 {a['contrib']:+.4f}, "
-          f"장면 453cd33f (경로 이탈 후 정지) {b['pairs']}짝이 {b['contrib']:+.4f}.",
-          f"- 나머지 {r['pairs']}짝: {f3(r['K'])} / {f3(r['P'])}. 짝별로 KMPC가 더 높은 경우가 많은 이유.",
+          f"- S1–S5 점수 차이 {post['diff']:+.4f} 중 S2 Ver3 충돌 {a['pairs']} case가 {a['contrib']:+.4f}, "
+          f"log 453c (경로 이탈 후 정지) {b['pairs']} case가 {b['contrib']:+.4f}.",
+          f"- 나머지 {r['pairs']} case: {f3(r['K'])} / {f3(r['P'])}. case별로 Ver3가 더 높은 경우가 많은 이유.",
           "- nuPlan 진행률은 주입 사건을 만나지 않은 로그 운전자와 비교한다. 사건에 맞춰 멈추면 점수가 깎인다.",
           "  그래서 이 점수는 사건 대응의 좋고 나쁨을 직접 재지 않는다."]
     OUT.with_suffix(".md").write_text("\n".join(L) + "\n", encoding="utf-8")

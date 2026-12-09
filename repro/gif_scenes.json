@@ -1,5 +1,5 @@
 {
- "_note": "GIF scenes. Illustrations only, not evidence; the tables carry the results. Each scene was picked by the stated rule from the FINAL episodes (manifest order, then registered cell order) on 2026-12-09, after the v4 verdict. All three planners are shown on the same unit.",
+ "_note": "GIF scenes. Illustrations only; the tables carry the results. Each scene was picked by the stated rule from the Validation-set cases (log order of the manifest, then registered cell order) on 2026-12-09, after the Validation Gate verdict. All three planners (Baseline, MPC Ver3, PC-Diffuser) are shown on the same case.",
  "scenes": {
   "S1_brake_616ee9ee": {
    "token": "2021.09.23.05.28.59_veh-53_00016_00447:616ee9eec05f5877",
@@ -13,8 +13,8 @@
     "obs_delay_steps": 0,
     "actuation": "native"
    },
-   "rule": "S1 lead braking, level L2, base environment (mu 0.9, no added delay): first FINAL scene where Baseline has an at-fault collision and KMPC does not",
-   "title": "S1 lead vehicle brakes hard (L2), dry road"
+   "rule": "S1 lead vehicle decelerates, level L2, base road environment (μ 0.9, no delay): first Validation-set case where Baseline has an at-fault collision and Ver3 does not",
+   "title": "S1 lead vehicle decelerates (L2) · base (μ 0.9)"
   },
   "S2_cutin_616ee9ee": {
    "token": "2021.09.23.05.28.59_veh-53_00016_00447:616ee9eec05f5877",
@@ -28,8 +28,8 @@
     "obs_delay_steps": 0,
     "actuation": "native"
    },
-   "rule": "S2 cut-in, any level and environment: first FINAL episode where KMPC has an at-fault collision and PC-Diffuser does not (there is none in the base environment)",
-   "title": "S2 cut-in (L1), low friction μ 0.275"
+   "rule": "S2 cut-in, any level and road environment: first Validation-set case where Ver3 has an at-fault collision and PC-Diffuser does not (there is none in the base environment)",
+   "title": "S2 cut-in (L1) · low friction (μ 0.275)"
   },
   "S6_route_453cd33f": {
    "token": "2021.10.05.06.24.06_veh-50_00717_01300:453cd33f4fea530c",
@@ -43,8 +43,8 @@
     "controller": "common",
     "traffic": "reactive"
    },
-   "rule": "S6 reactive (no injected event): the only FINAL S6 scene where KMPC has an abnormal stop (scene 453cd33f, ambiguous lane at the start)",
-   "title": "S6 no event: KMPC picks a lane that leaves the route"
+   "rule": "S6 no event, reactive traffic: the only Validation-set S6 case where Ver3 has an abnormal stop (log 453c, ambiguous lane at the start)",
+   "title": "S6 no event · base (μ 0.9): Ver3 follows a lane that leaves the route"
   }
  }
 }

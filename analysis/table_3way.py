@@ -1,5 +1,7 @@
-"""Report-only 3-planner table on FINAL v4 bundle A: KMPC lane-keep Ver4 / Baseline (defect-fix MPC) / PC-Diffuser.
-The v4 verdict (KMPC vs PC-Diffuser) is unchanged; Baseline is a reference row, run after the verdict (post hoc).
+"""Report-only 3-planner table on the Validation set: Baseline / Ver3 / PC-Diffuser (names as in the final presentation;
+Ver3 = planner key `kmpc`, the registration's "KMPC lane-keep Ver4"). The Validation Gate verdict (Ver3 vs PC-Diffuser)
+is unchanged; Baseline is a reference row, run after the verdict (post hoc). JSON keys: K = Ver3, B = Baseline,
+P = PC-Diffuser.
 Metric definitions = scripts/final_gate_v4.py (imported, not copied).
 
     .venv/bin/python analysis/table_3way.py --runs runs/final --baseline-runs runs/baseline --out results/table_3way
@@ -14,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 import final_gate_v4 as g  # noqa: E402
 
-PL = (("K", "KMPC 차로 유지 Ver4"), ("B", "Baseline (결함 수정 MPC)"), ("P", "PC-Diffuser"))
+PL = (("K", "Ver3 (ours)"), ("B", "Baseline (결함 수정 pred2plan)"), ("P", "PC-Diffuser"))
+SHOW = ("B", "K", "P")       # display order of the presentation: Baseline · Ver3 · PC-Diffuser
 
 
 def summary(eps):
@@ -31,7 +34,7 @@ def summary(eps):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--runs", required=True, help="directory with kmpc_*/pcd_* FINAL run JSONs")
+    ap.add_argument("--runs", required=True, help="directory with kmpc_*/pcd_* Validation-set run JSONs")
     ap.add_argument("--baseline-runs", required=True, help="directory with base_* run JSONs")
     ap.add_argument("--out", required=True, help="output path without suffix (.md and .json are written)")
     a = ap.parse_args()
@@ -54,10 +57,11 @@ def main():
     out.with_suffix(".json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
 
     def table(rs, first):
-        t = [f"| {first} | 플래너 | 짝 | 책임 충돌 | 평균 진행률 | 승차감 위반 | 도로 이탈 | 비정상 정지 | nuPlan score |",
+        t = [f"| {first} | 플래너 | case | 책임 충돌 | 평균 진행률 | 승차감 위반 | 도로 이탈 | 비정상 정지 | nuPlan score |",
              "|---|---|---|---|---|---|---|---|---|"]
         for name, r in rs.items():
-            for i, (k, label) in enumerate(PL):
+            for i, k in enumerate(SHOW):
+                label = dict(PL)[k]
                 v = r[k]
                 head = f"**{name}**" if i == 0 else ""
                 n = f"{r['complete']}/{r['registered']}" if i == 0 else ""
@@ -66,15 +70,16 @@ def main():
                          f"{f3(v['score'])} |")
         return t
 
-    md = ["# FINAL v4 묶음 A — Ver4 / Baseline / PC-Diffuser (보고용)", "",
-          "- 사전 판정은 KMPC 차로 유지 Ver4 vs PC-Diffuser이고 결과는 FAIL 그대로입니다 (results/gate_v4.md).",
-          "- Baseline(결함 수정 MPC = pred2plan MPCC + pred_raw, no_reverse, fail_stop2)은 판정 뒤에 추가로 돌린 참고 행입니다.",
-          "  개발 단계 752쌍 Baseline과 같은 planner·설정이고, FINAL의 780개 (log, 조건)을 그대로 씁니다.",
-          "- 지표 정의는 scripts/final_gate_v4.py와 같습니다. 세 planner 결과가 모두 있는 짝만 셉니다.",
+    md = ["# Validation set — Baseline · Ver3 · PC-Diffuser (보고용)", "",
+          "- 최종 검증(Validation Gate) 판정은 Ver3 vs PC-Diffuser이고 결과는 FAIL 그대로입니다 (results/gate_v4.md).",
+          "- Baseline(pred2plan MPCC + 구현 결함 3개 수정: 예측 속도 편향, 정지 중 후진, solver 실패 시 낡은 계획 유지)은",
+          "  판정 뒤에 추가로 돌린 참고 행입니다. dev set 752 case의 Baseline과 같은 planner·설정이고, Validation set의",
+          "  780개 (log, 조건)을 그대로 씁니다.",
+          "- 지표 정의는 scripts/final_gate_v4.py와 같습니다. 세 planner 결과가 모두 있는 case만 셉니다.",
           f"- Baseline 결과 없음: {len(missing_b)}건. Baseline planner 실패(예외·시간 초과): "
           f"{sum(r['B']['planner_fail'] for n, r in rows.items() if n != 'S1-S5')}건.", ""]
     md += table(rows, "시나리오")
-    md += ["", "## 환경별 (S1–S5)", ""] + table(by_env, "환경")
+    md += ["", "## 랜덤 도로 환경별 (S1–S5)", ""] + table(by_env, "환경")
     out.with_suffix(".md").write_text("\n".join(md) + "\n")
     print(out.with_suffix(".md"))
 

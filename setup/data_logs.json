@@ -1,5 +1,5 @@
 {
- "_note": "nuPlan v1.1 logs used by this repository. 'final' = the 20 logs of the registered FINAL bundle A (protocol/v31/manifests/final_A_v31.json); the GIF scenes are FINAL scenes too.",
+ "_note": "nuPlan v1.1 logs used by this repository. 'final' = the 20 logs of the Validation set (registration stage final, bundle A: protocol/v31/manifests/final_A_v31.json); the GIF scenes are Validation-set scenes too.",
  "base_url": "https://motional-nuplan.s3-ap-northeast-1.amazonaws.com/public/nuplan-v1.1/",
  "maps_zip": "nuplan-maps-v1.1.zip",
  "sets": {

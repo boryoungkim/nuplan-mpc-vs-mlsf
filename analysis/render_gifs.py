@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Top-down GIFs of the GIF scenes: KMPC | Baseline | ML+SF side by side on the same scene and condition.
+"""Top-down GIFs of the GIF scenes: Baseline | MPC Ver3 | PC-Diffuser side by side on the same scene and condition.
 
     .venv/bin/python analysis/render_gifs.py --runs runs/gif --out results/gifs
 
 Input per scene (repro/run.py --set gif): <role>.run.json (run result), <role>.scene.json (every 0.1 s: ego and
 objects), <role>.map.json (lanes around the drive). Output: <out>/<scene>.gif, played at 2x real time
 (one frame per 0.2 s at 10 frames/s). Scenes and the rule that picked each: repro/gif_scenes.json.
-Drawing: grey = drivable lanes, light blue = lanes on the scenario route, red box = scripted event vehicle,
-grey boxes = other traffic, coloured box = ego with its path over the last 3 s.
+Drawing (colours as in the final presentation): ego = Baseline grey / MPC Ver3 orange-red / PC-Diffuser blue, with its
+path over the last 3 s; dark grey box = the scenario's event vehicle; light grey boxes = other traffic; red x = first
+at-fault collision; darker road = lanes on the scenario route.
 """
 import argparse
 import json
@@ -23,9 +24,9 @@ from matplotlib.patches import Polygon  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SCENES = json.loads((ROOT / "repro" / "gif_scenes.json").read_text())["scenes"]
-ROLES = (("kmpc", "KMPC (improved MPC)", "#1f5fbf"), ("baseline", "Baseline (defect-fix MPC)", "#c99700"),
-         ("pcd", "ML+SF (PC-Diffuser)", "#e8590c"))
-EVENT_C, OTHER_C, LANE_C, ROUTE_C, INTER_C, INK = "#d62728", "#9a9a9a", "#e6e6e6", "#d6e4f5", "#eeeeee", "#222222"
+ROLES = (("baseline", "Baseline", "#7d7f86"), ("kmpc", "MPC Ver3", "#c4420f"), ("pcd", "PC-Diffuser", "#2457d6"))
+EVENT_C, OTHER_C, LANE_C, ROUTE_C, INTER_C, INK = "#3a3b3f", "#c4c4c4", "#efece6", "#ddd8ce", "#f3f1ec", "#222222"
+HIT_C, BG = "#d62728", "#f7f6f2"
 HALF = 32.0      # half width of the view [m]
 AHEAD = 12.0     # view centre this far ahead of the ego [m]
 STRIDE = 2       # one frame per 0.2 s
@@ -41,10 +42,10 @@ def box(x, y, h, length, width):
 def outcome_text(run, dt=0.1):
     o = run["outcome"]
     if o.get("at_fault"):
-        return f"at-fault collision at {o['first_at_fault_step'] * dt:.1f} s", EVENT_C
+        return f"at-fault collision at {o['first_at_fault_step'] * dt:.1f} s"
     if o.get("abnormal_stop"):
-        return "abnormal stop", "#8a5a00"
-    return "no collision", "#2b7a3d"
+        return "abnormal stop"
+    return "no collision"
 
 
 def render(scene, d, out):
@@ -55,10 +56,10 @@ def render(scene, d, out):
         mp = json.loads((d / f"{role}.map.json").read_text())
         panels.append((role, label, color, run, sc, mp))
     n = max(p[4]["n_steps"] for p in panels)
-    fig, axes = plt.subplots(1, 3, figsize=(12.6, 4.9), dpi=80)
+    fig, axes = plt.subplots(1, 3, figsize=(12.6, 4.9), dpi=80, facecolor=BG)
     fig.subplots_adjust(left=0.01, right=0.99, top=0.83, bottom=0.02, wspace=0.04)
     info = SCENES[scene]
-    fig.suptitle(info["title"] + "   (" + info["token"].split(":")[1][:8] + ", FINAL set, 2x speed)",
+    fig.suptitle(info["title"] + "   ·   Validation set, log " + info["token"].split(":")[1][:4] + "   ·   2x speed",
                  fontsize=12, color=INK, y=0.97)
     dyn = []
     for ax, (role, label, color, run, sc, mp) in zip(axes, panels):
@@ -68,18 +69,18 @@ def render(scene, d, out):
         for pg in mp["intersections"]:
             ax.add_patch(Polygon(pg, closed=True, facecolor=INTER_C, edgecolor="none", zorder=-1))
         ax.set_aspect("equal")
+        ax.set_facecolor("white")
         ax.set_xticks([])
         ax.set_yticks([])
         for s in ax.spines.values():
             s.set_color("#bbbbbb")
-        txt, tc = outcome_text(run)
-        ax.set_title(f"{label}\n{txt}", fontsize=10.5, color=INK)
-        ax.title.set_color(tc if txt != "no collision" else INK)
+        ax.set_title(f"{label}\n{outcome_text(run)}", fontsize=10.5, color=color, fontweight="bold")
         dyn.append({"ax": ax, "sc": sc, "color": color, "patches": [], "trail": ax.plot([], [], color=color, lw=2,
                                                                                          zorder=3)[0],
                     "label": ax.text(0.02, 0.97, "", transform=ax.transAxes, va="top", fontsize=9.5, color=INK,
                                      bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=2)),
-                    "col_step": run["outcome"].get("first_at_fault_step") if run["outcome"].get("at_fault") else None})
+                    "col_step": run["outcome"].get("first_at_fault_step") if run["outcome"].get("at_fault") else None,
+                    "hit": None})
 
     def frame(k):
         for p in dyn:
@@ -95,11 +96,13 @@ def render(scene, d, out):
                 p["patches"].append(ax.add_patch(Polygon(box(o["x"], o["y"], o["heading"], o["length"], o["width"]),
                                                          closed=True, facecolor=c, edgecolor="white", lw=0.6, zorder=4)))
             es = sc["ego_size"]
-            hit = p["col_step"] is not None and i >= p["col_step"]
             p["patches"].append(ax.add_patch(Polygon(box(e["x"], e["y"], e["heading"], es["length"], es["width"]),
-                                                     closed=True, facecolor=p["color"],
-                                                     edgecolor=EVENT_C if hit else "white", lw=2.0 if hit else 0.8,
+                                                     closed=True, facecolor=p["color"], edgecolor="white", lw=0.8,
                                                      zorder=5)))
+            if p["col_step"] is not None and i >= p["col_step"] and p["hit"] is None:
+                c = sc["ego"][p["col_step"]]
+                p["hit"] = ax.plot([c["x"]], [c["y"]], marker="X", ms=13, color=HIT_C, mec="white", mew=1.2,
+                                   zorder=6)[0]
             j0 = max(0, i - 30)
             p["trail"].set_data([q["x"] for q in sc["ego"][j0:i + 1]], [q["y"] for q in sc["ego"][j0:i + 1]])
             cx = e["x"] + AHEAD * math.cos(e["heading"])

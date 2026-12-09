@@ -8,7 +8,7 @@ Standard library only.
     python3 setup/fetch_logs.py --file logs.tar.xz   # use an already downloaded copy
 
 Contents: runs/final/{kmpc,pcd}_<scene>_<cell>_s0_r0.json (+ .pre.json = registered preflight record) and driver.log
-(timestamps of the registered FINAL run), runs/baseline/base_*.json, runs/gif/<scene>/<role>.{run,scene,map}.json.
+(timestamps of the registered Validation-set run), runs/baseline/base_*.json, runs/gif/<scene>/<role>.{run,scene,map}.json.
 """
 import argparse
 import hashlib

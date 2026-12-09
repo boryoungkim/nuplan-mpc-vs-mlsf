@@ -7,7 +7,7 @@ Pairs every run JSON under <new> (final/, baseline/, gif/<scene>/<role>.run.json
 planner, scene and condition under <ref>. Compared:
   outcome   status, at-fault collision, first at-fault step, S3-S5 pass outcome, abnormal stop, nuPlan scenario score
   trace     ego x, y, heading, speed at every 0.1 s step: bit-equal or not, and the largest position difference [m]
-MPC runs (KMPC, Baseline) are bit-identical on the same machine and thread count. On another CPU or BLAS build, small
+MPC runs (Ver3, Baseline) are bit-identical on the same machine and thread count. On another CPU or BLAS build, small
 floating-point differences can grow over a run, and PC-Diffuser on another GPU is not bit-identical either
 (e.g. a 5.4 cm largest difference on CPU vs the original GPU run). The table check (repro/check_results.py) is the
 reproduction criterion; this script shows where runs differ.
