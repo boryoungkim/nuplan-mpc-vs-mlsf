@@ -101,7 +101,7 @@ One command from a clean checkout. Linux x86-64 with `git`, `gcc`, `curl`; an NV
 |---|---|---|---|
 | full | 780 runs × {Baseline, Ver3, PC-Diffuser} + 9 GIF runs | 7.1 GB nuPlan + 8 GB Python environment + 0.14 GB dev logs | ~10–12 h, estimated (the registered Validation-set run alone took 8.4 h with 5 parallel PC-Diffuser runs on 1 GPU) |
 | `--quick` | 9 GIF runs, compared run by run with the released logs | 1.6 GB nuPlan (maps + 2 logs) + 8 GB Python environment + 0.24 GB logs | 9 min measured with cached downloads; add the first-time download of ~10 GB |
-| `--from-logs` | analysis only | 0.24 GB logs + small Python env | 2 min measured |
+| `--from-logs` | analysis only | 0.24 GB logs + small Python env | 3 min measured, downloads included |
 
 The 780 runs per planner are the 740 S1–S5 cases plus S6 (no event) with reactive and log-replay traffic, 20 each.
 Every mode rebuilds the dev set tables from the released dev logs; the dev set is not re-simulated.
