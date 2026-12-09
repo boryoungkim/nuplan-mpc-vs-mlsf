@@ -1,7 +1,19 @@
 {
- "_note": "Run logs behind every table and GIF (built from the registered Validation-set run of Ver3 and PC-Diffuser, the Baseline reference run and the GIF re-runs). Release asset of this repository; fetched by setup/fetch_logs.py.",
- "asset": "final_v4_runs.tar.xz",
- "url": "https://github.com/boryoungkim/nuplan-mpc-vs-mlsf/releases/download/v1.0/final_v4_runs.tar.xz",
- "bytes": 101844412,
- "sha256": "a6f3f4921b5cd84f7e3c07034faeea9701a9f4c16292363e6d6a615e86e96d77"
+ "_note": "Run logs behind every table and GIF. Release assets of this repository; fetched by setup/fetch_logs.py.",
+ "assets": {
+  "final": {
+   "_note": "Validation set: the registered run of Ver3 and PC-Diffuser, the Baseline reference run and the GIF re-runs.",
+   "asset": "final_v4_runs.tar.xz",
+   "url": "https://github.com/boryoungkim/nuplan-mpc-vs-mlsf/releases/download/v1.0/final_v4_runs.tar.xz",
+   "bytes": 101844412,
+   "sha256": "a6f3f4921b5cd84f7e3c07034faeea9701a9f4c16292363e6d6a615e86e96d77"
+  },
+  "dev": {
+   "_note": "Dev set (752 cases): original pred2plan, Baseline, Ver3, Ver3 + F1 and PC-Diffuser run JSONs (dev/cases.json, dev/build_dev_logs.py).",
+   "asset": "dev_runs.tar.xz",
+   "url": "https://github.com/boryoungkim/nuplan-mpc-vs-mlsf/releases/download/v1.0/dev_runs.tar.xz",
+   "bytes": 135643856,
+   "sha256": "fcf42cff604a556acf10dbd8ba344ab9f3b553e9fdfc4269a783d4b232566278"
+  }
+ }
 }

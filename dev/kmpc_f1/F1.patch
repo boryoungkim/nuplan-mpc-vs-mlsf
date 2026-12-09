@@ -1,0 +1,36 @@
+diff -ruN --exclude cfg --exclude __pycache__ Ver4/ocp.py F1/ocp.py
+--- Ver4/ocp.py	2026-12-02 01:50:20.000000000 +0900
++++ F1/ocp.py	2026-12-03 16:36:56.261821957 +0900
+@@ -36,6 +36,10 @@
+     # 차선변경 선택
+     W_SWITCH=300.0, W_OFFROUTE=4000.0, ROUTE_D=150.0,
+     max_iter=80, ipopt={},
++    # [F1] 비상 제동 한계. None = Ver4 그대로 (명령 하한 = min(-a_min, mu g)).
++    # 값을 주면 명령 하한만 min(a_emerg, mu_est g) 로 넓힌다. 안전 거리 식의 b 는 그대로 min(-a_min, mu g).
++    # 승차감 한계(acen_lim_lo)는 slack 으로만 넘으므로, 안전 slack 이 걸릴 때만 -4.05 보다 세게 밟는다.
++    a_emerg=None,
+     # 승차감을 다루는 방식. "cost" = v13 (가중치로 벌점). "constraint" = 차체 중심 가속과 그 변화율, 조향 속도의 변화에
+     # 한계를 직접 걸고, 넘어야 할 때만 slack eps_c 로 푼다 (비용 rho_c). 우선순위: 안전 slack(w_eps) >> rho_c >> 속도·차로.
+     comfort_mode="cost",
+@@ -212,7 +216,8 @@
+         Xu = np.tile(np.array([1e19, 1e19, 1.2, 40.0, 1e19, c["delta_max"]])[:, None], (1, N + 1))
+         Xl[:, 0], Xu[:, 0] = -1e19, 1e19
+         lbx[:self.nx], ubx[:self.nx] = Xl.T.ravel(), Xu.T.ravel()
+-        Ul = np.tile(np.array([-b, -c["sr_max"]])[:, None], (1, N))
++        b_cmd = b if not c.get("a_emerg") else min(float(c["a_emerg"]), mug)   # [F1]
++        Ul = np.tile(np.array([-b_cmd, -c["sr_max"]])[:, None], (1, N))
+         Uu = np.tile(np.array([c["a_max"], c["sr_max"]])[:, None], (1, N))
+         lbx[self.nx:self.nx + self.nu], ubx[self.nx:self.nx + self.nu] = Ul.T.ravel(), Uu.T.ravel()
+         lbx[self.nx + self.nu:] = 0.0
+diff -ruN --exclude cfg --exclude __pycache__ Ver4/planner.py F1/planner.py
+--- Ver4/planner.py	2026-12-02 01:50:20.000000000 +0900
++++ F1/planner.py	2026-12-03 16:36:56.261821957 +0900
+@@ -238,7 +238,7 @@
+         best = min(good or usable, key=lambda r: r["total"]) if (good or usable) else None
+         success = bool(good)
+         self._fail_streak = 0 if success else self._fail_streak + 1
+-        b = min(-c["a_min"], est.mu * 9.81)
++        b = min(-c["a_min"], est.mu * 9.81) if not c.get("a_emerg") else min(float(c["a_emerg"]), est.mu * 9.81)   # [F1]
+         if best is not None:
+             self.active = best["path"]
+             for r in results:

@@ -7,6 +7,8 @@
 #                                with the released logs and the tables are rebuilt from the released logs (~10 min)
 #   ./reproduce.sh --from-logs   tables and GIFs from the released run logs only: no simulation, no nuPlan data,
 #                                small Python environment (~2 min)
+# Every mode also rebuilds the dev set tables (results/dev_tables.*) from the released dev logs; the dev set is not
+# re-simulated.
 # Options: --cpu (no NVIDIA GPU), --jobs-mpc N (default 8), --jobs-pcd N (default 4).
 # NUPLAN_DATA_ROOT / NUPLAN_MAPS_ROOT: an existing nuPlan copy to use instead of downloading into data/nuplan.
 # Outputs: runs/ (new simulations), released/ (downloaded logs), reproduced/ (tables, CSV, GIFs).
@@ -52,7 +54,8 @@ fi
 
 case "$MODE" in
   full)
-    "$PY" repro/run.py --set final baseline gif --runs "$RUNS" --jobs-mpc "$JM" --jobs-pcd "$JP" $CPU ;;
+    "$PY" repro/run.py --set final baseline gif --runs "$RUNS" --jobs-mpc "$JM" --jobs-pcd "$JP" $CPU
+    python3 setup/fetch_logs.py --dest released --asset dev ;;
   quick)
     "$PY" repro/run.py --set gif --runs "$RUNS" --jobs-mpc "$JM" --jobs-pcd "$JP" $CPU
     python3 setup/fetch_logs.py --dest released
@@ -70,6 +73,7 @@ echo "== tables"
 "$PY" analysis/nuplan_score_v4.py --runs "$RUNS/final" --out "$OUT/nuplan_score_v4"
 "$PY" analysis/table_3way.py --runs "$RUNS/final" --baseline-runs "$RUNS/baseline" --out "$OUT/table_3way"
 "$PY" analysis/report_tables.py --runs "$RUNS/final" --baseline-runs "$RUNS/baseline" --results "$OUT"
+"$PY" analysis/dev_tables.py --runs released/runs/dev --out "$OUT/dev_tables"
 echo "== GIFs"
 "$PY" analysis/render_gifs.py --runs "$GIFRUNS" --out "$OUT/gifs"
 echo "== check against results/"

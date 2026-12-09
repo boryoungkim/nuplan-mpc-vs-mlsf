@@ -4,7 +4,8 @@
     python3 repro/check_results.py --new reproduced --ref results
 
 Exact comparison of gate_v4.json (without its 'registration' path), nuplan_score_v4.json, table_3way.json,
-tables.md and episodes.csv. On a mismatch it prints the first differing values. Exit code 0 = all tables identical.
+tables.md and episodes.csv (Validation set), and of dev_tables.json, dev_tables.md and dev_episodes.csv (dev set).
+On a mismatch it prints the first differing values. Exit code 0 = all tables identical.
 GIFs are compared byte-wise for information only: with the locked matplotlib / pillow they come out identical, but a
 different image encoder changes the bytes without changing the content.
 """
@@ -35,7 +36,7 @@ def main():
     a = ap.parse_args()
     new, ref = Path(a.new), Path(a.ref)
     bad = 0
-    for name in ("gate_v4.json", "nuplan_score_v4.json", "table_3way.json"):
+    for name in ("gate_v4.json", "nuplan_score_v4.json", "table_3way.json", "dev_tables.json"):
         x, y = json.loads((new / name).read_text()), json.loads((ref / name).read_text())
         x.pop("registration", None)
         y.pop("registration", None)
@@ -44,7 +45,7 @@ def main():
         for line in d[:10]:
             print("    " + line)
         bad += bool(d)
-    for name in ("tables.md", "episodes.csv"):
+    for name in ("tables.md", "episodes.csv", "dev_tables.md", "dev_episodes.csv"):
         same = (new / name).read_bytes() == (ref / name).read_bytes()
         print(f"{'identical' if same else 'DIFFERENT'}  {name}")
         bad += not same

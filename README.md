@@ -52,9 +52,23 @@ Validation set = 20 nuPlan logs not used in development × 40 cells, minus 60 ca
 Each GIF shows Baseline | MPC Ver3 | PC-Diffuser on the same Validation-set case. `repro/gif_scenes.json` gives the
 rule that picked each case.
 
-**Not in this repository:** the dev set results of the presentation (752 cases; Baseline → Ver1 → Ver2 → Ver3 and
-the extra trials F1, H1, J). They come from development runs on other logs. This repository reproduces the
-Validation set only.
+## Dev set (752 cases, development)
+
+The MPC was developed on a separate dev set: 20 other nuPlan val logs × the same 40 cells, minus 48 cases where the
+event cannot be staged. Weaknesses were found and fixes chosen on these cases, so they are development results, not
+a test. Tables: [`results/dev_tables.md`](results/dev_tables.md) (rebuilt by `analysis/dev_tables.py` from the
+released dev logs).
+
+| Planner | At-fault collisions | Mean progress | Comfort violations | Road departures | Abnormal stops | nuPlan score |
+|---|---|---|---|---|---|---|
+| Original pred2plan | 399 | 0.515 | 83 | 94 | 33 | 0.331 |
+| Baseline | 137 | 0.525 | 150 | 26 | 95 | 0.610 |
+| Ver3 (final) | 16 | 0.562 | 161 | 4 | 0 | 0.804 |
+| Ver3 + F1 (extra trial, not adopted) | 9 | 0.563 | 186 | 1 | 0 | 0.807 |
+| PC-Diffuser | 3 | 0.552 | 174 | 4 | 0 | 0.810 |
+
+The presentation's Ver1, Ver2 and the extra trials H1 and J were run by a teammate on another machine. Their code
+and logs are not in this repository, so those rows are not reproduced.
 
 ## Naming map
 
@@ -65,7 +79,8 @@ Validation set only.
 | PC-Diffuser (ML+SF) | planner key `pcd`, run files `pcd_*.json`, JSON key `P` |
 | Validation set (740 case), 최종 검증 | registration stage `final` (`--set final`, `runs/final/`), manifest `final_A_v31.json` ("FINAL bundle A") |
 | Validation Gate | `scripts/final_gate_v4.py`, `results/gate_v4.*` |
-| dev set (752 case, 개발용) | development stages, not reproduced here |
+| dev set (752 case, 개발용) | `dev/cases.json` (v3 stage `vuln_search` with the v3.0.1 corrections), logs `dev_runs.tar.xz` → `runs/dev/`, `results/dev_tables.*` |
+| 원래 pred2plan, 공개 MPC | planner `p2p_mpcc` without fixes; dev set key `pred2plan` |
 | 책임 충돌 / 평균 진행률 / 승차감 위반 / 도로 이탈 / 비정상 정지 | at-fault collisions `col` / mean progress `prog` / comfort violations `cmf` / road departures `drv` (drivable-area violations) / abnormal stops `ab` |
 | 기준 / 저마찰 / 관측 지연 / 구동 지연 | run-name parts `mu0.9_od0_native` / `mu0.275` / `od3` / `dead1_tau0.3` (`cell_tag` in `repro/run.py`) |
 
@@ -84,11 +99,12 @@ One command from a clean checkout. Linux x86-64 with `git`, `gcc`, `curl`; an NV
 
 | Mode | What runs | Download | Time on our machine |
 |---|---|---|---|
-| full | 780 runs × {Baseline, Ver3, PC-Diffuser} + 9 GIF runs | 7.1 GB nuPlan + 8 GB Python environment | ~10–12 h, estimated (the registered Validation-set run alone took 8.4 h with 5 parallel PC-Diffuser runs on 1 GPU) |
-| `--quick` | 9 GIF runs, compared run by run with the released logs | 1.6 GB nuPlan (maps + 2 logs) + 8 GB Python environment + 0.1 GB logs | 9 min measured with cached downloads; add the first-time download of ~10 GB |
-| `--from-logs` | analysis only | 0.1 GB logs + small Python env | 2 min measured |
+| full | 780 runs × {Baseline, Ver3, PC-Diffuser} + 9 GIF runs | 7.1 GB nuPlan + 8 GB Python environment + 0.14 GB dev logs | ~10–12 h, estimated (the registered Validation-set run alone took 8.4 h with 5 parallel PC-Diffuser runs on 1 GPU) |
+| `--quick` | 9 GIF runs, compared run by run with the released logs | 1.6 GB nuPlan (maps + 2 logs) + 8 GB Python environment + 0.24 GB logs | 9 min measured with cached downloads; add the first-time download of ~10 GB |
+| `--from-logs` | analysis only | 0.24 GB logs + small Python env | 2 min measured |
 
 The 780 runs per planner are the 740 S1–S5 cases plus S6 (no event) with reactive and log-replay traffic, 20 each.
+Every mode rebuilds the dev set tables from the released dev logs; the dev set is not re-simulated.
 
 Options: `--cpu` (no GPU; PC-Diffuser then runs on the CPU and the full mode takes days), `--jobs-mpc N`,
 `--jobs-pcd N`. Set `NUPLAN_DATA_ROOT` (and `NUPLAN_MAPS_ROOT`) to reuse an existing nuPlan v1.1 copy.
@@ -113,13 +129,15 @@ What `reproduce.sh` does, step by step:
    frozen settings, without the registration bookkeeping. `tests/test_repro_jobs.py` checks that its job list equals
    the registered stage.
 4. `scripts/final_gate_v4.py` (Validation Gate verdict), `analysis/nuplan_score_v4.py`, `analysis/table_3way.py`,
-   `analysis/report_tables.py`, `analysis/render_gifs.py`.
+   `analysis/report_tables.py`, `analysis/dev_tables.py` (dev set), `analysis/render_gifs.py`.
 5. `repro/check_results.py`: compares the reproduced tables with `results/`.
 
-The released run logs (`final_v4_runs.tar.xz`, 102 MB) are a release asset of this repository; `setup/release.json`
-holds the URL and sha256, and `setup/fetch_logs.py` downloads them.
+The released run logs are release assets of this repository: `final_v4_runs.tar.xz` (102 MB, Validation set,
+Baseline reference run, GIF runs) and `dev_runs.tar.xz` (136 MB, dev set). `setup/release.json` holds the URLs and
+sha256, and `setup/fetch_logs.py` downloads them. `dev/build_dev_logs.py` records how the dev archive was built from
+the development runs; `dev/cases.json` keeps each file's original path and sha256.
 
-Tests (no nuPlan data needed): `.venv/bin/python -m pytest -q tests/` (118 tests).
+Tests (no nuPlan data needed): `.venv/bin/python -m pytest -q tests/` (120 tests).
 
 ## What was fixed before the results
 
@@ -145,7 +163,8 @@ English tables (`results/tables.md`) only reformat the registered and report-onl
 | `reproduce.sh` | the one command |
 | `setup/` | environment (lockfiles, pinned upstream commits, checkpoint), nuPlan and run-log downloaders |
 | `repro/` | simulation driver for the Validation-set, Baseline and GIF runs; run and table checks |
-| `analysis/` | nuPlan score, 3-planner table, English report tables, GIF rendering |
+| `analysis/` | nuPlan score, 3-planner table, English report tables, dev set tables, GIF rendering |
+| `dev/` | dev set: case list with the run file of each planner (`cases.json`), archive builder, the F1 patch of the extra trial (`kmpc_f1/F1.patch`, applies to `kmpc_ver4/`) |
 | `results/` | committed outputs: the tables, CSV and GIFs used in the report |
 | `kmpc_ver4/` | **Ver3** (our MPC): `planner.py` (one step: update estimators, solve per candidate lane, pick the lowest cost), `ocp.py` (CasADi/IPOPT problem: safe-gap, friction and comfort terms), `world.py` (lane paths, object prediction, estimators of delay, time constant and friction) |
 | `mpc_plus/` | pred2plan changes; `patches.py` holds the 3 defect fixes that make the **Baseline** |
