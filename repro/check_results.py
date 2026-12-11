@@ -36,7 +36,7 @@ def main():
     a = ap.parse_args()
     new, ref = Path(a.new), Path(a.ref)
     bad = 0
-    for name in ("gate_v4.json", "nuplan_score_v4.json", "table_3way.json", "dev_tables.json"):
+    for name in ("gate_v4.json", "nuplan_score_v4.json", "table_3way.json", "dev_tables.json", "dev_tables_ext.json"):
         x, y = json.loads((new / name).read_text()), json.loads((ref / name).read_text())
         x.pop("registration", None)
         y.pop("registration", None)
@@ -45,7 +45,7 @@ def main():
         for line in d[:10]:
             print("    " + line)
         bad += bool(d)
-    for name in ("tables.md", "episodes.csv", "dev_tables.md", "dev_episodes.csv"):
+    for name in ("tables.md", "episodes.csv", "dev_tables.md", "dev_episodes.csv", "dev_tables_ext.md"):
         same = (new / name).read_bytes() == (ref / name).read_bytes()
         print(f"{'identical' if same else 'DIFFERENT'}  {name}")
         bad += not same

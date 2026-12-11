@@ -14,6 +14,13 @@
    "url": "https://github.com/boryoungkim/nuplan-mpc-vs-mlsf/releases/download/v1.0/dev_runs.tar.xz",
    "bytes": 135643856,
    "sha256": "fcf42cff604a556acf10dbd8ba344ab9f3b553e9fdfc4269a783d4b232566278"
+  },
+  "dev_ext": {
+   "_note": "Dev set (752 cases): Ver1, Ver2, Ver3 + F1 + H1, Ver3 + F1 + H1 + J + A and the laptop re-runs of Ver3 and Ver3 + F1 (dev/cases_ext.json, dev/versions/versions.json).",
+   "asset": "dev_runs_ext.tar.xz",
+   "url": "https://github.com/boryoungkim/nuplan-mpc-vs-mlsf/releases/download/v1.0/dev_runs_ext.tar.xz",
+   "bytes": 113562556,
+   "sha256": "1bfd2dd94bfb9d9a84f8b2cdcddd6ffa67685b3a80d73aecd94bb0600480a66f"
   }
  }
 }

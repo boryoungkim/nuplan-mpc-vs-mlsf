@@ -1,0 +1,47 @@
+{
+ "_note": "Dev-set MPC versions of the final presentation that are not in kmpc_ver4/ alone. Each entry = the exact code folder and settings that produced the released log set runs/dev/<key>/. All with lane change off. Run with tools/run_dev_versions.py. Code folders are copies of the development code, not edited.",
+ "versions": {
+  "ver1": {
+   "name": "Ver1",
+   "code": "dev/versions/kmpc_ver1",
+   "cfg": {"lane_change": false},
+   "what": "safe gap as a constraint; delay and friction estimates in the required gap and braking limit (development code v3, 2026-11-24)",
+   "source_run": "kwon_work/wsl_results/kmpc_keep_ver1 (2026-12-04, laptop, WSL)"
+  },
+  "ver2": {
+   "name": "Ver2",
+   "code": "kmpc_ver4",
+   "cfg": {"lane_change": false},
+   "what": "Ver1 + curve speed from the estimated friction, objects chosen by collision risk, body-centre acceleration penalty, map lane width (development code v13 = kmpc_ver4/, comfort as a cost)",
+   "source_run": "kwon_work/wsl_results/kmpc_keep_ver23 (2026-12-04, laptop, WSL)"
+  },
+  "ver3_local": {
+   "name": "Ver3 (final), laptop re-run",
+   "code": "kmpc_ver4",
+   "cfg": {"comfort_mode": "constraint", "lane_change": false},
+   "what": "Ver2 + comfort limits as constraints (slack 300). Same code and settings as runs/dev/ver3; re-run on another machine",
+   "source_run": "kwon_work/wsl_results/kmpc_keep_ver3final (2026-12-07, laptop, WSL)"
+  },
+  "ver3_f1_local": {
+   "name": "Ver3 + F1, laptop re-run",
+   "code": "dev/versions/kmpc_ja",
+   "cfg": {"comfort_mode": "constraint", "lane_change": false, "a_emerg": 9.81},
+   "what": "F1: emergency braking floor widened to the estimated friction limit. Same result as runs/dev/ver3_f1 (kmpc_ver4 + F1.patch); here run with the kmpc_ja code, whose extra options are off by default",
+   "source_run": "kwon_work/wsl_results/kmpc_keep_f1 (2026-12-07, laptop, WSL)"
+  },
+  "ver3_f1_h1": {
+   "name": "Ver3 + F1 + H1 (extra trial, not adopted)",
+   "code": "dev/versions/kmpc_h1",
+   "cfg": {"comfort_mode": "constraint", "lane_change": false, "a_emerg": 9.81, "b_comf": 2.0},
+   "what": "H1: approach-speed term in the desired gap, d0 + T_h v + max(v^2 - vo^2, 0) / (2 b_comf), IDM form",
+   "source_run": "kwon_work/wsl_results/kmpc_v14ab_keep_f1_h1 (2026-12-03, laptop, WSL)"
+  },
+  "ver3_f1_h1_ja": {
+   "name": "Ver3 + F1 + H1 + J + A (extra trial, not adopted; 'Ver4-JA')",
+   "code": "dev/versions/kmpc_ja",
+   "cfg": {"comfort_mode": "constraint", "lane_change": false, "a_emerg": 9.81, "b_comf": 2.0, "jerk_axle": true, "jerk_lim": 2.5, "k_link": 1.0, "rho_c": 3000.0, "rho_c2": 1000.0, "a_max": 1.0},
+   "what": "J: jerk limit 2.5 on the longitudinal acceleration itself, comfort slack 3000/1000, comfort limits free only in plans with safety slack (k_link); A: acceleration limit 2.0 -> 1.0",
+   "source_run": "kwon_work/wsl_results/kmpc_keep_ver4ja (2026-12-04, laptop, WSL)"
+  }
+ }
+}

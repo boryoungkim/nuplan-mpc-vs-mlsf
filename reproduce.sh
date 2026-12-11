@@ -55,7 +55,7 @@ fi
 case "$MODE" in
   full)
     "$PY" repro/run.py --set final baseline gif --runs "$RUNS" --jobs-mpc "$JM" --jobs-pcd "$JP" $CPU
-    python3 setup/fetch_logs.py --dest released --asset dev ;;
+    python3 setup/fetch_logs.py --dest released --asset dev dev_ext ;;
   quick)
     "$PY" repro/run.py --set gif --runs "$RUNS" --jobs-mpc "$JM" --jobs-pcd "$JP" $CPU
     python3 setup/fetch_logs.py --dest released
@@ -74,6 +74,7 @@ echo "== tables"
 "$PY" analysis/table_3way.py --runs "$RUNS/final" --baseline-runs "$RUNS/baseline" --out "$OUT/table_3way"
 "$PY" analysis/report_tables.py --runs "$RUNS/final" --baseline-runs "$RUNS/baseline" --results "$OUT"
 "$PY" analysis/dev_tables.py --runs released/runs/dev --out "$OUT/dev_tables"
+"$PY" analysis/dev_tables_ext.py --runs released/runs/dev --out "$OUT/dev_tables_ext"
 echo "== GIFs"
 "$PY" analysis/render_gifs.py --runs "$GIFRUNS" --out "$OUT/gifs"
 echo "== check against results/"

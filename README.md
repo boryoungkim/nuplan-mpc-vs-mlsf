@@ -63,12 +63,22 @@ released dev logs).
 |---|---|---|---|---|---|---|
 | Original pred2plan | 399 | 0.515 | 83 | 94 | 33 | 0.331 |
 | Baseline | 137 | 0.525 | 150 | 26 | 95 | 0.610 |
+| Ver1 | 27 | 0.559 | 284 | 35 | 1 | 0.747 |
+| Ver2 | 21 | 0.560 | 171 | 13 | 0 | 0.793 |
 | Ver3 (final) | 16 | 0.562 | 161 | 4 | 0 | 0.804 |
 | Ver3 + F1 (extra trial, not adopted) | 9 | 0.563 | 186 | 1 | 0 | 0.807 |
+| Ver3 + F1 + H1 (extra trial, not adopted) | 7 | 0.563 | 188 | 0 | 0 | 0.813 |
+| Ver3 + F1 + H1 + J + A (extra trial, not adopted) | 16 | 0.556 | 118 | 44 | 20 | 0.783 |
 | PC-Diffuser | 3 | 0.552 | 174 | 4 | 0 | 0.810 |
 
-The presentation's Ver1, Ver2 and the extra trials H1 and J were run by a teammate on another machine. Their code
-and logs are not in this repository, so those rows are not reproduced.
+Ver1, Ver2 and the extra trials H1 and J+A were run by the other teammate on a laptop (WSL, CPU). Their code is in
+`dev/versions/` (`versions.json`: code folder and settings of each version), their logs are the release asset
+`dev_runs_ext.tar.xz` (`dev/cases_ext.json`), and their table is [`results/dev_tables_ext.md`](results/dev_tables_ext.md)
+(`analysis/dev_tables_ext.py`). The same laptop also re-ran Ver3 and Ver3 + F1 on all 752 cases: at-fault collision,
+comfort violation, road departure and abnormal stop agree with the runs above in every case.
+To re-simulate a version (nuPlan dev logs: `tools/fetch_dev_nuplan.py`):
+`.venv/bin/python tools/run_dev_versions.py --version ver1 --log 5b12` and
+`tools/compare_dev_versions.py --new runs/dev_resim --ref released/runs/dev`.
 
 ## Naming map
 
@@ -99,9 +109,9 @@ One command from a clean checkout. Linux x86-64 with `git`, `gcc`, `curl`; an NV
 
 | Mode | What runs | Download | Time on our machine |
 |---|---|---|---|
-| full | 780 runs × {Baseline, Ver3, PC-Diffuser} + 9 GIF runs | 7.1 GB nuPlan + 8 GB Python environment + 0.14 GB dev logs | ~10–12 h, estimated (the registered Validation-set run alone took 8.4 h with 5 parallel PC-Diffuser runs on 1 GPU) |
-| `--quick` | 9 GIF runs, compared run by run with the released logs | 1.6 GB nuPlan (maps + 2 logs) + 8 GB Python environment + 0.24 GB logs | 9 min measured with cached downloads; add the first-time download of ~10 GB |
-| `--from-logs` | analysis only | 0.24 GB logs + small Python env | 3 min measured, downloads included |
+| full | 780 runs × {Baseline, Ver3, PC-Diffuser} + 9 GIF runs | 7.1 GB nuPlan + 8 GB Python environment + 0.25 GB dev logs | ~10–12 h, estimated (the registered Validation-set run alone took 8.4 h with 5 parallel PC-Diffuser runs on 1 GPU) |
+| `--quick` | 9 GIF runs, compared run by run with the released logs | 1.6 GB nuPlan (maps + 2 logs) + 8 GB Python environment + 0.35 GB logs | 9 min measured with cached downloads; add the first-time download of ~10 GB |
+| `--from-logs` | analysis only | 0.35 GB logs + small Python env | 3.5 min measured, downloads included |
 
 The 780 runs per planner are the 740 S1–S5 cases plus S6 (no event) with reactive and log-replay traffic, 20 each.
 Every mode rebuilds the dev set tables from the released dev logs; the dev set is not re-simulated.
@@ -129,11 +139,13 @@ What `reproduce.sh` does, step by step:
    frozen settings, without the registration bookkeeping. `tests/test_repro_jobs.py` checks that its job list equals
    the registered stage.
 4. `scripts/final_gate_v4.py` (Validation Gate verdict), `analysis/nuplan_score_v4.py`, `analysis/table_3way.py`,
-   `analysis/report_tables.py`, `analysis/dev_tables.py` (dev set), `analysis/render_gifs.py`.
+   `analysis/report_tables.py`, `analysis/dev_tables.py` and `analysis/dev_tables_ext.py` (dev set),
+   `analysis/render_gifs.py`.
 5. `repro/check_results.py`: compares the reproduced tables with `results/`.
 
 The released run logs are release assets of this repository: `final_v4_runs.tar.xz` (102 MB, Validation set,
-Baseline reference run, GIF runs) and `dev_runs.tar.xz` (136 MB, dev set). `setup/release.json` holds the URLs and
+Baseline reference run, GIF runs), `dev_runs.tar.xz` (136 MB, dev set) and `dev_runs_ext.tar.xz` (114 MB, dev set:
+Ver1, Ver2 and the extra trials, `dev/cases_ext.json`). `setup/release.json` holds the URLs and
 sha256, and `setup/fetch_logs.py` downloads them. `dev/build_dev_logs.py` records how the dev archive was built from
 the development runs; `dev/cases.json` keeps each file's original path and sha256.
 

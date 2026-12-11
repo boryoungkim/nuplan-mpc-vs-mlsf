@@ -29,7 +29,7 @@ ENV = {"base": "base (μ 0.9)", "low_friction": "low friction (μ 0.275)", "obse
        "actuation_delay": "actuation delay (0.1 s dead time, 0.3 s response)"}
 MET = (("col", "At-fault collisions"), ("prog", "Mean progress"), ("cmf", "Comfort violations"),
        ("drv", "Road departures"), ("ab", "Abnormal stops"), ("score", "nuPlan score"))
-NOT_HERE = "not in this repository"
+EXT = "in `results/dev_tables_ext.md`"
 TOL = 0.05   # progress: a case counts as lower when it is lower by more than this (the presentation's cell rule)
 
 
@@ -152,15 +152,15 @@ def main():
              (None, "Ver3 + F1 + H1 (extra trial)"), (None, "Ver3 + F1 + H1 + J (extra trial)"))
     for p, name in order:
         if p is None:
-            L.append(f"| {name}: {NOT_HERE} | – | – | – | – | – | – |")
+            L.append(f"| {name}: {EXT} | – | – | – | – | – | – |")
         else:
             t = T[p]
             L.append(f"| {name} | {t['col']} | {t['cmf']} | {t['drv']} | {t['ab']} | {f(t['prog'])} | {f(t['score'])} |")
     L += ["", "- Ver3 = the final MPC (`kmpc_ver4/`, lane change off), the same code and settings as on the Validation set. "
           "F1 = emergency braking floor widened to the estimated friction limit (`dev/kmpc_f1/F1.patch`, "
           "`a_emerg` 9.81).",
-          f"- Ver1, Ver2, H1 and J were run by a teammate on another machine. Their code and logs are {NOT_HERE}, so "
-          "their presentation values are not reproduced here.", "",
+          f"- Ver1, Ver2, H1 and J: code in `dev/versions/`, logs in the release asset dev_runs_ext.tar.xz "
+          f"(`dev/cases_ext.json`), table {EXT} (`analysis/dev_tables_ext.py`).", "",
           "## Table D3. At-fault collisions by scenario", "",
           "| Scenario | Cases | " + " | ".join(PL.values()) + " |", "|---|---|" + "---|" * len(PL)]
     for ev, v in res["by_scenario"].items():

@@ -23,16 +23,16 @@ These are development results: the weaknesses were found and the fixes chosen on
 | Version | At-fault collisions | Comfort violations | Road departures | Abnormal stops | Mean progress | nuPlan score |
 |---|---|---|---|---|---|---|
 | Baseline | 137 | 150 | 26 | 95 | 0.525 | 0.610 |
-| Ver1: not in this repository | – | – | – | – | – | – |
-| Ver2: not in this repository | – | – | – | – | – | – |
+| Ver1: in `results/dev_tables_ext.md` | – | – | – | – | – | – |
+| Ver2: in `results/dev_tables_ext.md` | – | – | – | – | – | – |
 | Ver3 (final) | 16 | 161 | 4 | 0 | 0.562 | 0.804 |
 | PC-Diffuser | 3 | 174 | 4 | 0 | 0.552 | 0.810 |
 | Ver3 + F1 (extra trial, not adopted) | 9 | 186 | 1 | 0 | 0.563 | 0.807 |
-| Ver3 + F1 + H1 (extra trial): not in this repository | – | – | – | – | – | – |
-| Ver3 + F1 + H1 + J (extra trial): not in this repository | – | – | – | – | – | – |
+| Ver3 + F1 + H1 (extra trial): in `results/dev_tables_ext.md` | – | – | – | – | – | – |
+| Ver3 + F1 + H1 + J (extra trial): in `results/dev_tables_ext.md` | – | – | – | – | – | – |
 
 - Ver3 = the final MPC (`kmpc_ver4/`, lane change off), the same code and settings as on the Validation set. F1 = emergency braking floor widened to the estimated friction limit (`dev/kmpc_f1/F1.patch`, `a_emerg` 9.81).
-- Ver1, Ver2, H1 and J were run by a teammate on another machine. Their code and logs are not in this repository, so their presentation values are not reproduced here.
+- Ver1, Ver2, H1 and J: code in `dev/versions/`, logs in the release asset dev_runs_ext.tar.xz (`dev/cases_ext.json`), table in `results/dev_tables_ext.md` (`analysis/dev_tables_ext.py`).
 
 ## Table D3. At-fault collisions by scenario
 
